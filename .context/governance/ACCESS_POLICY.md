@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ACCESS-001
 title: "Phạm vi truy cập TheBatteryB"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2026-12-31T23:59:38+07:00"
+updated_at: "2027-01-01T01:42:57+07:00"
 updated_by: Codex
 device: "KN45N-B550-ARP"
 ---
@@ -19,7 +19,7 @@ device: "KN45N-B550-ARP"
 | Tài nguyên | Phạm vi |
 | --- | --- |
 | `AGENTS.md`, `PROJECT_CONTEXT.md`, `.context/` | Đọc theo [chỉ mục](../INDEX.md). Trình duyệt từng tệp trước khi ghi, kể cả tạo mới. |
-| `TheBatteryB/` | Mã và cấu hình Extension RBP cũ, mặc định chỉ đọc để tham khảo. Việc thiết lập dự án mới không bao gồm sửa, di chuyển hay xóa cây này. |
+| `TheBatteryB/` | Mã và cấu hình Extension RBP cũ, chỉ được đọc tệp chứa `main()` là `TheBatteryB/TheBatteryB.c` để tham khảo. Đọc thêm tệp khác trong cây này cần duyệt mở rộng. Việc thiết lập dự án mới không bao gồm sửa, di chuyển hay xóa cây này. |
 | `README.md`, `LICENSE` và tài liệu thường | Đọc phần liên quan, đối chiếu với mã và phiên bản hiện hành. |
 | Mã mới, SDK, công cụ, cấu hình và sản phẩm build | Xác định đường dẫn và quyền cần thiết trước khi tạo hay thay đổi. Không tự chạy script vừa đọc. |
 | `.git/` | Tra cứu qua Git theo [PERMISSIONS.md](PERMISSIONS.md). Không sửa trực tiếp dữ liệu nội bộ. |

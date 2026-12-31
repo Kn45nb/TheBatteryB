@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PERMISSIONS-001
 title: "Quyền thao tác trong TheBatteryB"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2026-12-31T23:59:38+07:00"
+updated_at: "2027-01-01T01:42:57+07:00"
 updated_by: Codex
 device: "KN45N-B550-ARP"
 ---
@@ -47,3 +47,7 @@ T1–T4 hết hiệu lực khi đổi máy hoặc mở phiên mới. Áp dụng 
 ## Lệnh quyền
 
 Nhận tiếng Việt tương đương hoặc tiền tố `Permission` với `Status`, `Review`, `History` để tra quyền theo bằng chứng hiện có, `Grant`, `Approve`, `Reject` để quyết định, `Revoke`, `Revoke All` để thu hồi. `Lock` giới hạn ở đọc được phép. `Unlock` cho phép nhận cấp quyền mới, không phục hồi quyền đã thu hồi.
+
+## Phạm vi theo dự án
+
+Mọi Device của TheBatteryB áp dụng cùng chính sách. Tên máy chỉ phục vụ truy vết. Quyền 001–020 của đợt thiết kế Context chỉ áp dụng cho đợt ghi tài liệu local đã duyệt. Khi đổi nhánh, so lại từng đích và trình lại phần thay đổi phạm vi.

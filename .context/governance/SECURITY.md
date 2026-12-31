@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-SECURITY-001
 title: "Bảo vệ dữ liệu TheBatteryB"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2026-12-31T23:59:38+07:00"
+updated_at: "2027-01-01T01:42:57+07:00"
 updated_by: Codex
 device: "KN45N-B550-ARP"
 ---
@@ -32,3 +32,7 @@ Khi chưa rõ mức độ nhạy cảm, giới hạn việc đọc và làm rõ 
 ## Khi có sự cố
 
 Dừng thao tác có nguy cơ làm lộ dữ liệu, bảo toàn trạng thái và báo phạm vi ảnh hưởng bằng thông tin đã che. Đề xuất biện pháp xử lý. Không tự xóa bằng chứng, thay khóa hay viết lại lịch sử Git.
+
+## Bằng chứng thử pin
+
+Khi ghi log BMS, SMBus hoặc USB HID vào tài liệu, chỉ giữ trường cần đối chiếu. Che serial pin, định danh máy và dữ liệu riêng của thiết bị trước khi chia sẻ. Áp dụng cùng chính sách trên mọi Device của TheBatteryB.
