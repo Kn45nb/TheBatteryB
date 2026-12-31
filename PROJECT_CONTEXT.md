@@ -6,6 +6,23 @@
 
 **Dự án mới sẽ tự thiết lập theo mẫu `RBP_PicoW`** tại `D:\GIT\RBP_PicoW`. Khi thiết lập, tham khảo cách dự án này dùng Pico SDK cục bộ trong `pico-sdk-master/`, cấu hình CMake và các script `build-offline.cmd`, `build-uf2.cmd`. Dự án mới sẽ không phụ thuộc vào Extension RBP.
 
+## SETUP-003-F2 · Đối chứng môi trường build ngày 01/01/2027
+
+**SETUP-003-G1 tiếp tục tạm hoãn.** Chưa chọn compiler Windows cho TheBatteryB. Dự án mới chưa được build. Trên máy `KN45N-B550-ARP`, Smart App Control (SAC) đã chặn hai công cụ phát hành sẵn `pioasm.exe` và `picotool.exe` 2.3.1 khi kiểm tra phiên bản.
+
+### Hai quy trình của RBP_PicoW
+
+| Quy trình | Cách tạo firmware | Bằng chứng và giới hạn |
+| --- | --- | --- |
+| `build-manual/` tại [0ef91c4](https://github.com/Kn45nb/RBP_PicoW/commit/0ef91c417a203b0d1faba2b84af441a78b9bafca), 27/11/2026 | CMake và Ninja dùng **Visual Studio 2022 Professional, MSVC 14.44.35207** để biên dịch `picotool` 2.3.1 cho Windows x64 với `PICOTOOL_NO_LIBUSB=1`. Arm GNU 15.3.Rel2 biên dịch firmware cho RP2040. Sau đó `picotool` chuyển ELF sang UF2. | [CMakeCache của picotool](https://github.com/Kn45nb/RBP_PicoW/blob/0ef91c4/build-manual/_deps/picotool-build/CMakeCache.txt) và [nhật ký Ninja](https://github.com/Kn45nb/RBP_PicoW/blob/0ef91c4/build-manual/.ninja_log) xác nhận cấu hình và đầu ra. Firmware thử nghiệm chỉ liên kết `pico_stdlib`. |
+| `build-offline/` tại [539ae8c](https://github.com/Kn45nb/RBP_PicoW/tree/539ae8c) | [CMake](https://github.com/Kn45nb/RBP_PicoW/blob/539ae8c/CMakeLists.txt) tìm `pioasm` trong `.tool/` cho cấu hình có CYW43. [build-offline.cmd](https://github.com/Kn45nb/RBP_PicoW/blob/539ae8c/build-offline.cmd) đặt `PICO_NO_PICOTOOL=ON`. Chế độ `check` dừng sau khi tạo ELF. Chế độ đầy đủ gọi riêng `.tool/picotool/picotool.exe` để xuất UF2. | Chưa xác nhận quy trình này từng chạy thành công trên B550. Một tệp UF2 còn lại từ lần trước không chứng minh lần chạy `check` đã xuất UF2. |
+
+### Ý nghĩa đối với TheBatteryB
+
+- Hai bản `picotool` cùng phiên bản nhưng khác nội dung. SHA-256 của bản MSVC trong lịch sử RBP_PicoW bắt đầu bằng `d066831890d414b9`, bản phát hành trong TheBatteryB bắt đầu bằng `7c1bf5b49b3b1c3b`. Cả hai đều không có chữ ký nhúng. Chưa tìm thấy `pioasm.exe` lịch sử để so sánh.
+- Commit chứa ELF và UF2 có trước thời điểm clone checkout RBP_PicoW hiện tại. [Hồ sơ RC14](https://github.com/Kn45nb/RBP_PicoW/blob/539ae8c/.context/devices/KN45N-RC14-UD.md) ghi nhận có sản phẩm build. Chưa xác định máy thực hiện lần build đó hay trạng thái SAC trên RC14. Windows từ chối truy vấn nhật ký khởi chạy tiến trình trên B550.
+- Chưa tìm thấy MSVC trên B550 khi kiểm kê. Kết quả cũ cho thấy MSVC từng tạo được `picotool` dùng để xuất UF2. Vẫn cần kiểm chứng riêng khả năng chạy công cụ tự biên dịch dưới SAC trên máy hiện tại.
+
 ## Mốc mã nguồn tham khảo
 
 Ngày đối chiếu 31/12/2026. [GitHub](https://github.com/Kn45nb/TheBatteryB) và bản local tại `D:\GIT\TheBatteryB` cùng ở nhánh `main`, commit [59f5e20](https://github.com/Kn45nb/TheBatteryB/commit/59f5e20dcb456bb2018336a22f617924cb6cc584), sau khi merge PR #2 về kết nối BMS với máy tính qua HID.
