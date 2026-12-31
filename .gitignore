@@ -1,0 +1,6 @@
+# Local tools and downloads
+/.tool/
+/.dl/
+
+# Offline build output
+/build-offline/

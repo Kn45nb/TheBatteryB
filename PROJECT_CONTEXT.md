@@ -1,5 +1,13 @@
 # TheBatteryB · Bàn giao cho chat mới
 
+## Phân biệt dự án cũ và dự án mới
+
+**Dự án cũ dùng Extension RBP (Raspberry Pi Pico cho VS Code).** Mã trong [TheBatteryB/](TheBatteryB/) tại `D:\GIT\TheBatteryB\TheBatteryB` chỉ dùng để tham khảo logic mô phỏng pin, cấu trúc dữ liệu ACPI và giao tiếp USB HID. Cấu hình cũ dùng công cụ trong `%USERPROFILE%\.pico-sdk` và các lệnh của Extension RBP.
+
+**Dự án mới sẽ tự thiết lập theo mẫu `RBP_PicoW`** tại `D:\GIT\RBP_PicoW`. Khi thiết lập, tham khảo cách dự án này dùng Pico SDK cục bộ trong `pico-sdk-master/`, cấu hình CMake và các script `build-offline.cmd`, `build-uf2.cmd`. Dự án mới sẽ không phụ thuộc vào Extension RBP.
+
+## Mốc mã nguồn tham khảo
+
 Ngày đối chiếu 31/12/2026. [GitHub](https://github.com/Kn45nb/TheBatteryB) và bản local tại `D:\GIT\TheBatteryB` cùng ở nhánh `main`, commit [59f5e20](https://github.com/Kn45nb/TheBatteryB/commit/59f5e20dcb456bb2018336a22f617924cb6cc584), sau khi merge PR #2 về kết nối BMS với máy tính qua HID.
 
 Firmware Raspberry Pi Pico W (RP2040) đang **mô phỏng pin và trao đổi dữ liệu qua USB HID**. Điểm cần kiểm tra trước khi đánh giá kết quả trên máy tính là sự khác biệt giữa HID descriptor và dữ liệu thực gửi của Report ID 1.
@@ -7,10 +15,9 @@ Firmware Raspberry Pi Pico W (RP2040) đang **mô phỏng pin và trao đổi d�
 ## Khi tiếp tục công việc
 
 - Trao đổi bằng tiếng Việt. Kiểm tra `git status --short --branch` và `git log -1 --oneline` để biết mã hiện tại còn khớp với mốc trên hay không.
-- Gốc Git chứa tài liệu này. Thư mục dự án để mở bằng VS Code hoặc cấu hình CMake là [TheBatteryB/](TheBatteryB/).
-- Phạm vi lượt lập tài liệu chỉ gồm tạo `PROJECT_CONTEXT.md`. Chưa có quyết định sửa giao thức HID hay thay đổi mã nguồn. Các bước kiểm tra bên dưới là đề xuất.
+- Các mô tả firmware, đường dẫn mã nguồn và lệnh build bên dưới đều thuộc dự án cũ. Các bước kiểm tra HID là đề xuất để đánh giá mã trước khi tái sử dụng.
 
-## Mã hiện tại làm gì?
+## Firmware của dự án cũ làm gì?
 
 | Tệp | Vai trò |
 | --- | --- |
@@ -52,7 +59,7 @@ Máy tính đọc theo descriptor có thể hiểu trường trạng thái đầ
 - Trong logic, bit 0–3 lần lượt là sạc, xả, có AC và yêu cầu tắt. Trong descriptor, bốn bit đầu là có AC, dưới ngưỡng dung lượng, sạc và xả.
 - Khi sạc, logic gán `-1200` cho `BATTERY_PRESENT_RATE`. Trường lưu trữ là `uint32_t` và descriptor khai báo Current có giá trị nhỏ nhất bằng 0.
 
-## Cấu hình và kiểm chứng
+## Cấu hình build và kiểm chứng dự án cũ
 
 [CMakeLists.txt](TheBatteryB/CMakeLists.txt) chọn `pico_w`, C11, Pico SDK 2.3.0, toolchain `15_2_Rel1` và picotool 2.3.0. Target là `TheBatteryB`. Cả stdio USB và UART đều tắt. Khi môi trường Pico SDK đã sẵn sàng, có thể build từ gốc Git bằng PowerShell.
 
