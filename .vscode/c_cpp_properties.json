@@ -1,0 +1,13 @@
+{
+  "configurations": [
+    {
+      "name": "Pico W",
+      "compilerPath": "${workspaceFolder}/.tool/arm-gnu 15.3.rel2/bin/arm-none-eabi-gcc.exe",
+      "intelliSenseMode": "windows-gcc-arm",
+      "compileCommands": [
+        "${workspaceFolder}/build-offline/compile_commands.json"
+      ]
+    }
+  ],
+  "version": 4
+}
