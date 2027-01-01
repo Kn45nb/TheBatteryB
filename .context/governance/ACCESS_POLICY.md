@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ACCESS-001
 title: "Phạm vi truy cập Template_Project_Kn45nb"
-version: "2.0.0"
+version: "2.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:34:09+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -24,7 +24,9 @@ device: "KN45N-RC14-UD"
 | `TheBatteryB.c`, `LIB/`, `CMakeLists.txt`, `pico_sdk_import.cmake`, `blink.pio`, `.vscode/`, `.map` | Mã và cấu hình Extension RBP cũ nằm ở gốc repo. Chỉ được đọc `TheBatteryB.c` chứa `main()` để tham khảo. Đọc thêm, sửa, di chuyển hoặc xóa tài nguyên cũ cần duyệt riêng. |
 | [Manifest](../../PLATFORM_MANIFEST.md) | Dùng để phân loại trước khi trình duyệt. Nhãn tài nguyên không cấp quyền đọc hoặc sửa. |
 | `README.md`, `LICENSE` và tài liệu thường | Đọc phần liên quan, đối chiếu với mã và phiên bản hiện hành. |
-| Mã mới, SDK, công cụ, cấu hình và sản phẩm build | Xác định đường dẫn và quyền cần thiết trước khi tạo hay thay đổi. Không tự chạy script vừa đọc. |
+| `.platform/raspberry-pi-pico/sdk/pico-sdk-master/` | SDK bên thứ ba. Giữ mã và thông báo giấy phép. Duyệt riêng khi thay đổi hoặc chuyển phiên bản. |
+| `build-pico/`, `build/`, `build-offline/` | Đầu ra cục bộ. Kiểm tra đúng đích và quyền trước khi tạo, ghi hoặc dọn. |
+| Mã mới, công cụ, cấu hình và sản phẩm build | Xác định đường dẫn và quyền cần thiết trước khi tạo hay thay đổi. Không tự chạy script vừa đọc. |
 | `.git/` | Tra cứu qua Git theo [PERMISSIONS.md](PERMISSIONS.md). Không sửa trực tiếp dữ liệu nội bộ. |
 
 ## Ngoài checkout

@@ -1,16 +1,26 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.5.0"
+version: "1.6.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:36:43+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P3.2 · SDK và môi trường build
+
+Đợt 097–117 trên [RC14](../devices/KN45N-RC14-UD.md) bắt đầu từ `main` tại `ae240c0`. Đã chuyển 3.610 tệp (53.052.723 byte) sang `.platform/raspberry-pi-pico/sdk/pico-sdk-master/`. Đường dẫn tương đối và SHA-256 của từng tệp khớp trước khi bỏ bản cũ. CMake và VS Code dùng SDK trong repo. Giữ target, firmware, LIB và PIO. Xem [Manifest](../../PLATFORM_MANIFEST.md).
+
+Kiểm kê 116 thấy Python 3.13.1. Chưa tìm thấy CMake, Ninja, arm-none-eabi-gcc, pioasm và picotool trong phạm vi đã kiểm tra. Không chạy 117 vì thiếu công cụ. Chưa có kết quả build hoặc thử bo. Theo dõi V10 ở P7.
+
+## P3.3 · V01
+
+118–125 đã đạt. Hai bản sao độc lập A và B khớp nguồn theo SHA-256 trên 3.665 tệp mỗi bản, trừ `.git`. Chỉ nâng Core A từ 0.1.0 lên 0.1.1-test bằng gói thử. Chỉ VERSION và CHANGELOG.md trong Core A thay đổi. Project và Platform của A, toàn bộ B và repo nguồn giữ nguyên trong phép thử. Kiểm tra 302 liên kết trong 35 tài liệu trên mỗi bản trước và sau nâng cấp. Đã dọn thư mục thử. Core gốc vẫn là 0.1.0.
 
 ## P3.0 · Rà phụ thuộc
 
@@ -24,7 +34,7 @@ Trên [RC14](../devices/KN45N-RC14-UD.md), nhánh `main` tại `76745f4`, workin
 
 074–096 gồm 9 tệp mới và 14 tệp cập nhật. [Core 0.1.0](../../.core/CHANGELOG.md) chứa sáu hướng dẫn. Project giữ tài liệu đầu vào, điều kiện riêng và bảy quy tắc C. Platform lưu kiểm kê theo đường dẫn hiện tại. Giữ nguyên SDK, firmware, IDE và cấu hình build.
 
-Kiểm chứng tĩnh gồm metadata, liên kết, ID, cặp hướng dẫn, tệp kiểm kê và phạm vi thay đổi. Chưa thử nâng cấp Core độc lập. [P3.2 và V01](BACKLOG.md#p3--tách-core-platform-và-project) chờ duyệt riêng. Kn45nb tự commit và push.
+Kiểm chứng tĩnh gồm metadata, liên kết, ID, cặp hướng dẫn, tệp kiểm kê và phạm vi thay đổi. Kết quả các đợt sau được tổng hợp ở [P3](BACKLOG.md#p3--tách-core-platform-và-project). Kn45nb tự commit và push.
 
 ## P2 · Hoàn thành thiết kế
 

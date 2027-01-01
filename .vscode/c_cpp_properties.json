@@ -3,19 +3,22 @@
         {
             "name": "Pico",
             "includePath": [
-                "${workspaceFolder}/**",
-                "${userHome}/.pico-sdk/sdk/2.3.0/**"
+                "${workspaceFolder}",
+                "${workspaceFolder}/LIB",
+                "${workspaceFolder}/.platform/raspberry-pi-pico/sdk/pico-sdk-master/src/**",
+                "${workspaceFolder}/.platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/**",
+                "${workspaceFolder}/build-pico/generated/**"
             ],
             "forcedInclude": [
-                "${workspaceFolder}/build/generated/pico_base/pico/config_autogen.h",
-                "${userHome}/.pico-sdk/sdk/2.3.0/src/common/pico_base_headers/include/pico.h"
+                "${workspaceFolder}/build-pico/generated/pico_base/pico/config_autogen.h",
+                "${workspaceFolder}/.platform/raspberry-pi-pico/sdk/pico-sdk-master/src/common/pico_base_headers/include/pico.h"
             ],
             "defines": [],
-            "compilerPath": "${userHome}/.pico-sdk/toolchain/15_2_Rel1/bin/arm-none-eabi-gcc.exe",
-            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
-            "cStandard": "c17",
-            "cppStandard": "c++14",
-            "intelliSenseMode": "linux-gcc-arm"
+            "compilerPath": "arm-none-eabi-gcc",
+            "compileCommands": "${workspaceFolder}/build-pico/compile_commands.json",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-arm"
         }
     ],
     "version": 4

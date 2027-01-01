@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-HANDOFF-001
 title: "Bàn giao Template_Project_Kn45nb"
-version: "2.3.0"
+version: "2.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:36:43+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,12 +14,12 @@ device: "KN45N-RC14-UD"
 
 ## Phát triển Template gốc
 
-**P3.0 và P3.1 đã hoàn thành ở local. Bước tiếp theo là [trình phương án P3.2](management/BACKLOG.md#p32--trình-phương-án-chuyển-sdk).** Chưa chuyển SDK, chưa chạy V01 và chưa sang P4.
+**P3 hoàn thành tại local. Tiếp theo trình duyệt P4 theo [ADR-0015](decisions/ADR-0015.md) và [V02–V03](management/BACKLOG.md#kiểm-chứng-template).**
 
-1. Đọc [Extended Core](INDEX.md#extended-core) cùng sáu hướng dẫn [Core 0.1.0](../.core/CHANGELOG.md). Kiểm tra Device, branch, HEAD và tệp chưa theo dõi. Đợt này bắt đầu trên [RC14](devices/KN45N-RC14-UD.md) tại `main` ở `76745f4`. Kn45nb tự commit và push. Khi đổi máy, xác minh có đủ Core, Platform và tài liệu Project.
-2. Đọc [kiểm kê Platform](../.platform/raspberry-pi-pico/PLATFORM.yaml), [kết quả P3.0](management/PROGRESS.md#p30--rà-phụ-thuộc), [ADR-0015](decisions/ADR-0015.md) và [Manifest](../PLATFORM_MANIFEST.md). Cần giải quyết khác biệt giữa SDK trong repo và SDK do IDE chọn trước khi chuyển.
+1. Đọc [Extended Core](INDEX.md#extended-core) và [Core 0.1.0](../.core/CHANGELOG.md). Đợt P3.2–P3.3 bắt đầu trên [RC14](devices/KN45N-RC14-UD.md), nhánh `main` tại `ae240c0`. Kn45nb tự commit và push. Khi đổi máy, kiểm tra HEAD và đủ 3.610 tệp SDK trong Platform.
+2. [V01 đã đạt](management/PROGRESS.md#p33--v01). Chưa build do thiếu công cụ trên máy. Xem [Manifest](../PLATFORM_MANIFEST.md) và theo dõi V10 ở P7.
 3. Giữ mốc STD-Q20. Nếu phát sinh quyết định mới, tiếp tục STD-Q21 và rà ở STD-Q30 theo [quy trình](conventions/WORKFLOW.md#cập-nhật-sau-mỗi-10-câu-thảo-luận).
-4. Quyền 071–096 chỉ áp dụng cho hai đợt đã hoàn thành. Trình riêng [quyền](governance/PERMISSIONS.md) cho bước sau, kể cả đọc thêm mã cũ, đổi cấu hình hoặc thử nghiệm.
+4. Quyền 097–125 kết thúc cùng đợt P3. Trình riêng từng tệp quản trị và từng nhóm mã theo [quyền thao tác](governance/PERMISSIONS.md) trước khi ghi. Phạm vi hiện tại đến P9. P10 để sau.
 
 ## Dự án con
 

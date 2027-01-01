@@ -4,3 +4,9 @@
 
 # Offline build output
 /build-offline/
+/build/
+/build-pico/
+/CMakeFiles/
+/CMakeCache.txt
+/compile_commands.json
+/.cache/

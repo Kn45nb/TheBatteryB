@@ -1,12 +1,12 @@
-# Kiểm kê theo Git. Phiên bản Extension và SDK trong repo là hai nguồn riêng.
+# Kiểm kê sau P3.2. baseline_commit là mốc trước khi chuyển SDK.
 # null biểu thị chưa xác minh. Tên thư viện SDK tính từ thư mục lib trong SDK.
 id: "CTX-PLT-RBP-PICO-001"
 title: "Raspberry Pi Pico (W) · RP2040"
-version: "1.0.0"
+version: "1.1.0"
 status: "Active"
 owner: "Kn45nb"
 language: "vi"
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:34:09+07:00"
 updated_by: "Codex"
 device: "KN45N-RC14-UD"
 platform: "raspberry-pi-pico"
@@ -15,11 +15,11 @@ boards:
   - "pico"
   - "pico_w"
 path_base: "repository_root"
-baseline_commit: "76745f410b793ba3a2c1ffdc331ab585917864cf"
+baseline_commit: "ae240c048cb32b95ac21a45d13b3146c46a93412"
 sdk:
-  path: "pico-sdk-master"
+  path: ".platform/raspberry-pi-pico/sdk/pico-sdk-master"
   version: "2.3.1"
-  version_source: "pico-sdk-master/pico_sdk_version.cmake"
+  version_source: ".platform/raspberry-pi-pico/sdk/pico-sdk-master/pico_sdk_version.cmake"
   bundled_libraries:
     - "tinyusb"
     - "cyw43-driver"
@@ -27,7 +27,7 @@ sdk:
     - "lwip"
     - "mbedtls"
     - "btstack"
-  library_manifest: "pico-sdk-master/.gitmodules"
+  library_manifest: ".platform/raspberry-pi-pico/sdk/pico-sdk-master/.gitmodules"
 legacy_build:
   board: "pico_w"
   target: "TheBatteryB"
@@ -36,10 +36,12 @@ legacy_build:
   pio: "blink.pio"
   headers: "LIB"
   ide_settings: ".vscode/settings.json"
-  sdk_selector: "PICO_SDK_PATH"
-  extension_sdk_version: "2.3.0"
-  extension_toolchain: "15_2_Rel1"
-  extension_picotool: "2.3.0"
+  sdk_selector: "repository_relative"
+  sdk_fetch_from_git: false
+  build_directory: "build-pico"
+  generator: "Ninja"
+  ide_extension_required: false
+  uf2_requires_local_picotool: true
   sdk_resolved_at_build: null
 dependencies:
   firmware:
@@ -64,20 +66,24 @@ dependencies:
 licenses:
   project: "LICENSE"
   sdk_notices:
-    - "pico-sdk-master/LICENSE.TXT"
-    - "pico-sdk-master/lib/cyw43-driver/LICENSE"
-    - "pico-sdk-master/lib/cyw43-driver/LICENSE.RP"
-    - "pico-sdk-master/lib/tinyusb/LICENSE"
-    - "pico-sdk-master/lib/tinyusb/hw/bsp/espressif/components/led_strip/LICENSE"
-    - "pico-sdk-master/lib/tinyusb/lib/SEGGER_RTT/LICENSE.md"
-    - "pico-sdk-master/lib/tinyusb/lib/fatfs/LICENSE.txt"
-    - "pico-sdk-master/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt"
-    - "pico-sdk-master/src/rp2_common/pico_btstack/LICENSE.RP"
-    - "pico-sdk-master/src/rp2_common/pico_printf/LICENSE"
-    - "pico-sdk-master/test/pico_float_test/llvm/LICENSE.TXT"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/LICENSE.TXT"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/cyw43-driver/LICENSE"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/cyw43-driver/LICENSE.RP"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/tinyusb/LICENSE"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/tinyusb/hw/bsp/espressif/components/led_strip/LICENSE"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/tinyusb/lib/SEGGER_RTT/LICENSE.md"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/lib/tinyusb/lib/fatfs/LICENSE.txt"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/src/rp2_common/pico_btstack/LICENSE.RP"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/src/rp2_common/pico_printf/LICENSE"
+    - ".platform/raspberry-pi-pico/sdk/pico-sdk-master/test/pico_float_test/llvm/LICENSE.TXT"
   redistribution_reviewed: false
 verification:
-  scope: "static inspection only"
+  scope: "static inspection and SDK file comparison"
+  sdk_file_count: 3610
+  sdk_content_match: true
+  build_preflight: "missing_host_tools"
+  python_observed: "3.13.1"
   offline_build: "not_run"
   elf: "not_run"
   uf2: "not_run"

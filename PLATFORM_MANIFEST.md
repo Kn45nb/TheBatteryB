@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-MANIFEST-001
 title: "Nhận diện Platform khi clone Template_Project_Kn45nb"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:34:09+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -28,19 +28,19 @@ Nếu tiếp tục phát triển Template gốc, dùng [bàn giao](.context/HAND
 | --- | --- | --- | --- | --- |
 | [Hướng dẫn Core](.core/CHANGELOG.md) | CORE | KEEP | KEEP | Giữ hướng dẫn. Không kế thừa phê duyệt cụ thể |
 | [Hồ sơ Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | PLATFORM | REVIEW | REPLACE | Đối chiếu đường dẫn và chọn Platform đích |
-| [pico-sdk-master/](pico-sdk-master/) | PLATFORM | REVIEW | REMOVE | Giữ toàn bộ thông báo giấy phép, kiểm tra phụ thuộc trước khi thay |
+| [SDK trong Platform](.platform/raspberry-pi-pico/sdk/pico-sdk-master/) | PLATFORM | REVIEW | REMOVE | Giữ toàn bộ thông báo giấy phép, kiểm tra phụ thuộc trước khi thay |
 | [TheBatteryB.c](TheBatteryB.c), `LIB/` | LEGACY | REVIEW | REMOVE | Mã pin cũ ở gốc repo. Chỉ đọc tệp chứa main theo chính sách truy cập |
 | `CMakeLists.txt`, `pico_sdk_import.cmake`, `blink.pio`, `.vscode/`, `.map` | MIXED | REVIEW | REVIEW | Rà cấu hình build và IDE trước khi dùng cho dự án mới |
 | Tên, mục tiêu, Q&A, phân công, kết quả và quyền đã cấp | PROJECT | RESET | RESET | Không kế thừa phê duyệt hoặc số đo cũ |
 | [.gitignore](.gitignore), tài liệu dùng chung có ví dụ riêng | MIXED | REVIEW | REVIEW | Tách theo bảng bên dưới |
 | `.tool/`, `.dl/` | LOCAL | REVIEW | REPLACE | Git bỏ qua, chưa xác nhận có trên máy |
-| `build-offline/` | GENERATED | REMOVE | REMOVE | Git bỏ qua, không dùng sản phẩm cũ làm bằng chứng |
+| `build-offline/`, `build-pico/`, `build/` | GENERATED | REMOVE | REMOVE | Git bỏ qua, không dùng sản phẩm cũ làm bằng chứng |
 
 ## Phụ thuộc và giới hạn
 
-[PLATFORM.yaml](.platform/raspberry-pi-pico/PLATFORM.yaml) là nguồn kiểm kê chính. Phân biệt SDK trong checkout, phiên bản cấu hình Extension và phiên bản thực được chọn khi build. Không sao chép đường dẫn máy nguồn. Với công cụ ngoài, ghi phiên bản đã thử, nguồn, quyền phân phối, cách cài và lệnh kiểm tra sau khi xác minh.
+[PLATFORM.yaml](.platform/raspberry-pi-pico/PLATFORM.yaml) là nguồn kiểm kê chính. CMake nạp SDK theo đường dẫn tương đối. Sau khi chuyển Platform, kiểm tra SDK trong cache mới, cấu hình IDE và các tệp import. Không sao chép đường dẫn máy nguồn. Với công cụ ngoài, ghi phiên bản đã thử, nguồn, quyền phân phối, cách cài và lệnh kiểm tra sau khi xác minh.
 
-P3.0 chỉ rà tĩnh. Xem [kết quả](.context/management/PROGRESS.md#p30--rà-phụ-thuộc) và [ghi chú B550](.context/knowledge/MEMORY.md#môi-trường-build-trên-b550). Kiểm tra riêng build offline, ELF, UF2 và thử bo khi được duyệt.
+Xem [hướng dẫn build](README.md#build-firmware-tham-khảo), [mốc P3.0 trước khi chuyển SDK](.context/management/PROGRESS.md#p30--rà-phụ-thuộc) và [ghi chú B550](.context/knowledge/MEMORY.md#môi-trường-build-trên-b550). Kiểm tra riêng build offline, ELF, UF2 và thử bo khi được duyệt.
 
 ## Tài liệu cần rà khi tạo dự án con
 

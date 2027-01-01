@@ -1,15 +1,12 @@
 [
     {
-        "name": "Pico",
+        "name": "Pico W (local SDK, Arm GNU on PATH)",
         "compilers": {
-            "C": "${command:raspberry-pi-pico.getCompilerPath}",
-            "CXX": "${command:raspberry-pi-pico.getCxxCompilerPath}"
+            "C": "arm-none-eabi-gcc",
+            "CXX": "arm-none-eabi-g++"
         },
         "environmentVariables": {
-            "PATH": "${command:raspberry-pi-pico.getEnvPath};${env:PATH}"
-        },
-        "cmakeSettings": {
-            "Python3_EXECUTABLE": "${command:raspberry-pi-pico.getPythonPath}"
+            "PICO_SDK_PATH": "${workspaceFolder}/.platform/raspberry-pi-pico/sdk/pico-sdk-master"
         }
     }
 ]

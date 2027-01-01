@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:34:09+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -36,6 +36,21 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 | Platform | [Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | Kiểm kê SDK, công cụ, giấy phép và phần chưa kiểm chứng |
 | Project | [Context](.context/INDEX.md) | Mục tiêu, quyền, tùy chỉnh, quyết định và bàn giao riêng |
 
+## Build firmware tham khảo
+
+Đích mặc định là `TheBatteryB` trên Pico W. CMake nạp [SDK trong Platform](.platform/raspberry-pi-pico/sdk/pico-sdk-master/) từ gốc checkout, không cần Pico Extension. Sau khi đổi checkout hoặc từ bản cũ, dùng thư mục build mới. Không dùng lại cache chứa đường dẫn SDK trước P3.2.
+
+Cần CMake, Ninja và Arm GNU Toolchain trên PATH. Cần pioasm tương thích SDK hoặc trình biên dịch C++ trên máy để dựng pioasm từ mã đi kèm. Xem [kiểm kê và tình trạng xác minh](.platform/raspberry-pi-pico/PLATFORM.yaml) trước khi chạy. Ví dụ từ gốc repo khi đã có các công cụ và quyền build:
+
+```powershell
+cmake -S . -B build-pico -G Ninja
+cmake --build build-pico
+```
+
+- Kiểm tra `PICO_SDK_PATH` trong `build-pico/CMakeCache.txt` và sản phẩm của chính lượt build. ELF dự kiến là `build-pico/TheBatteryB.elf`.
+- Khi không tìm thấy picotool local, cấu hình tắt UF2. Muốn tạo UF2, dùng picotool tương thích trên PATH hoặc truyền `-DLOCAL_PICOTOOL=<đường dẫn>` khi cấu hình lại. Có thể chọn pioasm qua `-DLOCAL_PIOASM=<đường dẫn>`. Dùng `-DPICO_NO_PICOTOOL=ON` để chủ động bỏ UF2.
+- Trong VS Code, task `Compile Project` gọi cấu hình rồi build. Các extension được gợi ý là tùy chọn cho CLI. Nạp, reset và gỡ lỗi là thao tác riêng, đòi hỏi thiết bị và công cụ tương ứng. Cấu hình debug dùng RP2040, Cortex-Debug, OpenOCD và Arm GDB.
+
 ## Giới hạn hiện tại
 
-Template đang phát triển. Bước khởi tạo còn thủ công. SDK vẫn nằm tại [pico-sdk-master/](pico-sdk-master/). VS Code đang trỏ tới SDK trong thư mục người dùng. Chưa kiểm chứng nâng cấp Core độc lập, Claim/Release tự động hoặc build offline. Raspberry Pi Pico (W) là Platform tùy chọn. [TheBatteryB.c](TheBatteryB.c) và `LIB/` là firmware tham khảo từ dự án pin cũ.
+Template đang phát triển. Chưa đóng gói toolchain hoặc kiểm chứng build offline trên máy mới. Khởi tạo dự án con và điều phối công việc vẫn thủ công. [TheBatteryB.c](TheBatteryB.c) và `LIB/` là firmware tham khảo từ dự án pin cũ.

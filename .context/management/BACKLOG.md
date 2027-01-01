@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.3.0"
+version: "2.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:36:43+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,19 +14,11 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-[P1, P2, P3.0 và P3.1](PROGRESS.md) đã hoàn thành. P3 còn hai đợt cần duyệt riêng theo [lộ trình](../PROJECT.md#lộ-trình). P4–P9 chưa triển khai.
+[P1–P3](PROGRESS.md) đã hoàn thành. Tiếp theo là P4 theo [lộ trình](../PROJECT.md#lộ-trình). P4–P9 chưa triển khai.
 
 ## P3 · Tách Core, Platform và Project
 
-### P3.2 · Trình phương án chuyển SDK
-
-1. Đọc [kết quả rà tĩnh](PROGRESS.md#p30--rà-phụ-thuộc) và [Manifest](../../PLATFORM_MANIFEST.md). Đối chiếu cây SDK, thư viện, giấy phép và tiêu chí offline. Dự kiến chuyển `pico-sdk-master/` sang `.platform/raspberry-pi-pico/sdk/pico-sdk-master/`.
-2. Trình riêng phương án chọn SDK local cho CMake và VS Code, cách xử lý hai khối Extension, biến môi trường, cache và tùy chọn tải. Phân biệt build bằng IDE với build offline. Giữ nguyên tên target, liên kết LIB và PIO khi chưa duyệt thay đổi.
-3. Liệt kê từng đích tài liệu, nhóm mã, quyền đọc bổ sung, A/U/D, đầu ra build, phép thử và phương án phục hồi. Đối chiếu nội dung từng tệp trước khi bỏ nguồn. Giữ Document ID và sáu bước Extended Core. Chưa cấp quyền chuyển hoặc xóa.
-
-### P3.3 · V01
-
-Trình hai đường dẫn thử độc lập, nguồn gói nâng cấp, quyền tạo, kiểm tra và dọn bản thử. Chỉ nâng Core trên A. Đối chiếu cấu hình Project, Platform và toàn bộ B với mốc đầu, rà liên kết trước và sau. Chỉ kết thúc P3 sau khi V01 đạt. Không tác động bản gốc.
+Đã chuyển SDK và kiểm chứng [V01](PROGRESS.md#p33--v01). Còn kiểm chứng build offline ở P7. Xem [Manifest](../../PLATFORM_MANIFEST.md) để chuẩn bị công cụ.
 
 ## Phụ thuộc P4–P9
 
@@ -40,7 +32,7 @@ Trình hai đường dẫn thử độc lập, nguồn gói nâng cấp, quyền
 
 Các mã V01–V12 dưới đây thuộc Template. Bộ V01–V08 trong [kế hoạch pin đã lưu trữ](../verification/BATTERY.md) có phạm vi riêng.
 
-Các ca sau là tiêu chí nghiệm thu dự kiến. P2 chưa triển khai hoặc chạy các ca này.
+V01 đã đạt. V02–V12 chưa chạy. P4 cần kiểm tra V02 và V03.
 
 | Mã | Giai đoạn | Tình huống | Kết quả phải thấy |
 | --- | --- | --- | --- |
