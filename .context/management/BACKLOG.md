@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T01:43:00+07:00"
+updated_at: "2027-01-01T07:58:04+07:00"
 updated_by: Codex
 device: "KN45N-B550-ARP"
 ---
@@ -29,3 +29,10 @@ Xác định model BMS hoặc bộ pin có sẵn cho thử nghiệm A và tài l
 | 7. Giai đoạn B | Chọn phương pháp đo, hiệu chuẩn và đánh giá sai số SOC |
 
 Phạm vi cấp điện, chuyển nguồn và sạc cần thảo luận riêng. Chưa có đề xuất triển khai phần đó trong đợt Context này.
+
+## Kiểm tra trước khi tái sử dụng
+
+- **USB HID · V06–V07.** Đối chiếu [sai khác ID 1](../knowledge/MEMORY.md#sai-khác-ở-input-report-id-1) trước khi dùng lại logic cũ. Kiểm tra độ dài, thứ tự trường, bit trạng thái và dấu. Khi được phép thử, so sánh gói IN và GET_REPORT với cùng mẫu nguồn rồi kiểm tra hiển thị trên Windows.
+- **Build · V01.** SETUP-003-G1 tạm hoãn. Chọn compiler cho công cụ Windows, xác minh pioasm và picotool chạy được dưới chính sách hiện tại của máy, rồi kiểm chứng riêng ELF và UF2. Xem [đối chứng B550](../knowledge/MEMORY.md#môi-trường-build-trên-b550).
+
+Hai việc trên có thể xử lý độc lập với thảo luận Q7. Cần duyệt riêng trước khi thay đổi môi trường, build hoặc truy cập thiết bị.

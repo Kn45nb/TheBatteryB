@@ -1,20 +1,26 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T01:43:00+07:00"
+updated_at: "2027-01-01T07:58:50+07:00"
 updated_by: Codex
 device: "KN45N-B550-ARP"
 ---
 
 # Tiến độ và bằng chứng
 
+## Rà soát 021–029 trên New-Build
+
+Commit local `4714082` ghi đủ 20 tệp của đợt 001–020. Khi bắt đầu đợt dọn tài liệu trên KN45N-B550-ARP, working tree sạch. Chưa xác minh trực tiếp trạng thái GitHub.
+
+Kn45nb chọn phương án A, giữ nguyên cây `TheBatteryB/`. Đã chuyển thông tin kỹ thuật từ bản bàn giao tại `4714082` sang [ghi chú](../knowledge/MEMORY.md) và [backlog](BACKLOG.md#kiểm-tra-trước-khi-tái-sử-dụng). Các nhận xét về HID và công cụ build là bằng chứng lịch sử. Đợt này chỉ cập nhật tài liệu local, chưa thử lại trên máy hoặc bo.
+
 ## Khởi tạo trên New-Build
 
-Tại HEAD local `5fcdb14` trên [KN45N-B550-ARP](../devices/KN45N-B550-ARP.md), Kn45nb duyệt 001–020 và xác nhận tích hợp 5 tệp có sẵn, tạo 15 tệp còn thiếu trên New-Build. Nhánh này có bộ quản trị TheBatteryB riêng. Giữ nguyên PROJECT_CONTEXT.md và cây firmware tham khảo.
+Tại HEAD local `5fcdb14` trên [KN45N-B550-ARP](../devices/KN45N-B550-ARP.md), Kn45nb duyệt 001–020 và xác nhận tích hợp 5 tệp có sẵn, tạo 15 tệp còn thiếu trên New-Build. Nhánh này có bộ quản trị TheBatteryB riêng. Đợt này giữ nguyên bản bàn giao cũ và cây firmware tham khảo.
 
 | Q&A | Kết quả đã xác nhận |
 | --- | --- |

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PROJECT-001
 title: "TheBatteryB · Pin vật lý cho máy tính"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T01:42:59+07:00"
+updated_at: "2027-01-01T07:58:04+07:00"
 updated_by: Codex
 device: "KN45N-B550-ARP"
 ---
@@ -32,4 +32,4 @@ Xem [ADR-0011](decisions/ADR-0011.md) và [kiến trúc đề xuất](architectu
 
 ## Mốc ban đầu
 
-[TheBatteryB.c](../TheBatteryB/TheBatteryB.c) là nguồn tham khảo duy nhất trong cây cũ được phép đọc. Dự án mới sẽ thiết lập riêng. Đã có logic gốc, chưa build theo xác nhận Q3. Xem [bằng chứng](management/PROGRESS.md) và [việc cần làm](management/BACKLOG.md).
+[TheBatteryB.c](../TheBatteryB/TheBatteryB.c) là nguồn tham khảo duy nhất trong cây cũ được phép đọc. Dự án mới dự kiến dùng Pico SDK cục bộ, CMake và quy trình build offline độc lập với Extension RBP. Các script `build-offline.cmd` và `build-uf2.cmd` của RBP_PicoW chỉ là mẫu tham khảo. Chưa chốt bộ công cụ. Xem [ghi chú HID và build](knowledge/MEMORY.md). Đã có logic gốc, chưa build theo xác nhận Q3. Xem [bằng chứng](management/PROGRESS.md) và [việc cần làm](management/BACKLOG.md).
