@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.5.0",
+  "type": "TASK",
+  "uid": "<UUIDv7>",
+  "code": "TSK-<number>",
+  "code_state": "provisional",
+  "name": "<name>",
+  "created_at": "<ISO8601>",
+  "updated_at": "<ISO8601>",
+  "project_uid": "<project_uid>",
+  "parent_uid": "<parent_uid>",
+  "assignment": {
+    "mode": "UNASSIGNED",
+    "device_uids": []
+  },
+  "resources": {
+    "owned": [],
+    "shared": [],
+    "reference": [],
+    "excluded": []
+  },
+  "depends_on": []
+}

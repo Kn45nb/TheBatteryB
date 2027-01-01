@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.5.0",
+  "type": "DEVICE",
+  "uid": "<UUIDv7>",
+  "code": "DEV-<number>",
+  "code_state": "provisional",
+  "name": "<name>",
+  "created_at": "<ISO8601>",
+  "updated_at": "<ISO8601>",
+  "project_uid": "<project_uid>",
+  "hostname": "<hostname>",
+  "profile": ".context/devices/<profile>.md"
+}

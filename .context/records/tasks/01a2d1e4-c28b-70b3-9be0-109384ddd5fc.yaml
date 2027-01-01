@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.5.0",
+  "type": "TASK",
+  "uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
+  "code": "TSK-001",
+  "code_state": "provisional",
+  "name": "Hoàn thiện hệ thống quản lý công việc P5",
+  "created_at": "2027-01-01T22:35:59+07:00",
+  "updated_at": "2027-01-01T22:35:59+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-109235179b4a",
+  "assignment": {
+    "mode": "EXCLUSIVE",
+    "device_uids": [
+      "01a2d1e4-c28b-70b3-9be0-10966fb6e62f"
+    ]
+  },
+  "resources": {
+    "owned": [
+      ".core/schemas/",
+      ".core/scripts/",
+      ".core/templates/records/",
+      ".context/records/",
+      ".context/PROJECT.yaml"
+    ],
+    "shared": [
+      ".context/management/",
+      ".context/HANDOFF.md"
+    ],
+    "reference": [
+      ".core/rules/"
+    ],
+    "excluded": [
+      ".git/"
+    ]
+  },
+  "depends_on": []
+}

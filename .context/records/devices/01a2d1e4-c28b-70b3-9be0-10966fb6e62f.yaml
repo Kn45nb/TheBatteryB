@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.5.0",
+  "type": "DEVICE",
+  "uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "code": "DEV-001",
+  "code_state": "provisional",
+  "name": "KN45N-RC14-UD",
+  "created_at": "2027-01-01T22:35:59+07:00",
+  "updated_at": "2027-01-01T22:35:59+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "hostname": "KN45N-RC14-UD",
+  "profile": ".context/devices/KN45N-RC14-UD.md"
+}

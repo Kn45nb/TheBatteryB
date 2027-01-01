@@ -1,13 +1,18 @@
-"""Offline Rule Policy 0.2.0. Read only the JSON subset of YAML 1.2."""
+"""Offline Rule Policy 0.4.0. Read only the JSON subset of YAML 1.2."""
 import argparse
 import json
 from pathlib import Path
 import re
 import sys
 
+if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import identity
+
 ROOT = Path(__file__).resolve().parents[2]
 GROUPS = ("access", "permissions", "security", "workflow", "coding", "documentation")
-VERSION = "0.2.0"
+CORE_VERSION = "0.5.0"
+SCHEMA_VERSION = "0.4.0"
 
 
 def unique(pairs):
@@ -53,17 +58,55 @@ def matches(value, spec):
     return "minimum" not in spec or value >= spec["minimum"]
 
 
-def resolve(schema, layers):
-    """Each layer holds (owner, source, document) triples. Peers share a base."""
+def validate_scopes(layers, registries):
+    """Check ownership before merging. Overrides never allocate an identity."""
+    used = set()
+    owners = {}
+    declarations = {}
+    for level, layer in enumerate(layers):
+        for owner, source, doc in layer:
+            if owners.setdefault(owner, level) != level:
+                raise ValueError(f"{owner}: repeated owner across layers")
+            for row in doc["rules"]:
+                if "uid" not in row:
+                    if level == 0:
+                        raise ValueError(f"{source}: Core requires declarations")
+                    continue
+                declarations.setdefault(owner, []).append(row)
+
+    schema = read(checked(ROOT / ".core/schemas/RULESET.schema.json"))
+    if schema["properties"]["schema_version"]["const"] != SCHEMA_VERSION:
+        raise ValueError("incompatible RuleSet schema")
+    if set(registries) != set(declarations):
+        raise ValueError("missing or unused RULESET.yaml")
+    for owner, rows in declarations.items():
+        registry = registries[owner]
+        if not matches(registry, schema):
+            raise ValueError(f"{owner}: invalid RULESET.yaml")
+        try:
+            identity.check_scope(registry, rows, used)
+        except ValueError as exc:
+            raise ValueError(f"{owner}: {exc}") from exc
+
+
+def resolve(schema, layers, registries):
+    """Resolve UID references against earlier layers only."""
+    for layer in layers:
+        for owner, source, doc in layer:
+            if not matches(doc, schema):
+                raise ValueError(f"{source}: check schema, UID and policy fields. "
+                                 "Legacy target is unsupported. Use target_uid.")
+    validate_scopes(layers, registries)
+    scopes = {reg["uid"]: name for name, reg in registries.items()}
+    meta = {row["uid"]: (reg["uid"], name) for name, reg in registries.items()
+            for row in reg["allocations"]}
     effective, errors, blocked = {}, [], set()
     for layer in layers:
         pending = {}
         seen = set()
         for owner, source, doc in sorted(layer, key=lambda item: item[1]):
-            if not matches(doc, schema):
-                raise ValueError(f"{source}: invalid document or policy fields")
             for row in doc["rules"]:
-                key = row.get("code") or row["target"]
+                key = row.get("uid") or row["target_uid"]
                 if (owner, key) in seen:
                     raise ValueError(f"{source}: duplicate {key}")
                 seen.add((owner, key))
@@ -78,7 +121,9 @@ def resolve(schema, layers):
                     if base or len(entries) != 1:
                         raise ValueError("duplicate declaration or same-layer override")
                     source, rule = entries[0]
-                    effective[key] = {**rule, "sources": [source]}
+                    scope, owner = meta[key]
+                    effective[key] = {**rule, "scope_uid": scope, "owner": owner,
+                                      "sources": [source]}
                     continue
                 if not base:
                     raise ValueError("unknown target")
@@ -110,7 +155,7 @@ def resolve(schema, layers):
                 errors.append(f"{key} {exc}: {origin} -> {changes}")
                 blocked.add(key)
                 effective.pop(key, None)
-    return {"effective": effective, "errors": errors}
+    return {"effective": effective, "errors": errors, "scopes": scopes}
 
 
 def checked(path):
@@ -121,13 +166,18 @@ def checked(path):
     return path
 
 
-def documents(owner, directory, core=False):
+def documents(owner, directory, registries, core=False):
     checked(directory)
     if not core and not directory.exists():
         return []
     if not directory.is_dir():
         raise ValueError(f"missing rule directory {directory}")
+    manifest = checked(directory / "RULESET.yaml")
+    if manifest.exists():
+        registries[owner] = read(manifest)
     for item in directory.iterdir():
+        if item == manifest:
+            continue
         if item.suffix.lower() in {".yaml", ".yml"}:
             raise ValueError(f"{item}: expected group/RULES.yaml")
     groups = {p.name for p in directory.iterdir() if checked(p).is_dir()}
@@ -145,8 +195,6 @@ def documents(owner, directory, core=False):
                 if isinstance(row, dict) and "code" in row:
                     if not checked(path.with_name("GUIDE.md")).is_file():
                         raise ValueError(f"{path}: missing GUIDE.md")
-                    if core and not str(row["code"]).startswith(group + "."):
-                        raise ValueError(f"{path}: wrong group")
                 elif core:
                     raise ValueError(f"{path}: expected Core declaration")
         docs.append((owner, path.relative_to(ROOT).as_posix(), doc))
@@ -155,10 +203,13 @@ def documents(owner, directory, core=False):
 
 def load(platforms):
     core = ROOT / ".core"
-    if checked(core / "VERSION").read_text(encoding="utf-8").strip() != VERSION:
+    if checked(core / "VERSION").read_text(encoding="utf-8").strip() != CORE_VERSION:
         raise ValueError("incompatible Core version")
     schema = read(checked(core / "schemas/RULES.schema.json"))
-    base = documents("Core", core / "rules", True)
+    if schema["properties"]["schema_version"]["const"] != SCHEMA_VERSION:
+        raise ValueError("incompatible rule schema")
+    registries = {}
+    base = documents("Core", core / "rules", registries, True)
     peers = []
     for name in sorted(set(platforms)):
         if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", name):
@@ -166,17 +217,49 @@ def load(platforms):
         folder = ROOT / ".platform" / name
         if not checked(folder / "PLATFORM.yaml").is_file():
             raise ValueError(f"unknown platform {name}")
-        peers.extend(documents(name, folder / "rules"))
-    project = documents("Project", ROOT / ".context/overrides")
-    return resolve(schema, [base, peers, project])
+        peers.extend(documents(name, folder / "rules", registries))
+    project = documents("Project", ROOT / ".context/overrides", registries)
+    return resolve(schema, [base, peers, project], registries)
+
+
+def select(report, field, value, scope=None):
+    """Resolve one exact match, listing the candidates on ambiguity."""
+    found = {uid: r for uid, r in report["effective"].items()
+             if r[field] == value and (scope is None or r["scope_uid"] == scope)}
+    if not found:
+        raise ValueError(f"no effective rule for {field}={value}")
+    if len(found) > 1:
+        options = [f"{r['owner']} --scope {r['scope_uid']} --uid {uid}"
+                   for uid, r in sorted(found.items())]
+        raise ValueError(f"ambiguous {field}={value}: " + ", ".join(options))
+    return found
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--platform", action="append", default=[])
+    filters = parser.add_mutually_exclusive_group()
+    for field in ("uid", "code", "key"):
+        filters.add_argument("--" + field)
+    parser.add_argument("--scope", help="RuleSet UUIDv7 for --code or --key")
+    parser.add_argument("--validate", action="store_true", help="report counts and errors only")
     args = parser.parse_args()
+    if args.scope is not None and args.code is None and args.key is None:
+        parser.error("--scope requires --code or --key")
     try:
         report = load(args.platform)
+        if args.scope is not None:
+            identity.validate(args.scope)
+        for field in ("uid", "code", "key"):
+            value = getattr(args, field)
+            if value is not None:
+                if field == "uid":
+                    identity.validate(value)
+                if field == "code":
+                    identity.rule_number(value)
+                report["effective"] = select(report, field, value, args.scope)
+        if args.validate:
+            report["count"] = len(report.pop("effective"))
     except (ValueError, OSError, KeyError, TypeError, RecursionError) as exc:
         print(f"Invalid rule input: {exc}", file=sys.stderr)
         return 2

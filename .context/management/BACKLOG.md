@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.5.0"
+version: "2.8.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:42:07+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,7 +14,7 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-[P1–P3 và P4.0–P4.1](PROGRESS.md) đã hoàn thành. Tiếp theo trình P5 theo [lộ trình](../PROJECT.md#lộ-trình). P5–P9 chưa triển khai.
+[Đã hoàn thành đến P5.3](PROGRESS.md). Tiếp theo trình P5.4 theo [lộ trình](../PROJECT.md#lộ-trình). P6–P9 chưa triển khai.
 
 ## P3 · Tách Core, Platform và Project
 
@@ -22,8 +22,8 @@ device: "KN45N-RC14-UD"
 
 ## Phụ thuộc P4–P9
 
-- **P4** — Đã có schema và hợp nhất theo Code. Khi có bộ sinh đã kiểm chứng ở P5, chuyển tham chiếu sang UID theo [ADR-0015](../decisions/ADR-0015.md).
-- **P5** — Kiểm chứng bộ sinh UUIDv7 trước khi ghi UID chính thức. Áp dụng [ADR-0014](../decisions/ADR-0014.md) cho quan hệ, chuyển phạm vi và Q&A.
+- **P4** — Schema ban đầu dùng Code. Từ P5.2 đã chuyển tham chiếu sang UID theo [ADR-0015](../decisions/ADR-0015.md).
+- **P5** — P5.0–P5.1 đã kiểm chứng bộ sinh. P5.2 đã chuyển Rule sang UID và kiểm tra tham chiếu. P5.3 đã triển khai Project, Branch, Task, Subtask, Session và Device. P5.4 xử lý Scoped Code, đối chiếu sáu Code provisional, lịch sử đổi mã, chuyển phạm vi và xung đột. Giữ UID và bảo toàn tham chiếu Session khi đổi phân công. P5.5 triển khai vòng đời và bộ đếm Q&A. P5.6 chạy V04–V07. Áp dụng [ADR-0014](../decisions/ADR-0014.md) cho quan hệ, chuyển phạm vi và Q&A.
 - **P6** — Kiểm tra BASIC trước khi triển khai COORDINATED theo [ADR-0016](../decisions/ADR-0016.md). Cần quyền Git riêng.
 - **P7** — Kiểm kê công cụ, dung lượng, phiên bản, giấy phép và phụ thuộc ngoài. Xác minh build offline trên máy mới.
 - **P8–P9** — Khởi tạo dự án độc lập rồi thử tiếp tục cùng dự án trên máy thứ hai.

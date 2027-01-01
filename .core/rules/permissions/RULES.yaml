@@ -1,8 +1,10 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
     {
-      "code": "permissions.approve_operations",
+      "uid": "01a2d1db-d0b9-7279-984e-24eb100c4b06",
+      "code": "RUL-004",
+      "key": "permissions.approve_operations",
       "policy": "EXTEND_ONLY",
       "type": "set",
       "guide": "GUIDE.md",
@@ -13,21 +15,27 @@
       ]
     },
     {
-      "code": "permissions.governance_per_file",
+      "uid": "01a2d1db-d0b9-7279-984e-24ecb842646b",
+      "code": "RUL-005",
+      "key": "permissions.governance_per_file",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "permissions.code_by_function",
+      "uid": "01a2d1db-d0b9-7279-984e-24ed52f79f1e",
+      "code": "RUL-006",
+      "key": "permissions.code_by_function",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "permissions.separate_git_approval",
+      "uid": "01a2d1db-d0b9-7279-984e-24eeddef4e82",
+      "code": "RUL-007",
+      "key": "permissions.separate_git_approval",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",

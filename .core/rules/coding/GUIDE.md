@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-CODING-001
 title: "Quy ước lập trình"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T22:26:13+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -45,3 +45,11 @@ Kiểm tra qua điểm vào mà caller thực sự sử dụng. Chọn trường
 ## Mở rộng theo ngôn ngữ
 
 Áp dụng quy ước chuyên biệt theo ngôn ngữ và phạm vi do Project xác định. Giữ quy ước của SDK, thư viện bên thứ ba và mã sinh tự động.
+
+## Hybrid ID
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-015](RULES.yaml) | coding.naming | OVERRIDABLE |
+| [RUL-016](RULES.yaml) | coding.review_dependencies | LOCKED |
+| [RUL-017](RULES.yaml) | coding.checks | EXTEND_ONLY |

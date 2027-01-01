@@ -1,22 +1,28 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
     {
-      "code": "documentation.stable_id",
+      "uid": "01a2d1db-d0ba-740e-b36b-356d678e5106",
+      "code": "RUL-018",
+      "key": "documentation.stable_id",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "documentation.filename",
+      "uid": "01a2d1db-d0ba-740e-b36b-356ed24d03d2",
+      "code": "RUL-019",
+      "key": "documentation.filename",
       "policy": "OVERRIDABLE",
       "type": "text",
       "guide": "GUIDE.md",
       "value": "UPPER_SNAKE_CASE"
     },
     {
-      "code": "documentation.metadata",
+      "uid": "01a2d1db-d0ba-740e-b36b-356f21abe88d",
+      "code": "RUL-020",
+      "key": "documentation.metadata",
       "policy": "EXTEND_ONLY",
       "type": "set",
       "guide": "GUIDE.md",
@@ -33,7 +39,9 @@
       ]
     },
     {
-      "code": "documentation.check_links",
+      "uid": "01a2d1db-d0ba-740e-b36b-3570659cc46f",
+      "code": "RUL-021",
+      "key": "documentation.check_links",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",

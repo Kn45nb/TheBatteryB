@@ -1,22 +1,28 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
     {
-      "code": "access.verify_real_path",
+      "uid": "01a2d1db-d0b9-7279-984e-24e87c49130e",
+      "code": "RUL-001",
+      "key": "access.verify_real_path",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "access.separate_external_approval",
+      "uid": "01a2d1db-d0b9-7279-984e-24e9bdb1aad6",
+      "code": "RUL-002",
+      "key": "access.separate_external_approval",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "access.automatic_read_classes",
+      "uid": "01a2d1db-d0b9-7279-984e-24ea7448badb",
+      "code": "RUL-003",
+      "key": "access.automatic_read_classes",
       "policy": "RESTRICT_ONLY",
       "type": "set",
       "guide": "GUIDE.md",

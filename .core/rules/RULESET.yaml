@@ -1,0 +1,91 @@
+{
+  "schema_version": "0.4.0",
+  "uid": "01a2d1db-d0b9-7279-984e-24e78d8bd372",
+  "last_number": 21,
+  "allocations": [
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24e87c49130e",
+      "code": "RUL-001"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24e9bdb1aad6",
+      "code": "RUL-002"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24ea7448badb",
+      "code": "RUL-003"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24eb100c4b06",
+      "code": "RUL-004"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24ecb842646b",
+      "code": "RUL-005"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24ed52f79f1e",
+      "code": "RUL-006"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24eeddef4e82",
+      "code": "RUL-007"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24ef1a2fc111",
+      "code": "RUL-008"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f00b6f844b",
+      "code": "RUL-009"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f1c75672eb",
+      "code": "RUL-010"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f220d850a2",
+      "code": "RUL-011"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f381d5dd95",
+      "code": "RUL-012"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f4b41efa0e",
+      "code": "RUL-013"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f51828ef68",
+      "code": "RUL-014"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f666268f7d",
+      "code": "RUL-015"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f74fe51e7c",
+      "code": "RUL-016"
+    },
+    {
+      "uid": "01a2d1db-d0b9-7279-984e-24f839e569e4",
+      "code": "RUL-017"
+    },
+    {
+      "uid": "01a2d1db-d0ba-740e-b36b-356d678e5106",
+      "code": "RUL-018"
+    },
+    {
+      "uid": "01a2d1db-d0ba-740e-b36b-356ed24d03d2",
+      "code": "RUL-019"
+    },
+    {
+      "uid": "01a2d1db-d0ba-740e-b36b-356f21abe88d",
+      "code": "RUL-020"
+    },
+    {
+      "uid": "01a2d1db-d0ba-740e-b36b-3570659cc46f",
+      "code": "RUL-021"
+    }
+  ]
+}

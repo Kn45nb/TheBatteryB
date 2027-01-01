@@ -1,22 +1,28 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
     {
-      "code": "coding.naming",
+      "uid": "01a2d1db-d0b9-7279-984e-24f666268f7d",
+      "code": "RUL-015",
+      "key": "coding.naming",
       "policy": "OVERRIDABLE",
       "type": "text",
       "guide": "GUIDE.md",
       "value": "module_conventions"
     },
     {
-      "code": "coding.review_dependencies",
+      "uid": "01a2d1db-d0b9-7279-984e-24f74fe51e7c",
+      "code": "RUL-016",
+      "key": "coding.review_dependencies",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "coding.checks",
+      "uid": "01a2d1db-d0b9-7279-984e-24f839e569e4",
+      "code": "RUL-017",
+      "key": "coding.checks",
       "policy": "EXTEND_ONLY",
       "type": "set",
       "guide": "GUIDE.md",

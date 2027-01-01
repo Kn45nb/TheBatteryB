@@ -1,16 +1,44 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.7.0"
+version: "1.10.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:42:07+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P5.3 · Hồ sơ công việc
+
+Kn45nb xác nhận [STD-Q23](../decisions/ADR-0019.md) phương án C và duyệt 212–256. Bắt đầu trên [RC14](../devices/KN45N-RC14-UD.md), main tại `38e144f`, với 72 tệp P5.1–P5.2 thay đổi local. Kn45nb tự commit và push.
+
+- 212–234. [Core 0.5.0](../../.core/CHANGELOG.md) có sáu schema và mẫu, [CLI chỉ đọc](../../README.md#tra-cứu-hồ-sơ-công-việc) và kiểm tra quan hệ. Giữ Rule Policy 0.4.0.
+- 235–242. Python 3.14.11 trong repo đã cấp sáu UUIDv7 chính thức cho PRJ-001, BR-001, TSK-001, SUB-001, SES-001 và DEV-001. Tổng 28 UID khác nhau gồm 22 UID quy tắc và RuleSet đã có. Các Code công việc là provisional. Không nhập lịch sử cũ.
+- 243–250. Doctor, Identity và 40 kiểm thử đạt. Đã tra cả sáu hồ sơ bằng Code ngắn, đường dẫn đầy đủ và UID. TSK-999 bị từ chối với mã 2. Đã kiểm tra thiếu trường, sai Device, trùng UID, sai cha, Subtask cấp hai, vòng phụ thuộc, nhiều công việc trên một máy và hai máy cùng Branch bằng dữ liệu trong bộ nhớ. Chưa thử liên máy thật, chưa chạy nghiệm thu tổng hợp V04–V12.
+- 251–256. Đã cập nhật phiên bản và bàn giao. Chưa tự cấp Code, thực thi Claim hay thay đổi bộ đếm Q&A. Tiếp tục theo [backlog](BACKLOG.md).
+
+## P5.2 · Hybrid ID cho Rule Policy
+
+Kn45nb xác nhận [STD-Q22](../decisions/ADR-0018.md) và duyệt 177–211. Bắt đầu trên [RC14](../devices/KN45N-RC14-UD.md), nhánh main tại `38e144f` với 56 tệp thay đổi của P5.1 chưa commit. Giữ nguyên các thay đổi đó. [Core 0.4.0](../../.core/CHANGELOG.md) dùng schema 0.4.0.
+
+- 179–194 và 200–201. Python 3.14.11 trong repo qua identity.generate đã cấp 22 UUIDv7 duy nhất, gồm một [RuleSet Core](../../.core/rules/RULESET.yaml) và 21 Rule. So với HEAD, cả 21 giữ nguyên giá trị, kiểu, Policy, guide và tên cũ dưới trường key. Giữ PER-001–004.
+- 195–199 và 202–205. Doctor, Identity và 25 kiểm thử đạt. Dữ liệu thử trong bộ nhớ kiểm tra trùng Code theo phạm vi, đổi Code, Key, nhóm, tham chiếu thiếu, định dạng cũ, sai quyền và xung đột V02–V03. CLI trên checkout Pico trả 21 quy tắc không lỗi. RUL-011 có giá trị 10 khi tra bằng UID, Code, Code kèm phạm vi và Key.
+- Không cấp UID cho thực thể công việc. Chưa chạy V04–V12 hoặc thử liên máy. Kn45nb tự commit và push.
+
+## P5.0 và P5.1 · Runtime và UUIDv7
+
+Trên [RC14](../devices/KN45N-RC14-UD.md), `main` tại `38e144f`, sạch lúc bắt đầu. Đã ghi STD-Q21 theo [ADR-0017](../decisions/ADR-0017.md). Câu tiếp theo nếu có là STD-Q22, mốc rà mặc định STD-Q30.
+
+- **145–148**. Python 3.13.1 thiếu uuid7. .NET 10.0.14 và Node.js 24.22.3 mỗi bên sinh 10.000 mã. Đủ 20.000 mã khác nhau, đúng dạng, version, variant và khoảng thời gian. Cùng mili giây có 4.976 và 4.911 lần giảm theo thứ tự từ điển. Không có lần giảm giữa hai mili giây khác nhau.
+- **149–176**. [Core 0.3.0](../../.core/CHANGELOG.md) dùng [Python 3.14.11](../../.core/runtime/RUNTIME.yaml). SHA-256 của ZIP khớp Python.org. Đã so khớp 37 tệp, 24.545.714 byte, giữ giấy phép và xóa ZIP tạm.
+- **167–168**. Python đóng gói sinh 100.000 mã trong bộ nhớ một tiến trình. Không trùng, sai định dạng, version, variant hay thời gian. 98.979 cặp liên tiếp cùng mili giây, 1.020 cặp khác mili giây, không có cặp giảm. Kết quả mẫu không bảo đảm thứ tự liên máy.
+- **169–170**. PATH chỉ còn System32, PYTHONHOME và PYTHONPATH trỏ tới đường dẫn không tồn tại trong tiến trình thử. Doctor và identity --check đạt, CLI Pico trả 21 quy tắc không lỗi, 13 kiểm thử Rule Policy và 5 kiểm thử Identity đạt. Chưa ngắt mạng vật lý hoặc thử clone trên máy thứ hai. Chưa chạy V04–V12, chưa build hay thử bo trong đợt này.
+
+Chưa cấp UID chính thức. Kn45nb tự commit và push.
 
 ## P4.0 và P4.1 · Rule Policy
 

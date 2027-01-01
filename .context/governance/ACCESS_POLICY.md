@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ACCESS-001
 title: "Phạm vi truy cập Template_Project_Kn45nb"
-version: "2.1.0"
+version: "2.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:34:09+07:00"
+updated_at: "2027-01-01T22:22:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -28,6 +28,10 @@ device: "KN45N-RC14-UD"
 | `build-pico/`, `build/`, `build-offline/` | Đầu ra cục bộ. Kiểm tra đúng đích và quyền trước khi tạo, ghi hoặc dọn. |
 | Mã mới, công cụ, cấu hình và sản phẩm build | Xác định đường dẫn và quyền cần thiết trước khi tạo hay thay đổi. Không tự chạy script vừa đọc. |
 | `.git/` | Tra cứu qua Git theo [PERMISSIONS.md](PERMISSIONS.md). Không sửa trực tiếp dữ liệu nội bộ. |
+
+## Công cụ bên thứ ba trong Core
+
+[Runtime](../../.core/runtime/README.md) và [core.cmd](../../core.cmd) thuộc phạm vi kiểm soát của Core. Đối chiếu nguồn, phiên bản, danh mục tệp và giấy phép trước khi cập nhật. Trình riêng quyền mạng, giải nén, chạy thử và dọn tệp. Không tự cài gói, đổi PATH hoặc sửa runtime theo môi trường cá nhân. Kiểm tra toàn vẹn không cấp quyền thực thi hay ghi UID chính thức.
 
 ## Ngoài checkout
 

@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.4.0"
+version: "1.7.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:42:07+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -32,17 +32,44 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 | Lớp | Nguồn | Cách dùng |
 | --- | --- | --- |
-| Core | [0.2.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
+| Core | [0.5.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
 | Platform | [Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | Kiểm kê SDK, công cụ, giấy phép và phần chưa kiểm chứng |
 | Project | [Context](.context/INDEX.md) | Mục tiêu, quyền, tùy chỉnh, quyết định và bàn giao riêng |
 
-## Kiểm tra Rule Policy
+## Chạy Core trên Windows x64
 
-Từ gốc repo, dùng Python 3.13 (đã thử 3.13.1). [Công cụ](.core/scripts/rules.py) chỉ đọc, chạy offline với thư viện chuẩn. Dùng YAML 1.2 theo cú pháp JSON như [nhóm workflow](.core/rules/workflow/RULES.yaml). Dùng dấu nháy kép cho khóa và chuỗi, không dùng chú thích hoặc YAML dạng thụt dòng. Bộ kiểm tra chỉ hỗ trợ các từ khóa trong [schema đi kèm](.core/schemas/RULES.schema.json).
+Repo có sẵn [Python 3.14.11 Embeddable](.core/runtime/README.md). Sau khi kiểm tra nguồn checkout, mở PowerShell ở gốc repo. Các lệnh sau dùng [core.cmd](core.cmd) và không cần cài Python hệ thống.
 
 ```powershell
-python -B .core/scripts/rules.py --platform raspberry-pi-pico
-python -B .core/scripts/tests/test_rules.py -v
+.\core.cmd doctor
+.\core.cmd identity --check
+.\core.cmd test
+```
+
+Doctor kiểm tra runtime, Rule Policy của các Platform đã chọn và hồ sơ Project. Identity chỉ thử sinh UUIDv7 trong bộ nhớ. Test chạy Rule Policy, Identity và Records. Công cụ biên dịch Pico có yêu cầu riêng.
+
+## Tra cứu hồ sơ công việc
+
+[PROJECT.yaml](.context/PROJECT.yaml) nhận diện Template gốc. Từ P5.3, mỗi hồ sơ dùng một UID cố định. Code dễ đọc và có thể lặp ở phạm vi khác. Tham khảo [mẫu hồ sơ](.core/templates/records/README.md) và [STD-Q23](.context/decisions/ADR-0019.md).
+
+```powershell
+.\core.cmd records --validate
+.\core.cmd records --tree
+.\core.cmd records --devices
+.\core.cmd records --code TSK-001
+.\core.cmd records --code PRJ-001/BR-001/TSK-001/SUB-001
+$task = .\core.cmd records --code TSK-001 | ConvertFrom-Json
+.\core.cmd records --uid $task.uid
+```
+
+Các lệnh chỉ đọc. Mã thoát 0 khi thành công, 2 khi dữ liệu hoặc lựa chọn không hợp lệ. Nếu Code ngắn có nhiều kết quả, dùng một đường dẫn đầy đủ được báo hoặc UID. Việc chọn Platform của records và doctor dựa vào PROJECT.yaml. Khi tạo dự án khác, không sử dụng UID Project, hồ sơ công việc hoặc quyền của Template gốc.
+
+## Kiểm tra Rule Policy
+
+Dùng runtime trong repo. [Công cụ](.core/scripts/rules.py) chỉ đọc, chạy offline với thư viện chuẩn. Dùng YAML 1.2 theo cú pháp JSON như [nhóm workflow](.core/rules/workflow/RULES.yaml). Dùng dấu nháy kép cho khóa và chuỗi, không dùng chú thích hoặc YAML dạng thụt dòng. Bộ kiểm tra chỉ hỗ trợ các từ khóa trong [schema đi kèm](.core/schemas/RULES.schema.json).
+
+```powershell
+.\core.cmd rules --platform raspberry-pi-pico
 ```
 
 Công cụ nạp sáu nhóm Core, tiếp đến các Platform chỉ định bằng cách lặp `--platform`, cuối cùng là Project. Bỏ tùy chọn để chạy Core và Project. Không tự chọn Platform. Mỗi nhóm có một RULES.yaml ở các vị trí sau.
@@ -51,13 +78,24 @@ Công cụ nạp sáu nhóm Core, tiếp đến các Platform chỉ định bằ
 - Platform dùng `.platform/<name>/rules/<group>/RULES.yaml`.
 - Project dùng `.context/overrides/<group>/RULES.yaml`.
 
-Quy tắc mới cần Code duy nhất và GUIDE.md cùng thư mục. Khi thay đổi giá trị kế thừa chỉ ghi target và value. Ví dụ cho Project muốn rà Context sau mỗi 5 câu, trong `.context/overrides/workflow/RULES.yaml` sau khi được duyệt.
+Mỗi quy tắc có UID cố định, Code ngắn trong RuleSet và Key để tìm kiếm. [RuleSet Core](.core/rules/RULESET.yaml) quản lý cả sáu nhóm. Nguồn khai báo mới cần RULESET.yaml ngay trên thư mục nhóm, GUIDE.md cạnh RULES.yaml và mã khớp allocations. Platform dùng `.platform/<name>/rules/RULESET.yaml`, Project dùng `.context/overrides/RULESET.yaml`. Nếu chỉ ghi đè thì bỏ qua tệp đăng ký và chỉ khai báo target_uid cùng value.
+
+```powershell
+.\core.cmd rules --validate --platform raspberry-pi-pico
+.\core.cmd rules --code RUL-011
+.\core.cmd rules --key workflow.qa_interval
+.\core.cmd rules --uid 01a2d1db-d0b9-7279-984e-24f220d850a2
+```
+
+Nếu Code hoặc Key trùng giữa nhiều RuleSet, thêm `--scope` kèm UID RuleSet được báo hoặc chọn trực tiếp bằng `--uid`. Lệnh `--validate` trả số lượng, phạm vi và lỗi. Lệnh tra cứu vẫn kiểm tra cả lần nạp.
+
+Ví dụ cho Project muốn rà Context sau mỗi 5 câu, trong `.context/overrides/workflow/RULES.yaml` sau khi được duyệt.
 
 ```json
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
-    {"target": "workflow.qa_interval", "value": 5}
+    {"target_uid": "01a2d1db-d0b9-7279-984e-24f220d850a2", "value": 5}
   ]
 }
 ```
@@ -72,7 +110,7 @@ Quy tắc mới cần Code duy nhất và GUIDE.md cùng thư mục. Khi thay đ
 
 Đọc `effective` và `sources` để biết giá trị cùng chuỗi nguồn. Mã thoát 0 khi hợp lệ, 1 khi có xung đột hoặc vi phạm Policy, 2 khi đầu vào không hợp lệ. Với mã 1, xem `errors`, dừng phần phụ thuộc và chỉ dùng kết quả độc lập còn lại. Với mã 2, dừng áp dụng toàn bộ lần nạp. Luôn đối chiếu GUIDE.md và các giới hạn riêng của Project. Công cụ không cấp quyền hay tự sửa tệp.
 
-Core 0.2.0 dùng Code tạm trong target. Chờ P5 kiểm chứng UUIDv7 trước khi tạo liên kết chính thức theo UID. Không đổi Code đang được tham chiếu trong thời gian này.
+Khi nâng từ bản dùng target dạng Code, xem [hướng dẫn chuyển đổi](.core/CHANGELOG.md#nâng-cấp-dự-án-dùng-schema-cũ). Không tự cấp lại UID đã kế thừa.
 
 ## Build firmware tham khảo
 

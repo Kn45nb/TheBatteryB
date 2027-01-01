@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-SECURITY-001
 title: "Bảo vệ dữ liệu"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T22:26:13+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -36,3 +36,11 @@ Dừng thao tác có nguy cơ làm lộ dữ liệu, bảo toàn trạng thái v
 ## Dữ liệu khi tạo dự án con
 
 Rà soát cả metadata, ví dụ, nhật ký và cấu hình trước khi sao chép hoặc chia sẻ. Chỉ giữ thông tin cần cho dự án đích. Loại định danh riêng của máy nguồn, đường dẫn cá nhân và dữ liệu xác thực theo phân loại ở trên. Với log kiểm thử, giữ điều kiện và kết quả có thể đối chiếu, che dữ liệu nhận diện người dùng hoặc thiết bị.
+
+## Hybrid ID
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-008](RULES.yaml) | security.protect_secrets | LOCKED |
+| [RUL-009](RULES.yaml) | security.sanitize_evidence | LOCKED |
+| [RUL-010](RULES.yaml) | security.inherit_grants | LOCKED |

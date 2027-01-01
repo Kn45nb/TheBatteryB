@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-DOCUMENTATION-001
 title: "Quản lý tài liệu"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T22:26:13+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -84,3 +84,12 @@ Giữ đủ sáu bước Extended Core mỗi phiên. Dùng giới hạn mềm th
 3. Khi chuyển tài liệu sang lưu trữ, kiểm tra nguồn kế nhiệm, các nội dung còn hiệu lực và mọi nơi dẫn tới tệp cũ. Trình duyệt riêng thao tác di chuyển, cập nhật INDEX và từng tệp tham chiếu. Giữ đường dẫn đang dùng cho đến khi có phương án chuyển tiếp hợp lệ.
 4. Ghi đúng phạm vi đã duyệt. Kiểm tra YAML, ID, trạng thái, đường dẫn, anchor, định dạng, diff và tệp mới. Với Mermaid, ghi rõ mức kiểm chứng nếu chưa xem bản render.
 5. Theo quy trình bàn giao, báo kết quả, mục còn chờ và trạng thái đồng bộ. Đề xuất riêng các cập nhật PROGRESS, TODO và HANDOFF. Khi đổi máy, kiểm tra lại thời hạn quyền.
+
+## Hybrid ID
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-018](RULES.yaml) | documentation.stable_id | LOCKED |
+| [RUL-019](RULES.yaml) | documentation.filename | OVERRIDABLE |
+| [RUL-020](RULES.yaml) | documentation.metadata | EXTEND_ONLY |
+| [RUL-021](RULES.yaml) | documentation.check_links | LOCKED |

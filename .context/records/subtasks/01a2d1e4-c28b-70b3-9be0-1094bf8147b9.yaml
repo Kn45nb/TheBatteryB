@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.5.0",
+  "type": "SUBTASK",
+  "uid": "01a2d1e4-c28b-70b3-9be0-1094bf8147b9",
+  "code": "SUB-001",
+  "code_state": "provisional",
+  "name": "Triển khai và kiểm chứng P5.3",
+  "created_at": "2027-01-01T22:35:59+07:00",
+  "updated_at": "2027-01-01T22:35:59+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
+  "assignment": {
+    "mode": "EXCLUSIVE",
+    "device_uids": [
+      "01a2d1e4-c28b-70b3-9be0-10966fb6e62f"
+    ]
+  },
+  "resources": {
+    "owned": [
+      ".core/schemas/",
+      ".core/scripts/",
+      ".core/templates/records/",
+      ".context/records/",
+      ".context/PROJECT.yaml"
+    ],
+    "shared": [
+      ".context/management/",
+      ".context/HANDOFF.md"
+    ],
+    "reference": [
+      ".core/rules/"
+    ],
+    "excluded": [
+      ".git/"
+    ]
+  },
+  "depends_on": []
+}

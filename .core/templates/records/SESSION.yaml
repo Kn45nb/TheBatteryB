@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.5.0",
+  "type": "SESSION",
+  "uid": "<UUIDv7>",
+  "code": "SES-<number>",
+  "code_state": "provisional",
+  "name": "<name>",
+  "created_at": "<ISO8601>",
+  "updated_at": "<ISO8601>",
+  "project_uid": "<project_uid>",
+  "parent_uid": "<parent_uid>",
+  "device_uid": "<device_uid>"
+}

@@ -1,15 +1,19 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
     {
-      "code": "workflow.qa_interval",
+      "uid": "01a2d1db-d0b9-7279-984e-24f220d850a2",
+      "code": "RUL-011",
+      "key": "workflow.qa_interval",
       "policy": "CONFIGURABLE",
       "type": "positive_integer",
       "guide": "GUIDE.md",
       "value": 10
     },
     {
-      "code": "workflow.qa_scopes",
+      "uid": "01a2d1db-d0b9-7279-984e-24f381d5dd95",
+      "code": "RUL-012",
+      "key": "workflow.qa_scopes",
       "policy": "EXTEND_ONLY",
       "type": "set",
       "guide": "GUIDE.md",
@@ -21,14 +25,18 @@
       ]
     },
     {
-      "code": "workflow.design_before_implementation",
+      "uid": "01a2d1db-d0b9-7279-984e-24f4b41efa0e",
+      "code": "RUL-013",
+      "key": "workflow.design_before_implementation",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "workflow.subtask_nesting",
+      "uid": "01a2d1db-d0b9-7279-984e-24f51828ef68",
+      "code": "RUL-014",
+      "key": "workflow.subtask_nesting",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",

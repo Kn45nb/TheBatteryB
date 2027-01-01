@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-MEMORY-001
 title: "Kinh nghiệm làm việc với Template_Project_Kn45nb"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T22:22:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -19,6 +19,10 @@ Dùng tiếng Việt, giữ thuật ngữ kỹ thuật và tên tệp bằng ti�
 ## Đọc bằng chứng
 
 Đối chiếu [tiến độ](../management/PROGRESS.md) với checkout và Device thực tế. Ghi rõ kết quả nào thuộc máy nguồn, bản clone hay phần cứng đã thử. Không chuyển số đo, câu hỏi hoặc quyền giữa các dự án.
+
+## Môi trường Core trên RC14
+
+[Core 0.3.0](../../.core/CHANGELOG.md) dùng Python 3.14.11 Embeddable Windows x64 qua `.\core.cmd`. [Manifest runtime](../../.core/runtime/RUNTIME.yaml) là nguồn kiểm tra phiên bản và SHA-256. Python hệ thống 3.13.1 trên RC14 thiếu uuid7. Nếu doctor lỗi, xem [quy trình khôi phục](../../.core/runtime/README.md) và giữ bản nháp. Không suy ra trạng thái toolchain Pico từ kết quả kiểm tra Core.
 
 ## Lịch sử kỹ thuật TheBatteryB
 

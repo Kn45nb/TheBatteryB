@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-INDEX-001
 title: "Chỉ mục Context của Template_Project_Kn45nb"
-version: "3.0.0"
+version: "3.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -16,7 +16,7 @@ device: "KN45N-RC14-UD"
 
 1. [AGENTS](../AGENTS.md) quy định cách làm việc.
 2. [INDEX](INDEX.md) và ba chính sách về [quyền thao tác](governance/PERMISSIONS.md), [phạm vi truy cập](governance/ACCESS_POLICY.md) và [bảo mật](governance/SECURITY.md) là tài liệu bắt buộc.
-3. [PROJECT](PROJECT.md) ghi mục tiêu Template và phạm vi Platform.
+3. [PROJECT](PROJECT.md) ghi mục tiêu Template và phạm vi Platform. Đối chiếu [PROJECT.yaml](PROJECT.yaml) để nhận diện Project và cấu hình đã chọn.
 4. [WORKFLOW](conventions/WORKFLOW.md) quy định Q&A, phê duyệt và kiểm chứng.
 5. [PROGRESS](management/PROGRESS.md) ghi bằng chứng hiện có.
 6. [HANDOFF](HANDOFF.md) xác định điểm tiếp tục.
@@ -39,6 +39,10 @@ Trong bước 2 và bước 4, đọc đầy đủ hướng dẫn Core tương �
 | [CODING](conventions/CODING.md) | [Quy ước lập trình](../.core/rules/coding/GUIDE.md) |
 
 Đối chiếu [VERSION](../.core/VERSION), [CHANGELOG](../.core/CHANGELOG.md) và [kiểm kê Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml).
+
+## Hồ sơ công việc
+
+Đối chiếu [STD-Q23](decisions/ADR-0019.md) và [cách tra cứu](../README.md#tra-cứu-hồ-sơ-công-việc). Dùng UID để nối [Branch](records/branches/), [Task](records/tasks/), [Subtask](records/subtasks/), [Session](records/sessions/) và [Device](records/devices/). Kiểm tra [hồ sơ kỹ thuật](devices/INDEX.md) trước khi tiếp tục trên máy khác. Nếu thiếu hồ sơ hoặc sai UID, dừng phần phụ thuộc, không tự sinh lại UID.
 
 ## Điều hướng theo nhiệm vụ
 

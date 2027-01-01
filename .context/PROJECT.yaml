@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.5.0",
+  "type": "PROJECT",
+  "uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "code": "PRJ-001",
+  "code_state": "provisional",
+  "name": "Template_Project_Kn45nb",
+  "created_at": "2027-01-01T22:35:59+07:00",
+  "updated_at": "2027-01-01T22:35:59+07:00",
+  "platforms": [
+    "raspberry-pi-pico"
+  ],
+  "sync_mode": "BASIC"
+}

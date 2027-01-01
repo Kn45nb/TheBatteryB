@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-PERMISSIONS-001
 title: "Quyền và phê duyệt"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T22:26:13+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -47,3 +47,12 @@ T1–T4 hết hiệu lực khi đổi máy hoặc mở phiên mới. Áp dụng 
 ## Lệnh quyền
 
 Nhận tiếng Việt tương đương hoặc tiền tố `Permission` với `Status`, `Review`, `History` để tra quyền theo bằng chứng hiện có, `Grant`, `Approve`, `Reject` để quyết định, `Revoke`, `Revoke All` để thu hồi. `Lock` giới hạn ở đọc được phép. `Unlock` cho phép nhận cấp quyền mới, không phục hồi quyền đã thu hồi.
+
+## Hybrid ID
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-004](RULES.yaml) | permissions.approve_operations | EXTEND_ONLY |
+| [RUL-005](RULES.yaml) | permissions.governance_per_file | LOCKED |
+| [RUL-006](RULES.yaml) | permissions.code_by_function | LOCKED |
+| [RUL-007](RULES.yaml) | permissions.separate_git_approval | LOCKED |

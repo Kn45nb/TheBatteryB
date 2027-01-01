@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ADR-INDEX-001
 title: "Quyết định của Template_Project_Kn45nb"
-version: "1.3.0"
+version: "1.6.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:14:07+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -21,6 +21,9 @@ device: "KN45N-RC14-UD"
 | [0014](ADR-0014.md) | STD-Q11–Q14 | Hybrid ID, UUIDv7, Scoped Code và xử lý trùng mã |
 | [0015](ADR-0015.md) | STD-Q15–Q17 | Cấu trúc lưu trữ, vòng đời và Rule Policy |
 | [0016](ADR-0016.md) | STD-Q18–Q20 | Phân công, Claim/Release và bàn giao Session |
+| [0017](ADR-0017.md) | STD-Q21 | Python Embeddable trong Core |
+| [0018](ADR-0018.md) | STD-Q22 | Hybrid ID cho Rule Policy và phạm vi RuleSet |
+| [0019](ADR-0019.md) | STD-Q23 | Khởi tạo sáu loại hồ sơ từ P5.3 |
 
 P2 đã chốt thiết kế. Theo dõi [tiến độ](../management/PROGRESS.md) và [phạm vi P3](../management/BACKLOG.md#p3--tách-core-platform-và-project) để phân biệt quyết định với kết quả triển khai.
 

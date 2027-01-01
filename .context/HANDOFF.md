@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-HANDOFF-001
 title: "Bàn giao Template_Project_Kn45nb"
-version: "2.5.0"
+version: "2.8.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:42:07+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,12 +14,12 @@ device: "KN45N-RC14-UD"
 
 ## Phát triển Template gốc
 
-**P4.0–P4.1 hoàn thành tại local. Tiếp theo trình duyệt P5, bắt đầu bằng kiểm chứng bộ sinh UUIDv7 theo [ADR-0014](decisions/ADR-0014.md).**
+**P5.3 hoàn thành tại local. Tiếp theo trình duyệt P5.4 về Scoped Code, chuyển phạm vi và xử lý xung đột.**
 
-1. Đọc [Extended Core](INDEX.md#extended-core) và [Core 0.2.0](../.core/CHANGELOG.md). Đợt P4.0–P4.1 bắt đầu trên [RC14](devices/KN45N-RC14-UD.md), nhánh `main` tại `941f0e3`. Kn45nb tự commit và push. Khi đổi máy, kiểm tra HEAD và đủ 3.610 tệp SDK trong Platform.
-2. [V01–V03 đã đạt](management/PROGRESS.md). [Rule Policy](../README.md#kiểm-tra-rule-policy) dùng Code tạm. Chưa cấp UID chính thức. Khi chuyển sang UID, kiểm tra lại sáu nhóm và các tham chiếu. Chưa build do thiếu công cụ trên máy. Xem [Manifest](../PLATFORM_MANIFEST.md) và theo dõi V10 ở P7.
-3. Giữ mốc STD-Q20. Nếu phát sinh quyết định mới, tiếp tục STD-Q21 và rà ở STD-Q30 theo [quy trình](conventions/WORKFLOW.md#cập-nhật-sau-mỗi-10-câu-thảo-luận).
-4. Quyền 126–144 kết thúc cùng đợt P4.0–P4.1. Trình riêng từng tệp quản trị và từng nhóm mã theo [quyền thao tác](governance/PERMISSIONS.md) trước khi ghi. Phạm vi hiện tại đến P9. P10 để sau.
+1. Đọc [Extended Core](INDEX.md#extended-core), [Core 0.5.0](../.core/CHANGELOG.md) và [STD-Q23](decisions/ADR-0019.md). Bắt đầu P5.3 trên [RC14](devices/KN45N-RC14-UD.md), main tại `38e144f`, khi P5.1–P5.2 chưa commit. Kn45nb tự commit và push.
+2. [PRJ-001](PROJECT.yaml) → [BR-001](records/branches/01a2d1e4-c28b-70b3-9be0-109235179b4a.yaml) → [TSK-001](records/tasks/01a2d1e4-c28b-70b3-9be0-109384ddd5fc.yaml) → [SUB-001](records/subtasks/01a2d1e4-c28b-70b3-9be0-1094bf8147b9.yaml) → [SES-001](records/sessions/01a2d1e4-c28b-70b3-9be0-10959216e808.yaml) trên [DEV-001](records/devices/01a2d1e4-c28b-70b3-9be0-10966fb6e62f.yaml). Giữ 28 UID chính thức. Sáu Code mới chờ đối chiếu lịch sử theo [ADR-0014](decisions/ADR-0014.md). Phiên tiếp theo cần Session riêng khi được duyệt.
+3. Theo [kết quả P5.3](management/PROGRESS.md), lịch sử trước mốc này nằm trong Markdown. Giữ mốc STD-Q23. Nếu có quyết định mới, tiếp tục STD-Q24 và rà ở STD-Q30 theo [quy trình](conventions/WORKFLOW.md#cập-nhật-sau-mỗi-10-câu-thảo-luận).
+4. Quyền 212–256 kết thúc cùng P5.3. Trình từng tệp quản trị và nhóm mã theo [quyền thao tác](governance/PERMISSIONS.md) trước khi ghi. Phạm vi đến P9. P10 để sau.
 
 ## Dự án con
 

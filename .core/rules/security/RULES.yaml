@@ -1,22 +1,28 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.4.0",
   "rules": [
     {
-      "code": "security.protect_secrets",
+      "uid": "01a2d1db-d0b9-7279-984e-24ef1a2fc111",
+      "code": "RUL-008",
+      "key": "security.protect_secrets",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "security.sanitize_evidence",
+      "uid": "01a2d1db-d0b9-7279-984e-24f00b6f844b",
+      "code": "RUL-009",
+      "key": "security.sanitize_evidence",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
     },
     {
-      "code": "security.inherit_grants",
+      "uid": "01a2d1db-d0b9-7279-984e-24f1c75672eb",
+      "code": "RUL-010",
+      "key": "security.inherit_grants",
       "policy": "LOCKED",
       "type": "boolean",
       "guide": "GUIDE.md",

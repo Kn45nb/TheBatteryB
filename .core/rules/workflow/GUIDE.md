@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-WORKFLOW-001
 title: "Quy trình làm việc"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T22:26:13+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -86,3 +86,12 @@ Sau mỗi nhiệm vụ thay đổi trạng thái, kể cả khi chỉ chốt quy
 | Tài liệu chuyên môn hoặc ADR | Quyết định quan trọng, căn cứ, hệ quả và liên kết tới nội dung bị thay thế |
 
 Trong lúc chờ duyệt, nêu các cập nhật còn thiếu trong hội thoại. Gợi ý `Context Update` khi chốt quyết định, `Context Handoff` khi chuyển phiên và `Context Resume` khi tiếp tục. Dùng INDEX để xác định đường dẫn hiện hành trước mỗi lần cập nhật.
+
+## Hybrid ID
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-011](RULES.yaml) | workflow.qa_interval | CONFIGURABLE |
+| [RUL-012](RULES.yaml) | workflow.qa_scopes | EXTEND_ONLY |
+| [RUL-013](RULES.yaml) | workflow.design_before_implementation | LOCKED |
+| [RUL-014](RULES.yaml) | workflow.subtask_nesting | LOCKED |

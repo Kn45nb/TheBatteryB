@@ -1,16 +1,39 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.1.0"
+version: "1.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:41:00+07:00"
+updated_at: "2027-01-01T22:38:03+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## 0.5.0 · Hồ sơ công việc
+
+Thêm [sáu mẫu và schema](templates/records/README.md), [Records](scripts/records.py) và [kiểm thử](scripts/tests/test_records.py). Core và schema Records dùng 0.5.0. Rule Policy vẫn dùng schema 0.4.0.
+
+Doctor cần .context/PROJECT.yaml, kiểm tra Platform do Project chọn, UID, các liên kết và hồ sơ Device. Trước khi nâng cấp dự án cũ, trình tạo Project và các hồ sơ thuộc chính dự án đó trên bản sao đã duyệt. Giữ định danh có sẵn. Không sao chép dữ liệu công việc từ Template. Lệnh rules vẫn nhận --platform riêng. Chạy doctor, records --validate và test trước khi áp dụng. Khi cần khôi phục, giữ dữ liệu đã tạo và trình phục hồi cả gói Core tương thích.
+
+## 0.4.0 · Hybrid ID cho Rule Policy
+
+Đổi định dạng từ schema 0.2.0 sang [RULES 0.4.0](schemas/RULES.schema.json) và [RULESET 0.4.0](schemas/RULESET.schema.json). Kết quả effective dùng UID làm khóa. Lệnh rules hỗ trợ --validate, --code, --key, --uid và --scope. Doctor kiểm tra cả Core và Project mặc định. Truyền --platform cho rules để kiểm tra thêm Platform.
+
+### Nâng cấp dự án dùng schema cũ
+
+1. Trên bản sao được duyệt, lưu lại bản Core cũ, các tùy chỉnh, danh sách Platform và giá trị hiệu lực. Cập nhật đồng bộ schema, scripts, VERSION, [RuleSet Core](rules/RULESET.yaml) và sáu cặp RULES/GUIDE. Giữ nguyên UID đã cấp của gói.
+2. Với từng target cũ, đối chiếu Key, chủ sở hữu, Policy và giá trị. Khi xác định đúng một nguồn, dùng UID của khai báo đó làm target_uid. Không sinh UID mới cho ghi đè. Nếu thiếu hoặc mơ hồ, dừng phần liên quan và trình đối chiếu. Bộ đọc từ chối target cũ.
+3. Quy tắc riêng cần RuleSet của nguồn sở hữu, UID đã kiểm chứng và Code theo phạm vi. Cập nhật schema_version trong từng tệp đã chuyển đổi. Đối chiếu mọi công cụ đọc effective.
+4. Chạy doctor, test và rules --validate với các Platform của dự án. So sánh giá trị hiệu lực, quyền, UID và số lượng trước khi áp dụng. Khi cần khôi phục, trình lại cả gói cũ và tùy chỉnh tương ứng. Không tự nâng dự án con.
+
+## 0.3.0 · Runtime Windows x64 và Identity
+
+Đóng gói [CPython 3.14.11](runtime/README.md), thêm [launcher](../core.cmd), [doctor](scripts/doctor.py), [identity](scripts/identity.py) và [kiểm thử UUIDv7](scripts/tests/test_identity.py). Khi nâng cấp, đưa cả core.cmd tại gốc vào phạm vi duyệt. Chạy `core.cmd doctor` và `core.cmd test` trên bản sao đã xác minh trước khi áp dụng.
+
+Giữ schema Rule Policy 0.2.0 và Code tạm. Phiên bản Core được kiểm tra riêng. Chưa có cơ chế tự ghi UID. Các lệnh gọi Python hệ thống bên dưới mô tả phiên bản cũ.
 
 ## 0.2.0 · Rule Policy
 
