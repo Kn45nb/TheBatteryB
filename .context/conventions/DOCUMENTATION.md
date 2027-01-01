@@ -1,19 +1,19 @@
 ---
-id: CTX-CONV-DOCUMENTATION-001
+id: CTX-TBB-CONV-DOCUMENTATION-001
 title: "Documentation Conventions"
-version: "2.0.1"
+version: "1.0.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2026-12-16T20:52:14+07:00"
+updated_at: "2027-01-01T01:42:58+07:00"
 updated_by: Codex
-device: "KN45N-RC14-UD"
+device: "KN45N-B550-ARP"
 ---
 
 # Quy ước tài liệu
 
-Áp dụng cho `AGENTS.md` và Shared Project Context của Kn45nb. Khi tạo hoặc chuyển đổi một tài liệu, dùng phần đầu của tệp này làm mẫu. Với tài liệu cũ, giữ nguồn hiện hành cho đến khi bản thay thế được duyệt và kiểm chứng theo [ánh xạ chuyển đổi](../INDEX.md#ánh-xạ-khi-chuyển-đổi).
+Áp dụng cho `AGENTS.md` và Shared Project Context của Kn45nb. Khi tạo hoặc chuyển đổi một tài liệu, dùng phần đầu của tệp này làm mẫu. Với tài liệu cũ, giữ nguồn hiện hành cho đến khi bản thay thế được duyệt và kiểm chứng theo [ánh xạ chuyển đổi](../INDEX.md#điều-hướng-theo-nhiệm-vụ).
 
 ## Tên và định danh
 
@@ -35,7 +35,7 @@ device: "KN45N-RC14-UD"
 | `updated_at` | Thời gian thực hiện lần ghi đã duyệt, ISO 8601 có múi giờ, ví dụ `2026-12-16T20:21:12+07:00` |
 | `updated_by`, `device` | Người hoặc trợ lý thực hiện và tên máy quan sát được. Khi thiếu dữ liệu, ghi “Chưa xác định”. |
 
-Đánh giá cả metadata theo [quy định bảo vệ dữ liệu](../governance/SECURITY.md#phân-loại-d0d3). Tránh chép thông tin xác thực, dữ liệu nhạy cảm và đường dẫn cá nhân vào ví dụ.
+Đánh giá cả metadata theo [quy định bảo vệ dữ liệu](../governance/SECURITY.md). Tránh chép thông tin xác thực, dữ liệu nhạy cảm và đường dẫn cá nhân vào ví dụ.
 
 ## Phiên bản và trạng thái
 
@@ -62,7 +62,7 @@ Có thể duyệt thẳng bản đề xuất trong hội thoại thành `Active`
 - Dùng bảng cho ánh xạ, trạng thái và so sánh. Ghi đơn vị ở tiêu đề cột hoặc ngay cạnh giá trị. Ghi cả hai đầu khoảng và điều kiện bao gồm hay loại trừ khi mô tả ngưỡng.
 - Dùng khối mã có tên ngôn ngữ cho lệnh và ví dụ. Dùng Mermaid cho luồng, trạng thái hoặc trình tự khi sơ đồ giúp làm rõ hành vi. Đặt nhãn ngắn, thể hiện điều kiện chuyển bước và tóm tắt kết quả bằng văn bản để đọc được trên trình xem Markdown đơn giản.
 - Tính liên kết tương đối từ tệp đang đọc, dùng `/` và đúng chữ hoa thường trên Git. Dẫn tới heading cụ thể khi tài liệu có nhiều mục. Kiểm tra cả liên kết đến và đi khi đổi tên, chuyển tệp hoặc sửa heading. Với đường dẫn dự kiến, ghi dưới dạng mã kèm trạng thái và nguồn hiện có.
-- Trong hướng dẫn thao tác, mặc định đường dẫn tính từ gốc checkout. Ghi rõ thư mục bắt đầu nếu khác. Đối chiếu [ranh giới truy cập](../governance/ACCESS_POLICY.md#kiểm-tra-đường-dẫn-và-liên-kết).
+- Trong hướng dẫn thao tác, mặc định đường dẫn tính từ gốc checkout. Ghi rõ thư mục bắt đầu nếu khác. Đối chiếu [ranh giới truy cập](../governance/ACCESS_POLICY.md).
 
 ## Nguồn chính và bằng chứng
 
@@ -76,7 +76,7 @@ Mỗi thông tin có một nơi quản lý chính. Các tài liệu khác chỉ 
 | Hiện trạng | Dẫn tới mã, cấu hình hoặc commit đã đọc. Phân biệt firmware ở HEAD với thay đổi local và firmware đã nạp. |
 | Kết quả kiểm chứng | Ghi đối tượng, phương pháp, môi trường, kết quả thực tế và phần còn thiếu. Phân biệt tính toán, build, kiểm thử trên máy và đo trên bo. |
 
-Ví dụ, `30 FPS` là mục tiêu menu Core 0. Khoảng `33,33 ms` là chu kỳ tính từ mục tiêu đó. Muốn ghi tốc độ thực tế, cần kết quả đo kèm điều kiện đo. Xem [quyết định Core 0](../decisions/INDEX.md#đã-xác-nhận).
+Ví dụ, chu kỳ gửi HID cấu hình 250 ms trong mã tham khảo tương ứng 4 lượt theo lịch mỗi giây. Khi báo số report host thực nhận, cần có log và thời gian quan sát. Xem [kế hoạch kiểm chứng](../verification/BATTERY.md).
 
 ## Dung lượng Context
 
@@ -88,4 +88,4 @@ Giữ đủ sáu bước [Extended Core](../INDEX.md#extended-core) mỗi phiên
 2. Trước khi ghi, đọc lại tệp và so với bản đầu phiên. Nếu có sửa đổi đồng thời, giữ cả hai phiên bản tại chỗ, đối chiếu Git, nguồn, Device và thời gian nếu biết. Khi có bất đồng, tạm dừng phần đó, trình điểm khác biệt đã làm sạch và chờ quyết định. Thời gian mới hơn chỉ là một dữ kiện đối chiếu.
 3. Khi chuyển tài liệu sang lưu trữ, kiểm tra nguồn kế nhiệm, các nội dung còn hiệu lực và mọi nơi dẫn tới tệp cũ. Trình duyệt riêng thao tác di chuyển, cập nhật INDEX và từng tệp tham chiếu. Giữ đường dẫn đang dùng cho đến khi có phương án chuyển tiếp hợp lệ.
 4. Ghi đúng phạm vi đã duyệt. Kiểm tra YAML, ID, trạng thái, đường dẫn, anchor, định dạng, diff và tệp mới. Với Mermaid, ghi rõ mức kiểm chứng nếu chưa xem bản render.
-5. Theo [quy trình bàn giao](WORKFLOW.md#hoàn-thành-và-bàn-giao), báo kết quả, mục còn chờ và trạng thái đồng bộ. Đề xuất riêng các cập nhật PROGRESS, [TODO](../management/BACKLOG.md) và HANDOFF. Khi đổi máy, kiểm tra lại [thời hạn quyền](../governance/PERMISSIONS.md#thời-hạn-và-chuyển-máy).
+5. Theo [quy trình bàn giao](WORKFLOW.md#hoàn-thành-và-bàn-giao), báo kết quả, mục còn chờ và trạng thái đồng bộ. Đề xuất riêng các cập nhật PROGRESS, [TODO](../management/BACKLOG.md) và HANDOFF. Khi đổi máy, kiểm tra lại [thời hạn quyền](../governance/PERMISSIONS.md).

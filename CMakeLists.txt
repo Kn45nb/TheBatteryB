@@ -1,42 +1,74 @@
+# == DO NOT EDIT THE FOLLOWING LINES for the Raspberry Pi Pico VS Code Extension to work ==
+if(WIN32)
+    set(USERHOME $ENV{USERPROFILE})
+else()
+    set(USERHOME $ENV{HOME})
+endif()
+set(sdkVersion 2.3.0)
+set(toolchainVersion 15_2_Rel1)
+set(picotoolVersion 2.3.0)
+set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
+if (EXISTS ${picoVscode})
+    include(${picoVscode})
+endif()
+# ====================================================================================
+# Generated Cmake Pico project file
+
 cmake_minimum_required(VERSION 3.13)
 
-# Chọn bo Pico W và lấy Pico SDK từ thư mục cục bộ của dự án.
-set(PICO_BOARD pico_w)
-include("${CMAKE_CURRENT_LIST_DIR}/pico-sdk-master/pico_sdk_init.cmake")
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-project(main C CXX ASM)
-if(EXISTS "${CMAKE_CURRENT_LIST_DIR}/.tool/pioasm/pioasmConfig.cmake")
-    set(pioasm_DIR "${CMAKE_CURRENT_LIST_DIR}/.tool/pioasm")
+if(WIN32)
+    set(USERHOME $ENV{USERPROFILE})
+else()
+    set(USERHOME $ENV{HOME})
 endif()
+set(sdkVersion 2.3.0)
+set(toolchainVersion 15_2_Rel1)
+set(picotoolVersion 2.3.0)
+set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
+if (EXISTS ${picoVscode})
+    include(${picoVscode})
+endif()
+
+set(PICO_BOARD pico_w CACHE STRING "Board type")
+
+include(pico_sdk_import.cmake)
+
+project(TheBatteryB C CXX ASM)
+
 pico_sdk_init()
 
-# Tạo target firmware và bổ sung mã nguồn của các tác vụ cùng driver.
-add_executable(main main.c)
-
-target_sources(main PRIVATE
-    .mod/Task/task.c
-    .mod/Task1/task1.c
-    .mod/Task2/task2.c
-    .lib/SSD1308/ssd1308.c
+add_executable(TheBatteryB
+        TheBatteryB.c
 )
 
-# Thêm đường dẫn tới header của các tác vụ và driver.
-target_include_directories(main PRIVATE
-    .mod/Task
-    .mod/Task1
-    .mod/Task2
-    .lib/SSD1308
+pico_set_program_name(TheBatteryB "TheBatteryB")
+pico_set_program_version(TheBatteryB "0.1")
+
+# Nếu vẫn muốn giữ file PIO hiện tại trong tree thì cứ để dòng này.
+pico_generate_pio_header(TheBatteryB ${CMAKE_CURRENT_LIST_DIR}/blink.pio)
+
+# Không dùng stdio USB vì nó chiếm USB device.
+pico_enable_stdio_uart(TheBatteryB 0)
+pico_enable_stdio_usb(TheBatteryB 0)
+
+target_link_libraries(TheBatteryB
+        pico_stdlib
+        pico_unique_id
+        tinyusb_device
+        tinyusb_board
+        hardware_spi
+        hardware_i2c
+        hardware_pio
+        pico_cyw43_arch_none
 )
 
-# Liên kết hỗ trợ hai core, đồng bộ liên lõi, I²C và DMA.
-target_link_libraries(main PRIVATE
-    pico_stdlib
-    pico_multicore
-    pico_sync
-    pico_cyw43_arch_none
-    m
-    hardware_i2c
-    hardware_dma
+target_include_directories(TheBatteryB PRIVATE
+        ${CMAKE_CURRENT_LIST_DIR}
+        ${CMAKE_CURRENT_LIST_DIR}/LIB
 )
 
-pico_add_extra_outputs(main)
+pico_add_extra_outputs(TheBatteryB)

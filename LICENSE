@@ -1,69 +1,21 @@
-# RBP_PicoW Noncommercial License
+MIT License
 
-Phiên bản 1.0
+Copyright (c) 2026 Kn45nb
 
-Copyright (c) 2026 Kn45nb (Nguyễn Hiếu Kiên - Nguyen Hieu Kien)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-## 1. Phạm vi
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Giấy phép này áp dụng cho mã nguồn, tài liệu và phần firmware của
-RBP_PicoW mà Kn45nb có quyền cấp phép và phát hành kèm tệp này
-(sau đây gọi chung là “Phần mềm”).
-
-Pico SDK, công cụ build và các thành phần bên thứ ba tiếp tục áp dụng
-giấy phép riêng của từng thành phần.
-
-## 2. Quyền sử dụng phi thương mại
-
-Bạn được miễn phí sử dụng, sao chép, nghiên cứu, sửa đổi, biên dịch
-và phân phối Phần mềm cho mục đích phi thương mại. Quyền này bao gồm
-việc chia sẻ mã nguồn, bản sửa đổi và firmware đã biên dịch.
-
-Học tập cá nhân, nghiên cứu phi thương mại và hoạt động cộng đồng
-miễn phí thuộc phạm vi này nếu việc sử dụng không phục vụ các mục
-đích thương mại nêu tại mục 3.
-
-Khi phân phối bản sao, bản sửa đổi hoặc firmware có chứa Phần mềm,
-bạn phải kèm toàn văn giấy phép này, giữ thông báo bản quyền và ghi
-rõ nếu đã sửa đổi Phần mềm.
-
-## 3. Sử dụng thương mại
-
-Trước khi sử dụng Phần mềm vào mục đích thương mại, bạn phải mua và
-nhận giấy phép thương mại riêng bằng văn bản từ Kn45nb.
-
-Sử dụng thương mại bao gồm:
-
-- (a) Bán, cho thuê hoặc thu phí truy cập mã nguồn, firmware hoặc
-  thiết bị có tích hợp Phần mềm.
-- (b) Tích hợp Phần mềm vào sản phẩm hoặc dịch vụ thương mại, kể cả
-  khi riêng Phần mềm được cung cấp miễn phí.
-- (c) Sử dụng Phần mềm để thực hiện công việc có thù lao, cung cấp
-  dịch vụ có thu phí hoặc phục vụ trực tiếp hoạt động kinh doanh
-  nội bộ.
-- (d) Sử dụng Phần mềm trong hoạt động nhằm tạo doanh thu hoặc lợi ích
-  thương mại, kể cả khi hoạt động chưa có doanh thu hoặc chưa có lãi.
-
-Giá, phạm vi sử dụng và quyền phân phối thương mại được xác định
-trong giấy phép thương mại riêng.
-
-[Liên hệ Kn45nb để mua giấy phép thương mại](https://github.com/Kn45nb/RBP_PicoW)
-
-## 4. Chấm dứt
-
-Quyền được cấp theo giấy phép này tự động chấm dứt nếu bạn vi phạm
-điều khoản. Quyền của những người đã nhận bản sao hợp lệ và tiếp tục
-tuân thủ giấy phép vẫn có hiệu lực.
-
-## 5. Miễn trừ bảo hành và giới hạn trách nhiệm
-
-Phần mềm được cung cấp theo hiện trạng. Trong phạm vi pháp luật
-cho phép, chủ sở hữu bản quyền không đưa ra bảo hành rõ ràng hoặc
-ngụ ý, bao gồm bảo hành về khả năng thương mại, sự phù hợp với mục
-đích cụ thể và việc không xâm phạm quyền của bên thứ ba.
-
-Trong phạm vi pháp luật cho phép, chủ sở hữu bản quyền không chịu
-trách nhiệm đối với thiệt hại phát sinh từ việc sử dụng hoặc không
-thể sử dụng Phần mềm.
-
-Mọi quyền chưa được cấp rõ ràng trong giấy phép này được bảo lưu.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

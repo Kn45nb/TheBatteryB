@@ -1,29 +1,24 @@
 ---
-id: CTX-DEV-INDEX-001
+id: CTX-TBB-DEVICES-001
 title: "Nhận diện Device"
-version: "2.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-category: Devices
-updated_at: "2026-12-16T20:52:14+07:00"
+updated_at: "2027-01-01T21:02:27+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Nhận diện Device
 
-Theo [hồ sơ ban đầu](../DEVICES.md) và lần kiểm tra ngày 16/12/2026, có hai định danh. Chưa xác định số máy vật lý.
-
-| Định danh | Xác minh | Phần còn thiếu |
+| Device | Mốc quan sát | Phạm vi |
 | --- | --- | --- |
-| [KN45N-RC14-UD](KN45N-RC14-UD.md) | Hostname quan sát tại checkout Windows | Bí danh và vai trò lâu dài |
-| Device-L | Người dùng đã nêu tên gọi | Hostname, vai trò, OS, shell, công cụ, đường dẫn và quan hệ với máy trên |
+| [KN45N-RC14-UD](KN45N-RC14-UD.md) | P1 trên `main` | Checkout Template_Project_Kn45nb |
+| [KN45N-B550-ARP](KN45N-B550-ARP.md) | Thiết lập TheBatteryB | Dữ liệu lịch sử, cần đối chiếu lại khi dùng |
 
-Chưa có thông tin xác nhận về máy khác. Chỉ thêm hồ sơ riêng khi có dữ liệu, ghi nguồn và mốc xác minh. [Chính sách quyền](../decisions/ADR-0003.md) dùng chung cho mọi máy.
+Chưa gán bí danh. Hồ sơ Device không phải danh sách quyền hoặc phân công của dự án con.
 
 ## Nhận diện khi chuyển máy
 
-Trong PowerShell, xem `[Environment]::MachineName`, `$PSVersionTable.PSVersion`, `git rev-parse --show-toplevel`, `git status --short --branch` và `git log -1 --oneline`. Đối chiếu bảng và [HANDOFF](../HANDOFF.md). Nếu bí danh chưa rõ, ghi tên quan sát được và hỏi khi cần phân biệt. Chỉ thao tác trong checkout.
-
-Kiểm tra cả tệp chưa theo dõi và [lưu ý về cache](KN45N-RC14-UD.md#môi-trường-build) trước khi tái sử dụng kết quả build.
+Đối chiếu hostname, gốc checkout, shell, branch, HEAD và thay đổi cục bộ với [bàn giao](../HANDOFF.md). Xác minh tệp chưa theo dõi đã được chuyển trước khi dùng lại. Không suy ra SDK hoặc công cụ đã cài từ mã tham khảo. Mọi máy áp dụng [chính sách quyền chung](../governance/PERMISSIONS.md).

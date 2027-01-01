@@ -1,74 +1,63 @@
 ---
-id: CTX-MGMT-BACKLOG-001
-title: "Việc còn lại và câu hỏi cần chốt"
-version: "2.5.0"
+id: CTX-TBB-BACKLOG-001
+title: "Việc còn mở"
+version: "2.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-category: Management
-updated_at: "2026-12-29T05:42:56+07:00"
+updated_at: "2027-01-01T21:02:27+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
-# Việc còn lại và câu hỏi cần chốt
+# Việc còn mở
 
-Nguồn kế nhiệm [TODO ngày 13/12](../TODO.md). Khi cập nhật TODO, ghi việc đang mở tại đây và kết quả đã kiểm chứng ở [PROGRESS](PROGRESS.md).
+## Theo dõi lộ trình
 
-## Trạng thái Context
+Đối chiếu [mục tiêu từng giai đoạn](../PROJECT.md#lộ-trình) và [kết quả P1](PROGRESS.md#p1--chuẩn-hóa-context). P1 đã hoàn thành ở local. P2 là bước thảo luận tiếp theo. P3–P9 chưa triển khai.
 
-- [x] Hoàn thành sáu bước Extended Core và phân tách tài liệu theo [INDEX](../INDEX.md). Giữ đường dẫn lịch sử để đối chiếu.
-- [x] Xác nhận Context v2 trong commit local `0221dba`.
-- [x] Đối chiếu local đợt 052–061 tại `6e0363f`, đủ 10 tệp theo [tiến độ](PROGRESS.md).
-- [ ] Khi được duyệt, xác minh trực tiếp nhánh trên GitHub và mở đủ sáu bước tại checkout khác.
-
-## Câu 50 · Task0
-
-- [x] Task0 xuất dãy số tăng dần, lặp lại khi chạm ngưỡng. Kn45nb tự chọn phương pháp kiểm thử theo [47B–49](../verification/CORE0.md#menu-và-task0).
-- [ ] Chốt cách dùng F1/F2, số bắt đầu, ngưỡng, có hiển thị ngưỡng trước khi lặp hay không, bước tăng và chu kỳ. Xác định cách giữ F2 cho lỗi khi cần.
-- [ ] Khi chốt câu 50, trình cập nhật mốc 41–50. Tiếp theo là 51–60.
-
-**Phương án đang thảo luận, chưa chốt**
-
-| Phương án | Cách hiển thị bộ đếm Task0 |
+| Giai đoạn | Việc cần làm trước khi kết thúc |
 | --- | --- |
-| 50A (đề xuất) | F1 đếm tăng, F2 giữ chức năng báo lỗi. |
-| 50B | F1 và F2 đếm tăng độc lập. |
-| 50C | F1 đếm tăng, F2 đếm giảm. |
-| 50D | Một bộ đếm dùng cả 20 ký tự. |
+| P2 | Chốt định danh, cấu trúc dữ liệu, quyền kế thừa và quy trình phối hợp |
+| P3–P4 | Tách phần dùng chung, xác minh nâng cấp và giới hạn ghi đè |
+| P5–P6 | Kiểm tra chuyển máy, trạng thái công việc và xung đột khi đồng bộ |
+| P7 | Kiểm kê công cụ, kiểm tra phụ thuộc ngoài và build offline |
+| P8–P9 | Tạo dự án con thử nghiệm, kiểm tra Context độc lập và chạy lại từ bản clone sạch |
 
-Thông số đề xuất cho 50A là bắt đầu từ 0, ngưỡng 999.999, bước 1, chu kỳ 1 ms, hiển thị sáu chữ số có số 0 ở đầu (`000000`). Dự kiến cho phép chỉnh các giá trị và đánh dấu `//@Kn45nb#Nội dung`. Các phương án 50B–50D cần làm rõ cách xử lý lỗi vì chúng dùng vùng F2 của [Footer](../decisions/ADR-0009.md#h1-và-footer).
+## Template · STD-Q11
 
-## Emergency Stack
+Đề xuất bắt đầu bằng cách cấp ID cho Branch, Task, Subtask, Session, câu hỏi và quyết định. Cần xử lý trường hợp hai Device cùng tạo ID khi chưa đồng bộ. Chưa chốt định dạng hoặc thuật toán.
 
-- [x] [ADR-0008](../decisions/ADR-0008.md) chốt FS2, 1B, 2B, 3B, 4A, 5C, 6C, 7C, 8C và cách báo lỗi câu 9.
-- [ ] Định cỡ Stack, kiểm tra SRAM, DMA, IRQ, khóa và FIFO blocking. Xác định trình tự cô lập, bản ghi dở, timeout recovery, cách báo lỗi và điều kiện trở lại scheduler khi launch hoặc phục hồi thất bại.
-- [ ] Phân xử C03/C04 (Fault hoặc Stopping khi giữ B), D06/D07 (timeout hoặc nhấn lại khi chờ). Chốt cách thoát thanh 100% để tránh che lỗi. Xem [ma trận](../verification/CORE0.md#force-stop-và-restart).
+## Các việc tiếp theo của Template
 
-## Tiếp tục ngay · Thảo luận UX/UI Core 0
+- Chốt cấu trúc Core, Platform, Project và nguồn chính của từng loại dữ liệu. Xác định cách nâng cấp Core, bảo vệ Policy và giải quyết ghi đè.
+- Xác định phụ thuộc công việc, điều kiện chuyển trạng thái, bàn giao và nạp Context khi đổi máy.
+- Thiết kế Claim/Release khi trùng phạm vi, mất mạng, hết hạn hoặc thay đổi chưa push. Xử lý Context khi tạo, đổi tên và merge Branch.
+- Dùng [Manifest](../../PLATFORM_MANIFEST.md) để xác định cách tạo bản mẫu sạch, kiểm tra giấy phép, dung lượng, phiên bản phụ thuộc và thử build offline trên máy mới.
 
-- [x] Chọn Split Layout, H1/H2, Body B1, I2-D, T4, FT2, English và Footer một dòng. M4/D4/R1 thay chữ chạy. Xem [ADR-0004](../decisions/ADR-0004.md).
-- [x] Xác định yêu cầu [Runtime Data và ép hủy](../decisions/ADR-0005.md), gồm chấp nhận rủi ro mất dữ liệu.
-- [x] [ADR-0006](../decisions/ADR-0006.md) chốt A5, E3, viền B1, cách quay lại mục do task chọn, S3, T3 và ngắt chuyển cảnh khi có điều hướng mới. Kn45nb và trợ lý cùng thiết kế bitmap sau.
-- [x] [TaskTemplate](../modules/INDEX.md#tasktemplate) chỉ làm mẫu (C1). Task0 là demo chạy như task thông thường.
-- [x] [ADR-0007](../decisions/ADR-0007.md) chốt Press Animation, SP1, ST1, ER3, V2 và Busy nháy ba lần trên H1.
-- [x] Chốt Short Name do task khai báo, Busy 600 ms, Force Stop ưu tiên trên Stop Fault và giữ 100% khi chờ kết quả.
-- [ ] Khi trở lại UX/UI, xử lý thay đổi trạng thái giữa lúc nháy Busy, STOP_REQUESTED, độ dài Short Name và [các trường hợp còn mở](../decisions/ADR-0007.md#chưa-chốt).
-- [x] [ADR-0009](../decisions/ADR-0009.md) chốt F1/F2, lỗi và hai vùng nhớ. [ADR-0010](../decisions/ADR-0010.md) chốt Heartbeat và timeout Start.
-- [ ] Chốt API, trường hợp chưa có dữ liệu, mã lỗi và H2 Demo_Fun1. Xác định cách xử lý ACK được đọc muộn, mốc đúng 50 ms và trạng thái khi NACK.
-- [ ] Xác minh MPU sau reset, địa chỉ ánh xạ, đồng bộ bộ nhớ, Run ID và Sequence Counter khi bị ngắt giữa lần ghi. Chốt giới hạn thay đổi timeout của task.
+## Lịch sử TheBatteryB · Q7
 
-## Cần làm rõ trước triển khai
+Phần còn lại chỉ dùng để tra cứu. Q7 chưa được trả lời và đã dừng theo mục tiêu mới.
 
-- [ ] Chốt nét góc, font phụ, kích thước vùng, đường cong chuyển cảnh, mã lỗi và bitmap. Xác định cách thử chuyển mục khi menu chỉ có Task0.
-- [ ] Phân xử khi A/C bắt đầu ở 2.950 ms của B nhưng chưa đủ 100 ms lúc B vượt ngưỡng. Xét cả nhiễu, A+C trong khi đang cuộn, B giữ khi rảnh và task tự xong khi đang giữ. Làm rõ B trong lúc đổi mục, giữ quy tắc ngắt ngay với điều hướng mới.
-- [ ] Xác định PIO, DMA, tần số mẫu, chống dội, cách chống tràn và duy trì DMA, bus menu, thời điểm dựng/gửi theo lịch 30 FPS và cách đo tải 45F. Chốt phản hồi khi dừng và xác minh IPC 1 ms.
-- [ ] Chờ mô tả Sleeping. Để riêng nội dung Task1–3, chi tiết phục hồi RAM/DMA/SD, phục hồi OLED và bus bị giữ thấp.
-- [ ] Tổng hợp sơ đồ trạng thái, bố cục và bảng hành vi để người dùng xác nhận trước khi viết C. Khi được phép triển khai, kiểm tra biên 99/100/3.000/3.001 ms, tổ hợp chồng 99/100 ms, cuộn vòng, hủy B, chống lệnh trùng, từ chối khi bận, rồi build và đo trên bo nếu có.
+Xác định model BMS hoặc bộ pin có sẵn cho thử nghiệm A và tài liệu giao tiếp được phép sử dụng. Nếu chưa chọn, thống nhất tiêu chí lựa chọn. Chưa mặc định BMS dùng cùng giao thức với mainboard.
 
-Đối chiếu [ADR](../decisions/INDEX.md) và [kế hoạch kiểm thử](../verification/CORE0.md) trước khi chuyển sang code.
+### Thứ tự đề xuất
 
-## Đồng bộ và thiết bị
+| Việc | Kết quả cần chốt |
+| --- | --- |
+| 1. Nguồn dữ liệu | Danh sách trường BMS đọc được, đơn vị, dấu dòng, cách nhận biết dữ liệu thiếu và giới hạn đọc |
+| 2. Host chính | Model mainboard thử đầu tiên, hỗ trợ báo pin qua SMBus, firmware và OS mục tiêu |
+| 3. Host phụ | Cấu hình desktop thiếu SMBus, định dạng USB HID và tiêu chí Windows nhận pin |
+| 4. Xử lý chung | Mẫu dữ liệu, độ trễ, thời hạn mẫu, hành vi lỗi và phục hồi |
+| 5. Dự án mới | Thống nhất cấu trúc mã, SDK, toolchain và cách build trước khi trình thực thi |
+| 6. Kiểm chứng A | Chốt [ca kiểm chứng](../verification/BATTERY.md) và điều kiện chuyển sang B |
+| 7. Giai đoạn B | Chọn phương pháp đo, hiệu chuẩn và đánh giá sai số SOC |
 
-- [ ] Xác nhận bí danh Device-L, các máy khác, vai trò và đường dẫn khi người dùng cung cấp. Xem [DEVICES](../devices/INDEX.md).
-- [ ] Kiểm tra commit và nhánh chứa bộ nhớ khi chuyển máy. Thư mục công cụ và cache build riêng từng máy.
+Phạm vi cấp điện, chuyển nguồn và sạc cần thảo luận riêng. Chưa có đề xuất triển khai phần đó trong đợt Context này.
+
+### Kiểm tra trước khi tái sử dụng
+
+- **USB HID · V06–V07.** Đối chiếu [sai khác ID 1](../knowledge/MEMORY.md#sai-khác-ở-input-report-id-1) trước khi dùng lại logic cũ. Kiểm tra độ dài, thứ tự trường, bit trạng thái và dấu. Khi được phép thử, so sánh gói IN và GET_REPORT với cùng mẫu nguồn rồi kiểm tra hiển thị trên Windows.
+- **Build · V01.** SETUP-003-G1 tạm hoãn. Chọn compiler cho công cụ Windows, xác minh pioasm và picotool chạy được dưới chính sách hiện tại của máy, rồi kiểm chứng riêng ELF và UF2. Xem [đối chứng B550](../knowledge/MEMORY.md#môi-trường-build-trên-b550).
+
+Hai việc trên có thể xử lý độc lập với thảo luận Q7. Cần duyệt riêng trước khi thay đổi môi trường, build hoặc truy cập thiết bị.

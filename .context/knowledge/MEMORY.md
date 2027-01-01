@@ -1,36 +1,59 @@
 ---
-id: CTX-KNOW-MEMORY-001
-title: "Kinh nghiệm làm việc và kỹ thuật"
-version: "2.0.0"
+id: CTX-TBB-MEMORY-001
+title: "Kinh nghiệm làm việc với Template_Project_Kn45nb"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-category: Knowledge
-updated_at: "2026-12-16T20:52:14+07:00"
+updated_at: "2027-01-01T21:02:27+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
-# Kinh nghiệm làm việc và kỹ thuật
-
-Trích từ [ghi nhớ ngày 13/12](../MEMORY.md). Áp dụng [quy trình hiện hành](../conventions/WORKFLOW.md) và [phạm vi truy cập](../governance/ACCESS_POLICY.md) khi làm việc.
+# Kinh nghiệm làm việc với Template_Project_Kn45nb
 
 ## Cách trao đổi
 
-- Trao đổi bằng tiếng Việt. Ưu tiên sơ đồ trạng thái, timeline và bảng so sánh khi phân tích thiết kế. Người dùng muốn thảo luận từng phần, được hỏi về lựa chọn có ảnh hưởng trước khi chốt. “Ngoài lề” hoặc “thảo luận trước” là trao đổi ở mức thiết kế.
-- Ưu tiên đường dẫn tương đối. Xem [hồ sơ máy](../devices/INDEX.md) khi cần xác minh checkout.
+Dùng tiếng Việt, giữ thuật ngữ kỹ thuật và tên tệp bằng tiếng Anh. Ưu tiên đường dẫn tương đối, sơ đồ luồng và bảng khi so sánh. Thảo luận từng phần. Dùng lại câu trả lời đã có và chỉ hỏi khi lựa chọn ảnh hưởng đến kết quả. Khi Kn45nb nói “ngoài lề” hoặc “thảo luận trước”, giữ ở mức thiết kế.
 
-## Bài học từ firmware thử
+## Đọc bằng chứng
 
-- Gọi nút C là ButtonC khi mô tả lệnh dừng của firmware cũ. Với menu mới, C đi phải, B phụ trách chọn và hủy. Xem [quyết định](../decisions/INDEX.md).
-- Mỗi task chịu trách nhiệm về điểm dừng an toàn của mình. Ý tưởng cũ cho Task1 ngắn từng là đợi hết chu kỳ. Mã hiện tại hủy nhanh DMA khi dừng và OLED có thể giữ nửa khung. Với task ghi dữ liệu phải bàn điểm đảm bảo nhất quán. Thảo luận cũ từng đề cập ghi bộ nhớ ở Task2, hiện Task2 chỉ thử thời gian. Chức năng các task mới còn mở.
-- Vòng đời cũ đi từ IDLE → STARTING → RUNNING → STOP_REQUESTED → STOPPING → IDLE. `begin_stop()` gọi một lần kể cả khi hủy trước `start()`. `stop_step()` trả PENDING để dọn tiếp, DONE khi an toàn, FAULT dẫn tới STOP_FAULT khóa lượt mới. Tránh vẽ, đợi ngoại vi hoặc dọn dẹp trong khóa.
-- Công việc từng hoãn gồm phục hồi từng OLED và đánh giá gửi lại giây chưa đổi. Thiết kế cũ đề xuất giữ kênh DMA, xác nhận DMA thôi đọc trước khi tái dùng đệm, bỏ khung lỗi, thử lại từng màn ở chu kỳ sau, xác nhận phục hồi sau một khung trọn vẹn. Nếu cả hai lỗi vẫn theo dõi riêng. Cần xem lại phạm vi khi hai màn thuộc hai core.
-- Phân biệt mốc lịch, tính toán, build và đo trên Pico. Lịch cũ lấy lần gửi đầu làm t₀, tₙ = t₀ + floor(n × 1.000.000 / 30) µs. Ba khoảng đầu là 33.333, 33.333, 33.334 µs. Trễ thì nhảy tới mốc tuyệt đối kế tiếp. Ước tính truyền khoảng 24,4 ms/khung thường ở 400 kHz, chưa có số đo. Ngưỡng 33.333 µs trong `poll_frame()` cũ giám sát truyền quá hạn.
+Đối chiếu [tiến độ](../management/PROGRESS.md) với checkout và Device thực tế. Ghi rõ kết quả nào thuộc máy nguồn, bản clone hay phần cứng đã thử. Không chuyển số đo, câu hỏi hoặc quyền giữa các dự án.
 
-## Sự cố và bằng chứng
+## Lịch sử kỹ thuật TheBatteryB
 
-- Commit `80e6a45` sửa phụ thuộc build Pico W bằng gói pioasm cục bộ khi có, liên kết CYW43 và thư viện toán. CMake hiện có `pico_cyw43_arch_none`, `m`, `pico_sync`. Tài liệu bàn giao ghi từng build thành công và thử một số ca vòng đời trên máy, thiếu log chi tiết từng ca.
-- Phiên trước gặp lỗi DNS khi `git ls-remote` tới GitHub. Lúc đó connector GitHub đọc được commit `44abe6e`. Đây là cách đối chiếu tại thời điểm đó, chưa xác minh DNS đã phục hồi. Tuân thủ phạm vi local của phiên ghi nhận.
-- `build-offline.cmd check` chỉ sinh ELF. UF2 cũ có thể còn trên đĩa. Dùng bước xuất UF2 thành công để xác nhận bản nạp. Cache CMake chứa đường dẫn tuyệt đối, mỗi máy cần cấu hình build riêng.
-- I²C bị giữ thấp, mất mẫu khi tràn vòng, xung đột hủy B và lệnh dừng muộn là các tình huống cần thiết kế hoặc kiểm thử. Chưa có kết quả khắc phục trên bo.
+Các mục còn lại chỉ phục vụ tra cứu khi chọn Platform Pico (W). Tách kết quả cũ khỏi kiểm chứng của dự án mới.
+
+- Chỉ đọc [tệp chứa main](../../TheBatteryB.c) trong project cũ. Phân biệt các giá trị khởi tạo và report tham khảo với số đo pin thật.
+- Ghi riêng lịch dự kiến, kết quả build, thử trên máy, đo trên bo và quan sát phía host. Hiện chưa có bài học từ thử nghiệm phần cứng của dự án mới.
+- Dùng [PROGRESS](../management/PROGRESS.md) để đối chiếu bằng chứng. Khi chuyển máy, kiểm tra [Device](../devices/INDEX.md) và nhánh trước khi tiếp tục.
+
+## Firmware tham khảo và USB HID
+
+Nguồn lịch sử là bản bàn giao ở commit `4714082`, đối chiếu firmware cũ tại `59f5e20` ngày 31/12/2026. Các thông số này thuộc mô phỏng trên Pico W dùng Extension RBP, Pico SDK 2.3.0 và Arm GNU 15.2 Rel1. Chưa kiểm chứng bằng gói USB hoặc số đo. Trong mã firmware cũ chỉ đọc [TheBatteryB.c](../../TheBatteryB.c).
+
+- Giá trị ban đầu là SOC 30%, đang xả, 0 chu kỳ, điện áp 19.000 mV, dung lượng thiết kế và đầy 100.000 mWh. Ngưỡng cảnh báo 10%, ngưỡng thấp 5%.
+- Lịch cập nhật mô phỏng là 100 ms. Các bản chụp `_BIX` và `_BST` dùng để debug. Firmware thử gửi HID mỗi 250 ms khi sẵn sàng. Endpoint IN `0x81` khai báo chu kỳ thăm dò 10 ms. Chưa có xác nhận Windows nhận pin.
+- Feature report ID 2 gồm `CMD` và `TARGET_SOC` (8 byte chưa tính ID). Lệnh 1 và 2 giữ dung lượng khi mô phỏng sạc và xả. Lệnh 3 đặt lại SOC mỗi lượt, giới hạn 100%, từ 50% hiển thị sạc. Giá trị khác chạy chu kỳ tự động, tăng số chu kỳ khi chuyển sang sạc. Không chuyển lệnh mô phỏng thành lệnh ghi BMS.
+
+### Sai khác ở Input report ID 1
+
+Descriptor kiểu UPS và dữ liệu gửi hoặc trả qua GET_REPORT khác nhau theo bản đối chiếu cũ. Độ dài dưới đây chưa tính byte ID.
+
+| Nguồn | Trường theo thứ tự | Độ dài |
+| --- | --- | --- |
+| Descriptor | CMD, PresentStatus (1 byte), Current, RemainingCapacity, Voltage, FullChargeCapacity, DesignCapacity, CycleCount | 29 byte |
+| Payload | BATTERY_STATE, BATTERY_PRESENT_RATE, BATTEY_REMAINING_CAPACITY, BATTERY_VOLTAGE, CYCLE_COUNT | 20 byte |
+
+Các trường còn lại rộng 4 byte. Host có thể đọc nhầm trạng thái thành CMD. Bit 0–3 trong logic là sạc, xả, có AC và yêu cầu tắt. Trong descriptor là có AC, dưới ngưỡng, sạc và xả. Khi sạc, logic ghi `-1200` vào trường unsigned trong khi Current khai báo giá trị nhỏ nhất bằng 0. Xem [việc cần kiểm chứng](../management/BACKLOG.md#kiểm-tra-trước-khi-tái-sử-dụng).
+
+## Môi trường build trên B550
+
+Theo đối chứng SETUP-003-F2 ngày 01/01/2027 trên KN45N-B550-ARP, Smart App Control đã chặn bản phát hành `pioasm.exe` và `picotool.exe` 2.3.1 khi kiểm tra phiên bản. Lần kiểm kê đó chưa tìm thấy MSVC. SETUP-003-G1 còn tạm hoãn. Chưa chọn compiler Windows cho công cụ chạy trên máy và chưa build firmware mới.
+
+| Mốc tham khảo trong RBP_PicoW | Giá trị đối chiếu |
+| --- | --- |
+| `0ef91c4` | Visual Studio 2022 Professional, MSVC 14.44.35207, CMake và Ninja từng tạo picotool 2.3.1 x64 với `PICOTOOL_NO_LIBUSB=1`. Arm GNU 15.3.Rel2 biên dịch firmware thử chỉ liên kết pico_stdlib. Chưa xác định máy tạo UF2. |
+| `539ae8c` | Cấu hình CYW43 tìm pioasm trong .tool/. Quy trình offline đặt `PICO_NO_PICOTOOL=ON`. Chế độ check chỉ tạo ELF. Chế độ đầy đủ gọi picotool riêng để tạo UF2. |
+
+Hai bản picotool cùng phiên bản có tiền tố SHA-256 khác nhau (`d066831890d414b9` cho bản MSVC và `7c1bf5b49b3b1c3b` cho bản phát hành), đều thiếu chữ ký nhúng. Chưa có bản pioasm lịch sử để so sánh. Chưa xác minh công cụ tự biên dịch chạy được dưới SAC trên B550. Khi kiểm chứng, ghi sản phẩm và log của chính lượt build, tránh dùng nhầm UF2 còn lại từ lần trước.

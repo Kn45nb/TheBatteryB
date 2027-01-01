@@ -1,14 +1,14 @@
 ---
-id: CTX-CONV-CODING-001
+id: CTX-TBB-CONV-CODING-001
 title: "Coding Conventions"
-version: "2.0.1"
+version: "1.0.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2026-12-16T20:52:14+07:00"
+updated_at: "2027-01-01T01:42:58+07:00"
 updated_by: Codex
-device: "KN45N-RC14-UD"
+device: "KN45N-B550-ARP"
 ---
 
 # Quy ước lập trình
@@ -20,7 +20,7 @@ device: "KN45N-RC14-UD"
 - Mỗi module có trách nhiệm xác định được qua giao diện công khai. Giữ chi tiết triển khai và trạng thái nội bộ trong module sở hữu chúng. Dùng lại logic hiện có khi phù hợp với hành vi và vòng đời cần thiết.
 - Mô tả hợp đồng API tại nơi khai báo. Nêu đầu vào, đầu ra, đơn vị, giới hạn, lỗi, tác dụng phụ và quyền sở hữu dữ liệu khi có liên quan. Với thao tác bất đồng bộ, chỉ rõ lúc nào yêu cầu được tiếp nhận, khi nào hoàn tất và khi nào caller được dùng lại bộ đệm.
 - Trước khi thay đổi giao diện, tìm caller, dữ liệu đã lưu và cấu hình phụ thuộc. Giữ hành vi hiện có ngoài phần được duyệt. Nếu phải thay đổi tương thích, trình ảnh hưởng, cách chuyển đổi và phép kiểm tra cho cả dữ liệu cũ lẫn mới.
-- Khi thêm dependency, đánh giá nguồn gốc, phiên bản, giấy phép, tài nguyên, khả năng thay thế và tác động lên build. Tuân thủ [quyền môi trường](../governance/PERMISSIONS.md#môi-trường-và-phần-cứng) và [phạm vi tái sử dụng](../governance/ACCESS_POLICY.md#dự-án-khác-và-black-box-reuse).
+- Khi thêm dependency, đánh giá nguồn gốc, phiên bản, giấy phép, tài nguyên, khả năng thay thế và tác động lên build. Tuân thủ [quyền môi trường](../governance/PERMISSIONS.md) và [phạm vi tái sử dụng](../governance/ACCESS_POLICY.md).
 
 ## Đặt tên và tổ chức mã
 
@@ -37,7 +37,7 @@ device: "KN45N-RC14-UD"
 | Bộ nhớ và dữ liệu đầu vào | Kiểm tra độ dài, chỉ số, phạm vi số và phép tính kích thước trước khi truy cập. Duy trì thời gian sống của dữ liệu trong suốt thao tác bất đồng bộ. |
 | Truy cập đồng thời | Xác định bên đọc, bên ghi và điểm bàn giao. Bảo vệ cập nhật liên quan trong cùng bước đồng bộ. Giữ thời gian khóa ngắn và đưa thao tác chờ dài ra ngoài khóa. |
 | Hủy, lỗi hoặc thử lại | Xác định điểm dừng an toàn, trạng thái sau lỗi và điều kiện thử lại. Ngăn lặp tác dụng phụ khi kết quả lần trước chưa rõ. |
-| Báo lỗi | Cho caller đủ thông tin để quyết định phục hồi hoặc dừng. Áp dụng [quy tắc báo cáo dữ liệu](../governance/SECURITY.md#đọc-lưu-và-báo-cáo) cho log và chẩn đoán. |
+| Báo lỗi | Cho caller đủ thông tin để quyết định phục hồi hoặc dừng. Áp dụng [quy tắc báo cáo dữ liệu](../governance/SECURITY.md) cho log và chẩn đoán. |
 
 ## Kiểm chứng thay đổi
 
@@ -49,58 +49,52 @@ Kiểm tra qua điểm vào mà caller thực sự sử dụng. Chọn trường
 
 Khi dự án có thêm ngôn ngữ, đề xuất một mục hoặc tài liệu chuyên biệt trong `.context/conventions/`. Xác định phạm vi tệp, cách đặt tên, định dạng, quản lý lỗi, công cụ kiểm tra và ví dụ từ dự án. Tách quy tắc riêng của dự án khỏi quy tắc dùng chung. Sau khi duyệt, đề xuất liên kết từ [INDEX](../INDEX.md#điều-hướng-theo-nhiệm-vụ) tới đúng heading. Giữ quy ước riêng của SDK, thư viện bên thứ ba và mã sinh tự động.
 
-## Áp dụng cho RBP_PicoW
+## Áp dụng cho TheBatteryB
 
-- Ngoại lệ duy nhất về tên khối trong quy tắc C số 3 là **các thông số cấu hình menu Core 0**. Dùng `// Hằng/Biến` cho nhóm này theo [quy định riêng](../../AGENTS.md#quy-định-riêng-của-rbp_picow). Các biến và hằng cấp tệp khác dùng `// Biến/Hằng`.
-- `@Kn45nb#Testing` đánh dấu logic nút và nội dung vẽ thử. `@Kn45nb#AddLate` ghi việc đánh giá gửi lại OLED 2 khi số giây chưa đổi. Xem [Task1](../../.mod/Task1/task1.c) và [main.c](../../main.c).
-- Với [vòng đời task](../../.mod/Task/task.c), `begin_stop()` phải an toàn cả khi nhận lệnh dừng trước `start()`. Chỉ báo `TASK_STOP_DONE` sau khi thu hồi an toàn. Với DMA, xác nhận kênh đã ngừng đọc trước khi ghi lại bộ đệm. Mỗi task cần xác định điểm dừng phù hợp với dữ liệu nó quản lý.
-- Bảy quy tắc và ví dụ bên dưới được giữ nguyên từ [AGENTS.md](../../AGENTS.md#quy-ước-trình-bày-c-của-kn45nb). Nếu phát hiện hai bản khác nhau, trình điểm bất đồng trước khi chỉnh sửa.
+Ghi đơn vị, quy ước dấu, giới hạn và cách biểu diễn mẫu thiếu tại giao diện dữ liệu pin. Tách phần đọc nguồn khỏi mã đóng gói cho từng giao tiếp khi triển khai [thiết kế đề xuất](../architecture/SYSTEM.md).
 
-# Quy ước trình bày C của Kn45nb
+## Quy ước trình bày C của Kn45nb
 
-Áp dụng khi tạo hoặc chỉnh sửa mã C do Kn45nb phát triển. Trong dự án RBP_PicoW, phạm vi là `main.c` và các tệp `.c`, `.h` thuộc `.mod/`, `.lib/`. Ví dụ bên dưới lấy từ firmware Pico W. Khi áp dụng cho dự án khác, dùng thông tin và tên chức năng thực tế của dự án đó.
+Áp dụng cho tệp .c và .h mới do Kn45nb phát triển. Các đoạn mã sau chỉ minh họa cách trình bày.
 
-## 1. Mở đầu mỗi tệp bằng khối `// Infomation`
+### 1. Mở đầu mỗi tệp bằng khối `// Infomation`
 
 Dòng đầu của cả tệp nguồn và tệp tiêu đề là `// Infomation`. Giữ nguyên cách viết này. Trong tệp `.h`, đặt khối thông tin trước `#ifndef` của include guard. Ghi đủ sáu trường theo thứ tự trong ví dụ. Trường **Tệp** dùng đường dẫn tương đối từ gốc dự án. Trường **Mô tả** nêu nhiệm vụ cụ thể của tệp. Lấy thông tin bo mạch, công cụ, SDK và tác giả từ dự án. Nếu một trường chưa có dữ liệu, ghi “Chưa xác định”.
 
 ```c
 // Infomation
 //==============================================================================
-// Tệp          : .mod/Task2/task2.c
+// Tệp          : battery.c
 // Bo mạch      : Raspberry Pi Pico W (RP2040)
-// Công cụ      : Arm GNU Toolchain 15.3.rel2, Ninja 1.13.2, CMake 4.5.1
-// SDK          : Pico SDK (pico-sdk-master)
+// Công cụ      : Chưa xác định
+// SDK          : Chưa xác định
 // Tác giả      : @Kn45nb
-// Mô tả        : Chạy tác vụ thử thời gian 1000 ms và xử lý yêu cầu dừng.
+// Mô tả        : Kiểm tra dữ liệu pin trước khi gửi.
 //==============================================================================
 ```
 
-## 2. Đặt tên tiếng Việt cho từng khối chức năng
+### 2. Đặt tên tiếng Việt cho từng khối chức năng
 
-Một khối có thể chứa nhiều khai báo hoặc hàm cùng nhiệm vụ. Đặt tiêu đề ở cấp tệp, theo dạng `// Tên khối`. Chọn tên mô tả được phần mã ngay bên dưới, chẳng hạn `// Thư viện`, `// Kiểu dữ liệu của nút nhấn` hoặc `// Dừng Task1 và thu hồi DMA`.
+Một khối có thể chứa nhiều khai báo hoặc hàm cùng nhiệm vụ. Đặt tiêu đề ở cấp tệp, theo dạng `// Tên khối`. Chọn tên mô tả được phần mã ngay bên dưới, chẳng hạn `// Thư viện`, `// Kiểu dữ liệu pin` hoặc `// Kiểm tra mẫu pin`.
 
 ```c
-// Khai báo hàm vòng đời Task1
+// Khai báo hàm xử lý mẫu pin
 //==============================================================================
-static void start(void *state);
-static bool run_step(void *state);
-static void begin_stop(void *state);
-static task_stop_result_t stop_step(void *state);
+static bool sample_valid(void);
+static void send_sample(void);
 //==============================================================================
 ```
 
-## 3. Gom biến và hằng cấp tệp vào `// Biến/Hằng`
+### 3. Gom biến và hằng cấp tệp vào `// Biến/Hằng`
 
 Dùng đúng tiêu đề `// Biến/Hằng` cho biến trạng thái, macro định nghĩa hằng, mảng tra cứu, bảng hàm và đối tượng `const` ở cấp tệp. Trong tệp `.h`, các khai báo `extern` của những đối tượng này cũng thuộc khối đó. Đặt kiểu dữ liệu cần dùng trước khối. Biến tạm chỉ phục vụ một lần gọi hàm được khai báo ngay trong hàm sử dụng.
 
 ```c
 // Biến/Hằng
 //==============================================================================
-#define POLL_US 1000u
+#define SOC_MAX 100u
 
-static button_t buttons[] = { { .gpio = 10 }, { .gpio = 11 }, { .gpio = 12 } };
-static bool led_on;
+static uint8_t soc_percent;
 //==============================================================================
 ```
 
@@ -108,22 +102,22 @@ Ví dụ về biến tạm trong thân hàm:
 
 ```c
 uint64_t now = time_us_64();
-read_commands(now);
+read_sample(now);
 ```
 
-## 4. Mỗi khối có một dòng mở và một dòng kết giống nhau
+### 4. Mỗi khối có một dòng mở và một dòng kết giống nhau
 
 Dùng chính xác dòng phân cách trong ví dụ, gồm `//` liền với 78 dấu `=`. Đặt dòng mở ngay dưới tiêu đề và dòng kết ngay sau nội dung cuối cùng của khối. Quy tắc này áp dụng cả cho khối cuối tệp.
 
 ```c
 // Thư viện
 //==============================================================================
-#include "task.h"
+#include "battery.h"
 #include "pico/time.h"
 //==============================================================================
 ```
 
-## 5. Chừa đúng ba dòng trống giữa hai khối
+### 5. Chừa đúng ba dòng trống giữa hai khối
 
 Đếm từ sau dòng phân cách kết thúc khối trước đến trước tiêu đề khối kế tiếp. Cả ba dòng đều để trống hoàn toàn. Ví dụ dưới đây thể hiện khoảng cách thực tế.
 
@@ -137,26 +131,26 @@ Dùng chính xác dòng phân cách trong ví dụ, gồm `//` liền với 78 d
 
 // Biến/Hằng
 //==============================================================================
-static uint32_t completed_frames;
+static uint32_t valid_samples;
 //==============================================================================
 ```
 
-## 6. Đặt dấu ngoặc mở khối và `else` trên dòng riêng
+### 6. Đặt dấu ngoặc mở khối và `else` trên dòng riêng
 
 Với định nghĩa hàm, `struct`, `enum` và các khối lệnh như `if`, `for`, `while`, `switch`, xuống dòng trước `{`. Căn `{` và `}` thẳng hàng với dòng mở khối. Với chuỗi điều kiện, viết `else` hoặc `else if (...)` trên dòng ngay sau `}`. Mẫu này áp dụng cho khối lệnh và khai báo kiểu. Cú pháp khởi tạo dữ liệu được minh họa ở quy tắc 3.
 
 ```c
-if (stop_requested)
+if (sample_valid())
 {
-    task_request_stop();
+    send_sample();
 }
 else
 {
-    task_scheduler_step();
+    report_error();
 }
 ```
 
-## 7. Xuống dòng và thụt bốn khoảng trắng cho thân một câu lệnh
+### 7. Xuống dòng và thụt bốn khoảng trắng cho thân một câu lệnh
 
 Khi `if`, `for` hoặc `while` có thân một câu lệnh và đã lược ngoặc, đặt câu lệnh đó trên dòng kế tiếp, thụt thêm bốn khoảng trắng so với từ khóa. Trong ví dụ, `for` có thân nhiều câu lệnh nên dùng ngoặc. Thân của `while` chỉ có `sleep_us(50);`.
 
@@ -164,7 +158,7 @@ Khi `if`, `for` hoặc `while` có thân một câu lệnh và đã lược ngo�
 for (;;)
 {
     sem_acquire_blocking(&wake);
-    while (task_scheduler_step())
+    while (sample_pending())
         sleep_us(50);
 }
 ```

@@ -1,8 +1,6 @@
-# Công cụ và các gói tải về trên máy
-/.tools/
+# Local tools and downloads
 /.tool/
 /.dl/
 
+# Offline build output
 /build-offline/
-/build-manual/
-/build-check/
