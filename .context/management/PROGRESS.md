@@ -1,16 +1,28 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T07:58:50+07:00"
+updated_at: "2027-01-01T20:32:50+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## Template_Project_Kn45nb · STD-Q01–Q10
+
+Kn45nb duyệt 031–042 để ghi tài liệu local trên `New-Build`, máy `KN45N-RC14-UD`. Trước khi ghi, working tree sạch. HEAD và GitHub cùng ở [4e81e33](https://github.com/Kn45nb/Template_Project_Kn45nb/commit/4e81e3382795901a2e4e86bc59abc0aa64e7147d). Tên thư mục local vẫn là TheBatteryB.
+
+| Phạm vi | Kết quả |
+| --- | --- |
+| STD-Q01–Q05 | [Core, Platform và quy tắc](../decisions/ADR-0012.md) |
+| STD-Q06–Q10 | [Công việc, Device và bộ đếm](../decisions/ADR-0013.md) |
+| Kiểm kê | [Manifest](../../PLATFORM_MANIFEST.md) đối chiếu cây Git, phiên bản SDK, thư viện và các đường dẫn bị bỏ qua |
+
+Đã ghi đến STD-Q10. Tiếp tục STD-Q11, mốc kế tiếp STD-Q20. Chưa triển khai Core, Claim/Release hay bộ công cụ offline. Đợt này không build, thử bo hoặc thay đổi mã nguồn. Các mục dưới đây là lịch sử TheBatteryB.
 
 ## Rà soát 021–029 trên New-Build
 

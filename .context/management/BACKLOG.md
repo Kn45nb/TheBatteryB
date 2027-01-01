@@ -1,22 +1,35 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "1.1.0"
+version: "2.0.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T07:58:04+07:00"
+updated_at: "2027-01-01T20:32:50+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
 # Việc còn mở
 
-## Tiếp theo · Q7
+## Template · STD-Q11
+
+Đề xuất bắt đầu bằng cách cấp ID cho Branch, Task, Subtask, Session, câu hỏi và quyết định. Cần xử lý trường hợp hai Device cùng tạo ID khi chưa đồng bộ. Chưa chốt định dạng hoặc thuật toán.
+
+## Các việc tiếp theo của Template
+
+- Chốt cấu trúc Core, Platform, Project và nguồn chính của từng loại dữ liệu. Xác định cách nâng cấp Core, bảo vệ Policy và giải quyết ghi đè.
+- Xác định phụ thuộc công việc, điều kiện chuyển trạng thái, bàn giao và nạp Context khi đổi máy.
+- Thiết kế Claim/Release khi trùng phạm vi, mất mạng, hết hạn hoặc thay đổi chưa push. Xử lý Context khi tạo, đổi tên và merge Branch.
+- Dùng [Manifest](../../PLATFORM_MANIFEST.md) để xác định cách tạo bản mẫu sạch, kiểm tra giấy phép, dung lượng, phiên bản phụ thuộc và thử build offline trên máy mới.
+
+## Lịch sử TheBatteryB · Q7
+
+Phần còn lại chỉ dùng để tra cứu. Q7 chưa được trả lời và đã dừng theo mục tiêu mới.
 
 Xác định model BMS hoặc bộ pin có sẵn cho thử nghiệm A và tài liệu giao tiếp được phép sử dụng. Nếu chưa chọn, thống nhất tiêu chí lựa chọn. Chưa mặc định BMS dùng cùng giao thức với mainboard.
 
-## Thứ tự đề xuất
+### Thứ tự đề xuất
 
 | Việc | Kết quả cần chốt |
 | --- | --- |
@@ -30,7 +43,7 @@ Xác định model BMS hoặc bộ pin có sẵn cho thử nghiệm A và tài l
 
 Phạm vi cấp điện, chuyển nguồn và sạc cần thảo luận riêng. Chưa có đề xuất triển khai phần đó trong đợt Context này.
 
-## Kiểm tra trước khi tái sử dụng
+### Kiểm tra trước khi tái sử dụng
 
 - **USB HID · V06–V07.** Đối chiếu [sai khác ID 1](../knowledge/MEMORY.md#sai-khác-ở-input-report-id-1) trước khi dùng lại logic cũ. Kiểm tra độ dài, thứ tự trường, bit trạng thái và dấu. Khi được phép thử, so sánh gói IN và GET_REPORT với cùng mẫu nguồn rồi kiểm tra hiển thị trên Windows.
 - **Build · V01.** SETUP-003-G1 tạm hoãn. Chọn compiler cho công cụ Windows, xác minh pioasm và picotool chạy được dưới chính sách hiện tại của máy, rồi kiểm chứng riêng ELF và UF2. Xem [đối chứng B550](../knowledge/MEMORY.md#môi-trường-build-trên-b550).

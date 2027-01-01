@@ -1,14 +1,14 @@
 ---
 id: CTX-TBB-CONV-WORKFLOW-001
-title: "Project Workflow"
-version: "1.0.0"
+title: "Quy trình chuyển tiếp cho Template_Project_Kn45nb"
+version: "2.0.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2027-01-01T01:42:59+07:00"
+updated_at: "2027-01-01T20:32:50+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
 # Quy trình làm việc
@@ -34,9 +34,11 @@ device: "KN45N-B550-ARP"
 
 ## Cập nhật sau mỗi 10 câu thảo luận
 
-Trong TheBatteryB, đếm từ Q1 của dự án này. Cứ hoàn tất 10 câu đánh số thì rà và trình cập nhật Context trước khi đi tiếp (01–10, 11–20, …, 41–50, 51–60). Giữ số câu qua các phiên. Lời giải thích hoặc sửa lựa chọn cùng câu không tăng bộ đếm. Dùng quyết định mới nhất, phân biệt lựa chọn tạm thời và điểm chưa chốt.
+Theo [ADR-0013](../decisions/ADR-0013.md), đếm riêng cho Project, Branch, Task và Subtask. Session tiếp tục đúng phạm vi khi đổi Device. Chu kỳ mặc định 10 câu thuộc `CONFIGURABLE`. Với chu kỳ này, rà và trình cập nhật sau câu 10, 20, 30… trước khi đi tiếp. Dùng quyết định mới nhất. Giải thích, đổi lựa chọn cùng câu hoặc chuyển máy không tăng số.
 
-Ở mỗi mốc, đối chiếu [tiến độ](../management/PROGRESS.md) với [bàn giao](../HANDOFF.md), bổ sung phần chưa lưu, đề xuất riêng từng tệp và ghi phần được duyệt theo [quy trình bàn giao](#hoàn-thành-và-bàn-giao). Ghi rõ câu cuối đã lưu, câu tiếp theo và phần chờ duyệt. Cập nhật sớm giữa đợt vẫn giữ mốc tròn tiếp theo. Lịch này không tự cấp quyền ghi hoặc đồng bộ Git.
+Trong giai đoạn chuyển tiếp, ghi thủ công chuỗi STD của Template trong [tiến độ](../management/PROGRESS.md) và [bàn giao](../HANDOFF.md). Giữ Q1–Q6 của TheBatteryB làm lịch sử độc lập. Không cộng vào STD hoặc mở lại Q7 về pin khi tiếp tục Template. Chưa có cơ chế cấp số tự động. Nếu hai máy ghi trùng số trong cùng phạm vi, giữ cả hai nội dung và đối chiếu trước khi ghi tiếp.
+
+Ở mỗi mốc, xác định phần còn thiếu, trình riêng từng tệp và ghi phần được duyệt theo [quy trình bàn giao](#hoàn-thành-và-bàn-giao). Ghi rõ phạm vi, câu cuối đã lưu, câu tiếp theo và phần chờ duyệt. Cập nhật sớm không đổi mốc định kỳ. Lịch này không tự cấp quyền ghi hoặc đồng bộ Git.
 
 ## Phân tích và phê duyệt
 

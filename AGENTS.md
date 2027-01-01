@@ -1,20 +1,22 @@
 ---
 id: CTX-TBB-AGENTS-001
-title: "Quy tắc làm việc với TheBatteryB"
-version: "1.2.0"
+title: "Quy tắc làm việc với Template_Project_Kn45nb"
+version: "2.0.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T07:58:50+07:00"
+updated_at: "2027-01-01T20:32:50+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
-# Quy tắc làm việc với TheBatteryB
+# Quy tắc làm việc với Template_Project_Kn45nb
 
 Bắt đầu mỗi phiên bằng tiếng Việt. Đọc [chỉ mục Context](.context/INDEX.md) và các chính sách được dẫn ở đó trước khi thao tác. Kiểm tra gốc Git, nhánh, commit và thay đổi cục bộ. Giữ nguyên công việc có sẵn của người dùng.
 
 ## Phạm vi kỹ thuật
+
+Mục tiêu hiện tại là xây dựng Template dùng chung. Khi clone để khởi tạo dự án hoặc đổi Platform, đọc [Manifest](PLATFORM_MANIFEST.md) trước khi đề xuất giữ, thay hoặc loại tài nguyên. Không tự tiếp tục Q7 về pin. Các chính sách hiện hành vẫn áp dụng cho checkout này dù tiêu đề hoặc ID còn mang tên TheBatteryB.
 
 Đọc [tổng quan dự án](.context/PROJECT.md) để phân biệt firmware tham khảo trong `TheBatteryB/` với dự án mới. Tra [ghi chú kỹ thuật](.context/knowledge/MEMORY.md) khi cần đối chiếu HID hoặc môi trường build. Không suy ra quyền sửa mã cũ, sao chép SDK hoặc truy cập dự án khác từ quyết định thiết kế này.
 

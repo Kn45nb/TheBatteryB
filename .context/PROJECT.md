@@ -1,35 +1,29 @@
 ---
 id: CTX-TBB-PROJECT-001
-title: "TheBatteryB · Pin vật lý cho máy tính"
-version: "1.1.0"
+title: "Template_Project_Kn45nb · Mục tiêu và phạm vi"
+version: "2.0.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T07:58:04+07:00"
+updated_at: "2027-01-01T20:32:50+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
-# TheBatteryB · Pin vật lý cho máy tính
+# Template_Project_Kn45nb
 
-Mục tiêu của Kn45nb là dùng pin vật lý với máy tính và theo dõi trạng thái pin như trên laptop. Raspberry Pi Pico W (RP2040) là nền tảng dự kiến. Cần kiểm chứng riêng khả năng truyền dữ liệu, khả năng hệ điều hành nhận pin và chức năng cấp nguồn thực tế.
+Kn45nb dùng [New-Build](https://github.com/Kn45nb/Template_Project_Kn45nb/tree/New-Build) để xây dựng mẫu khởi tạo dự án phần mềm. Ưu tiên quy trình có thể dùng lại khi đổi nền tảng, máy làm việc hoặc phiên AI.
 
-## Hai hướng kết nối với máy tính
+## Phạm vi hiện tại
 
-| Ưu tiên | Mục tiêu | Điều cần xác minh |
-| --- | --- | --- |
-| Chính | Truyền thông tin pin qua SMBus tới mainboard có hỗ trợ | Model mainboard, giao diện firmware, cách host yêu cầu dữ liệu và cách Windows hiển thị pin |
-| Phụ | Phục vụ desktop thiếu SMBus bằng USB HID | Khả năng Windows nhận đúng loại thiết bị, hiển thị và cập nhật trạng thái trên từng cấu hình |
+- **Core** quản lý quy tắc chung và cách phối hợp. Mỗi dự án con giữ bản riêng đến khi chủ động nâng cấp. Xem [ADR-0012](decisions/ADR-0012.md).
+- **Platform** tập hợp SDK, công cụ và quy tắc đặc thù. Raspberry Pi Pico (W) là ví dụ tùy chọn đầu tiên. Dùng [Manifest](../PLATFORM_MANIFEST.md) khi clone hoặc đổi nền tảng.
+- **Project** lưu mục tiêu, dữ liệu và tùy chỉnh riêng. Xác định lại phạm vi, lịch sử và quyền cho dự án mới. Xem [ADR-0013](decisions/ADR-0013.md).
 
-Hướng tới mọi desktop là mục tiêu bao phủ. Chỉ công bố tương thích cho cấu hình đã thử. Chưa chốt thiết kế cấp nguồn, chuyển nguồn hoặc sạc.
+## Mục tiêu môi trường
 
-## Lộ trình nguồn dữ liệu
+Ưu tiên đóng gói các phụ thuộc được phép phân phối để máy mới có thể clone và build offline. Với từng phụ thuộc ngoài như Python, cần ghi phiên bản đã thử, kiến trúc, mục đích, cách cài và cách xác minh. Chỉ xác nhận khả năng build sau khi thử trên checkout sạch. Hiện đang thiết kế, xem [tiến độ](management/PROGRESS.md).
 
-1. **Giai đoạn A** dùng Pico W đọc BMS có sẵn của pin thật. Model và giao thức phía BMS còn mở.
-2. **Giai đoạn B** triển khai đo trực tiếp điện áp, dòng điện, nhiệt độ và tính trạng thái pin. Phần đo và thuật toán cần thiết kế riêng.
+## Nguồn gốc TheBatteryB
 
-Xem [ADR-0011](decisions/ADR-0011.md) và [kiến trúc đề xuất](architecture/SYSTEM.md). Lựa chọn nguồn dữ liệu độc lập với thứ tự ưu tiên giao tiếp tới máy tính.
-
-## Mốc ban đầu
-
-[TheBatteryB.c](../TheBatteryB/TheBatteryB.c) là nguồn tham khảo duy nhất trong cây cũ được phép đọc. Dự án mới dự kiến dùng Pico SDK cục bộ, CMake và quy trình build offline độc lập với Extension RBP. Các script `build-offline.cmd` và `build-uf2.cmd` của RBP_PicoW chỉ là mẫu tham khảo. Chưa chốt bộ công cụ. Xem [ghi chú HID và build](knowledge/MEMORY.md). Đã có logic gốc, chưa build theo xác nhận Q3. Xem [bằng chứng](management/PROGRESS.md) và [việc cần làm](management/BACKLOG.md).
+Mục tiêu phát triển bo và pin đã dừng. [ADR-0011](decisions/ADR-0011.md), [kiến trúc pin](architecture/SYSTEM.md) và [ghi chú kỹ thuật](knowledge/MEMORY.md) chỉ phục vụ tra cứu. Giữ nguyên tên đường dẫn cũ và ID tài liệu để truy vết. Trong cây cũ chỉ đọc [TheBatteryB.c](../TheBatteryB/TheBatteryB.c) theo chính sách truy cập.

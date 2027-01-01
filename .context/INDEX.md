@@ -1,22 +1,22 @@
 ---
 id: CTX-TBB-INDEX-001
-title: "Chỉ mục Context của TheBatteryB"
-version: "1.2.0"
+title: "Chỉ mục Context của Template_Project_Kn45nb"
+version: "2.0.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T07:58:50+07:00"
+updated_at: "2027-01-01T20:32:50+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
-# Chỉ mục Context của TheBatteryB
+# Chỉ mục Context của Template_Project_Kn45nb
 
 ## Extended Core
 
 1. [AGENTS](../AGENTS.md) quy định cách làm việc.
 2. [INDEX](INDEX.md) và ba chính sách về [quyền thao tác](governance/PERMISSIONS.md), [phạm vi truy cập](governance/ACCESS_POLICY.md) và [bảo mật](governance/SECURITY.md) là tài liệu bắt buộc.
-3. [PROJECT](PROJECT.md) ghi mục tiêu pin và lộ trình.
+3. [PROJECT](PROJECT.md) ghi mục tiêu Template và phạm vi Platform.
 4. [WORKFLOW](conventions/WORKFLOW.md) quy định Q&A, phê duyệt và kiểm chứng.
 5. [PROGRESS](management/PROGRESS.md) ghi bằng chứng hiện có.
 6. [HANDOFF](HANDOFF.md) xác định điểm tiếp tục.
@@ -29,11 +29,13 @@ Kiểm tra gốc checkout, branch, HEAD và diff local. Nếu thiếu chính sá
 
 | Nhiệm vụ | Nguồn chính |
 | --- | --- |
-| Phân tích đường đi dữ liệu | [Hệ thống](architecture/SYSTEM.md) và [trách nhiệm module](modules/INDEX.md) |
+| Clone hoặc đổi Platform | [Manifest](../PLATFORM_MANIFEST.md) |
+| Thiết kế Template | [Core](decisions/ADR-0012.md), [phối hợp Device](decisions/ADR-0013.md) và [backlog](management/BACKLOG.md) |
+| Lịch sử đường đi dữ liệu pin | [Hệ thống](architecture/SYSTEM.md) và [trách nhiệm module](modules/INDEX.md) |
 | Tra lựa chọn đã chốt | [Chỉ mục ADR](decisions/INDEX.md) |
-| Lên kế hoạch và kiểm thử | [Backlog](management/BACKLOG.md) và [ca kiểm chứng](verification/BATTERY.md) |
+| Lịch sử kiểm thử pin | [Backlog](management/BACKLOG.md) và [ca kiểm chứng](verification/BATTERY.md) |
 | Viết mã hoặc tài liệu | [CODING](conventions/CODING.md) và [DOCUMENTATION](conventions/DOCUMENTATION.md) |
 | Đối chiếu firmware cũ và build | [USB HID](knowledge/MEMORY.md#firmware-tham-khảo-và-usb-hid) và [môi trường B550](knowledge/MEMORY.md#môi-trường-build-trên-b550) |
 | Tiếp tục phiên | [Bàn giao](HANDOFF.md) và [tiến độ](management/PROGRESS.md) |
 
-Tài liệu RBP_PicoW trên nhánh khác chỉ có giá trị tham khảo. Không nhập lịch sử kỹ thuật, kết quả build, số câu thảo luận hay phê duyệt cũ vào TheBatteryB.
+Tài liệu RBP_PicoW trên nhánh khác chỉ có giá trị tham khảo. Không nhập lịch sử kỹ thuật, kết quả build, số câu thảo luận hay phê duyệt cũ vào dự án mới. Các chính sách mang tên TheBatteryB vẫn có hiệu lực tại checkout này. Tài liệu kỹ thuật về pin chỉ dùng để tra cứu.
