@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {
+      "code": "access.verify_real_path",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "access.separate_external_approval",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "access.automatic_read_classes",
+      "policy": "RESTRICT_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "ordinary_related_in_scope"
+      ]
+    }
+  ]
+}

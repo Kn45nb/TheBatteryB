@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.3.0"
+version: "1.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:34:09+07:00"
+updated_at: "2027-01-01T21:42:07+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -32,9 +32,47 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 | Lớp | Nguồn | Cách dùng |
 | --- | --- | --- |
-| Core | [0.1.0](.core/CHANGELOG.md) | Sáu hướng dẫn dùng chung. Nâng cấp thủ công theo từng dự án |
+| Core | [0.2.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
 | Platform | [Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | Kiểm kê SDK, công cụ, giấy phép và phần chưa kiểm chứng |
 | Project | [Context](.context/INDEX.md) | Mục tiêu, quyền, tùy chỉnh, quyết định và bàn giao riêng |
+
+## Kiểm tra Rule Policy
+
+Từ gốc repo, dùng Python 3.13 (đã thử 3.13.1). [Công cụ](.core/scripts/rules.py) chỉ đọc, chạy offline với thư viện chuẩn. Dùng YAML 1.2 theo cú pháp JSON như [nhóm workflow](.core/rules/workflow/RULES.yaml). Dùng dấu nháy kép cho khóa và chuỗi, không dùng chú thích hoặc YAML dạng thụt dòng. Bộ kiểm tra chỉ hỗ trợ các từ khóa trong [schema đi kèm](.core/schemas/RULES.schema.json).
+
+```powershell
+python -B .core/scripts/rules.py --platform raspberry-pi-pico
+python -B .core/scripts/tests/test_rules.py -v
+```
+
+Công cụ nạp sáu nhóm Core, tiếp đến các Platform chỉ định bằng cách lặp `--platform`, cuối cùng là Project. Bỏ tùy chọn để chạy Core và Project. Không tự chọn Platform. Mỗi nhóm có một RULES.yaml ở các vị trí sau.
+
+- Core dùng `.core/rules/<group>/RULES.yaml`.
+- Platform dùng `.platform/<name>/rules/<group>/RULES.yaml`.
+- Project dùng `.context/overrides/<group>/RULES.yaml`.
+
+Quy tắc mới cần Code duy nhất và GUIDE.md cùng thư mục. Khi thay đổi giá trị kế thừa chỉ ghi target và value. Ví dụ cho Project muốn rà Context sau mỗi 5 câu, trong `.context/overrides/workflow/RULES.yaml` sau khi được duyệt.
+
+```json
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {"target": "workflow.qa_interval", "value": 5}
+  ]
+}
+```
+
+| Policy | Giá trị và cách hợp nhất |
+| --- | --- |
+| LOCKED | Giữ nguyên boolean |
+| RESTRICT_ONLY | Gửi tập con đầy đủ. Lấy giao giữa các Platform |
+| EXTEND_ONLY | Gửi tập mở rộng đầy đủ. Lấy hợp các mã chuỗi duy nhất |
+| OVERRIDABLE | Thay chuỗi khác rỗng. Các Platform phải thống nhất |
+| CONFIGURABLE | Số nguyên dương. Các Platform phải thống nhất |
+
+Đọc `effective` và `sources` để biết giá trị cùng chuỗi nguồn. Mã thoát 0 khi hợp lệ, 1 khi có xung đột hoặc vi phạm Policy, 2 khi đầu vào không hợp lệ. Với mã 1, xem `errors`, dừng phần phụ thuộc và chỉ dùng kết quả độc lập còn lại. Với mã 2, dừng áp dụng toàn bộ lần nạp. Luôn đối chiếu GUIDE.md và các giới hạn riêng của Project. Công cụ không cấp quyền hay tự sửa tệp.
+
+Core 0.2.0 dùng Code tạm trong target. Chờ P5 kiểm chứng UUIDv7 trước khi tạo liên kết chính thức theo UID. Không đổi Code đang được tham chiếu trong thời gian này.
 
 ## Build firmware tham khảo
 

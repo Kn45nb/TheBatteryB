@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {
+      "code": "coding.naming",
+      "policy": "OVERRIDABLE",
+      "type": "text",
+      "guide": "GUIDE.md",
+      "value": "module_conventions"
+    },
+    {
+      "code": "coding.review_dependencies",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "coding.checks",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "api_compatibility",
+        "boundaries",
+        "failure_paths"
+      ]
+    }
+  ]
+}

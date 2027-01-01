@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {
+      "code": "permissions.approve_operations",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "ADD",
+        "UPDATE",
+        "DELETE"
+      ]
+    },
+    {
+      "code": "permissions.governance_per_file",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "permissions.code_by_function",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "permissions.separate_git_approval",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    }
+  ]
+}

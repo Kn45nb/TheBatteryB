@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+              },
+              "policy": {
+                "const": "LOCKED"
+              },
+              "type": {
+                "const": "boolean"
+              },
+              "guide": {
+                "const": "GUIDE.md"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "code",
+              "policy",
+              "type",
+              "guide",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+              },
+              "policy": {
+                "const": "RESTRICT_ONLY"
+              },
+              "type": {
+                "const": "set"
+              },
+              "guide": {
+                "const": "GUIDE.md"
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S[^\\r\\n]*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "code",
+              "policy",
+              "type",
+              "guide",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+              },
+              "policy": {
+                "const": "EXTEND_ONLY"
+              },
+              "type": {
+                "const": "set"
+              },
+              "guide": {
+                "const": "GUIDE.md"
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S[^\\r\\n]*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "code",
+              "policy",
+              "type",
+              "guide",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+              },
+              "policy": {
+                "const": "OVERRIDABLE"
+              },
+              "type": {
+                "const": "text"
+              },
+              "guide": {
+                "const": "GUIDE.md"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^\\S[^\\r\\n]*$"
+              }
+            },
+            "required": [
+              "code",
+              "policy",
+              "type",
+              "guide",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+              },
+              "policy": {
+                "const": "CONFIGURABLE"
+              },
+              "type": {
+                "const": "positive_integer"
+              },
+              "guide": {
+                "const": "GUIDE.md"
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "code",
+              "policy",
+              "type",
+              "guide",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^\\S[^\\r\\n]*$"
+                    },
+                    "uniqueItems": true
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\S[^\\r\\n]*$"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                ]
+              }
+            },
+            "required": [
+              "target",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "rules"
+  ],
+  "additionalProperties": false
+}

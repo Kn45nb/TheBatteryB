@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {
+      "code": "security.protect_secrets",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "security.sanitize_evidence",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "security.inherit_grants",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": false
+    }
+  ]
+}

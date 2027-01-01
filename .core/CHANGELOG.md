@@ -1,16 +1,22 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T21:41:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## 0.2.0 · Rule Policy
+
+Sáu nhóm bên dưới có thêm RULES.yaml cạnh GUIDE.md. [Schema](schemas/RULES.schema.json) và [công cụ](scripts/rules.py) kiểm tra năm Policy, nguồn giá trị và xung đột giữa các cấp. Dùng Python 3.13 với thư viện chuẩn, tệp YAML 1.2 viết theo cú pháp JSON. Code dùng tạm trong gói này đến khi chuyển sang UID đã kiểm chứng. Gói không tự đồng bộ hay cấp quyền.
+
+Sau khi cập nhật, chạy `python -B .core/scripts/tests/test_rules.py` rồi `python -B .core/scripts/rules.py` với từng `--platform` đang dùng trong cùng lệnh. Đối chiếu kết quả với tùy chỉnh Project trước khi tiếp tục.
 
 ## 0.1.0 · Hướng dẫn dùng chung
 

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PROJECT-001
 title: "Template_Project_Kn45nb · Mục tiêu và phạm vi"
-version: "2.3.0"
+version: "2.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:34:09+07:00"
+updated_at: "2027-01-01T21:42:07+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -36,11 +36,11 @@ Kn45nb chọn hoàn thiện kiến trúc trước khi sử dụng chính thức.
 | P8 | Khởi tạo dự án con với Context và quyền riêng |
 | P9 | Thử trên bản clone mới, kiểm tra khả năng tái sử dụng và các phụ thuộc ngoài |
 
-## Ranh giới sau P3.1
+## Ranh giới sau P4.1
 
-[Core 0.1.0](../.core/VERSION) tách sáu hướng dẫn dùng chung. Nâng cấp theo [CHANGELOG](../.core/CHANGELOG.md) trên từng bản sao được duyệt. [Platform Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml) quản lý kiểm kê kỹ thuật. Project giữ chính sách riêng, lịch sử, công việc và cấu hình đang sử dụng. Từ P3.2, [SDK](../.platform/raspberry-pi-pico/sdk/pico-sdk-master/) nằm trong Platform. Cấu hình dự án và firmware tham khảo vẫn ở gốc repo.
+[Core 0.2.0](../.core/VERSION) có sáu nhóm RULES.yaml cùng GUIDE.md. Nâng cấp theo [CHANGELOG](../.core/CHANGELOG.md) trên từng bản sao được duyệt. [Platform Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml) quản lý kiểm kê kỹ thuật. Project giữ chính sách riêng, lịch sử, công việc và cấu hình đang sử dụng. Từ P3.2, [SDK](../.platform/raspberry-pi-pico/sdk/pico-sdk-master/) nằm trong Platform. Cấu hình dự án và firmware tham khảo vẫn ở gốc repo.
 
-Theo dõi V01 trong [tiến độ](management/PROGRESS.md). Chưa hợp nhất Rule Policy tự động hay cấp UID chính thức. Xem [phần còn mở](management/BACKLOG.md#p3--tách-core-platform-và-project).
+Xem [cách chạy Rule Policy](../README.md#kiểm-tra-rule-policy) và [kết quả V01–V03](management/PROGRESS.md). Công cụ dùng Code tạm. Chưa cấp UID chính thức. Xem [phần còn mở](management/BACKLOG.md#p3--tách-core-platform-và-project).
 
 ## Mục tiêu môi trường
 

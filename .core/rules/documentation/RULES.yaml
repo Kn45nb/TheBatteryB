@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {
+      "code": "documentation.stable_id",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "documentation.filename",
+      "policy": "OVERRIDABLE",
+      "type": "text",
+      "guide": "GUIDE.md",
+      "value": "UPPER_SNAKE_CASE"
+    },
+    {
+      "code": "documentation.metadata",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "id",
+        "title",
+        "version",
+        "status",
+        "owner",
+        "language",
+        "updated_at",
+        "updated_by",
+        "device"
+      ]
+    },
+    {
+      "code": "documentation.check_links",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    }
+  ]
+}

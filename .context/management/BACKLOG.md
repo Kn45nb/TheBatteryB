@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.4.0"
+version: "2.5.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:36:43+07:00"
+updated_at: "2027-01-01T21:42:07+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,7 +14,7 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-[P1–P3](PROGRESS.md) đã hoàn thành. Tiếp theo là P4 theo [lộ trình](../PROJECT.md#lộ-trình). P4–P9 chưa triển khai.
+[P1–P3 và P4.0–P4.1](PROGRESS.md) đã hoàn thành. Tiếp theo trình P5 theo [lộ trình](../PROJECT.md#lộ-trình). P5–P9 chưa triển khai.
 
 ## P3 · Tách Core, Platform và Project
 
@@ -22,7 +22,7 @@ device: "KN45N-RC14-UD"
 
 ## Phụ thuộc P4–P9
 
-- **P4** — Áp dụng schema YAML và kiểm tra quy tắc hiệu lực theo [ADR-0015](../decisions/ADR-0015.md).
+- **P4** — Đã có schema và hợp nhất theo Code. Khi có bộ sinh đã kiểm chứng ở P5, chuyển tham chiếu sang UID theo [ADR-0015](../decisions/ADR-0015.md).
 - **P5** — Kiểm chứng bộ sinh UUIDv7 trước khi ghi UID chính thức. Áp dụng [ADR-0014](../decisions/ADR-0014.md) cho quan hệ, chuyển phạm vi và Q&A.
 - **P6** — Kiểm tra BASIC trước khi triển khai COORDINATED theo [ADR-0016](../decisions/ADR-0016.md). Cần quyền Git riêng.
 - **P7** — Kiểm kê công cụ, dung lượng, phiên bản, giấy phép và phụ thuộc ngoài. Xác minh build offline trên máy mới.
@@ -32,7 +32,7 @@ device: "KN45N-RC14-UD"
 
 Các mã V01–V12 dưới đây thuộc Template. Bộ V01–V08 trong [kế hoạch pin đã lưu trữ](../verification/BATTERY.md) có phạm vi riêng.
 
-V01 đã đạt. V02–V12 chưa chạy. P4 cần kiểm tra V02 và V03.
+V01–V03 đã đạt. V04–V12 chưa chạy.
 
 | Mã | Giai đoạn | Tình huống | Kết quả phải thấy |
 | --- | --- | --- | --- |

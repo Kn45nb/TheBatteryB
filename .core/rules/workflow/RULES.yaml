@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.2.0",
+  "rules": [
+    {
+      "code": "workflow.qa_interval",
+      "policy": "CONFIGURABLE",
+      "type": "positive_integer",
+      "guide": "GUIDE.md",
+      "value": 10
+    },
+    {
+      "code": "workflow.qa_scopes",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "Project",
+        "Branch",
+        "Task",
+        "Subtask"
+      ]
+    },
+    {
+      "code": "workflow.design_before_implementation",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "code": "workflow.subtask_nesting",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": false
+    }
+  ]
+}

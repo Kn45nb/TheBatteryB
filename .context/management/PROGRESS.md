@@ -1,16 +1,24 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.6.0"
+version: "1.7.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:36:43+07:00"
+updated_at: "2027-01-01T21:42:07+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P4.0 và P4.1 · Rule Policy
+
+Kn45nb duyệt 126–144. Bắt đầu từ `main` sạch tại `941f0e3` trên [RC14](../devices/KN45N-RC14-UD.md). [Core 0.2.0](../../.core/CHANGELOG.md) gồm 21 quy tắc trong sáu nhóm và công cụ kiểm tra năm Policy. Python 3.13.1 không có PyYAML hoặc jsonschema. Dùng cú pháp JSON của YAML 1.2 và thư viện chuẩn. Giữ Code tạm trong khi đợi P5.
+
+- Chạy [12 kiểm thử](../../.core/scripts/tests/test_rules.py) thành công. V02 chặn sửa LOCKED và mở rộng RESTRICT_ONLY, kể cả mở lại quyền đã thu hẹp. V03 phát hiện hai giá trị thay thế xung đột ở cả hai thứ tự, báo nguồn và giữ kết quả độc lập.
+- Dữ liệu Platform và Project trong V02–V03 được mô phỏng trong bộ nhớ. Khi chạy [CLI](../../README.md#kiểm-tra-rule-policy) với raspberry-pi-pico trên checkout thực tế, nhận 21 quy tắc, không có lỗi. Chưa có tùy chỉnh YAML riêng trên checkout này.
+- Không cài thêm thư viện, không cấp UID, không thử build hoặc kết nối bo trong P4.
 
 ## P3.2 · SDK và môi trường build
 
@@ -20,7 +28,7 @@ Kiểm kê 116 thấy Python 3.13.1. Chưa tìm thấy CMake, Ninja, arm-none-ea
 
 ## P3.3 · V01
 
-118–125 đã đạt. Hai bản sao độc lập A và B khớp nguồn theo SHA-256 trên 3.665 tệp mỗi bản, trừ `.git`. Chỉ nâng Core A từ 0.1.0 lên 0.1.1-test bằng gói thử. Chỉ VERSION và CHANGELOG.md trong Core A thay đổi. Project và Platform của A, toàn bộ B và repo nguồn giữ nguyên trong phép thử. Kiểm tra 302 liên kết trong 35 tài liệu trên mỗi bản trước và sau nâng cấp. Đã dọn thư mục thử. Core gốc vẫn là 0.1.0.
+118–125 đã đạt. Hai bản sao độc lập A và B khớp nguồn theo SHA-256 trên 3.665 tệp mỗi bản, trừ `.git`. Chỉ nâng Core A từ 0.1.0 lên 0.1.1-test bằng gói thử. Chỉ VERSION và CHANGELOG.md trong Core A thay đổi. Project và Platform của A, toàn bộ B và repo nguồn giữ nguyên trong phép thử. Kiểm tra 302 liên kết trong 35 tài liệu trên mỗi bản trước và sau nâng cấp. Đã dọn thư mục thử. Core gốc tại thời điểm V01 vẫn là 0.1.0.
 
 ## P3.0 · Rà phụ thuộc
 
