@@ -1,0 +1,85 @@
+# Kiểm kê theo Git. Phiên bản Extension và SDK trong repo là hai nguồn riêng.
+# null biểu thị chưa xác minh. Tên thư viện SDK tính từ thư mục lib trong SDK.
+id: "CTX-PLT-RBP-PICO-001"
+title: "Raspberry Pi Pico (W) · RP2040"
+version: "1.0.0"
+status: "Active"
+owner: "Kn45nb"
+language: "vi"
+updated_at: "2027-01-01T21:24:12+07:00"
+updated_by: "Codex"
+device: "KN45N-RC14-UD"
+platform: "raspberry-pi-pico"
+optional: true
+boards:
+  - "pico"
+  - "pico_w"
+path_base: "repository_root"
+baseline_commit: "76745f410b793ba3a2c1ffdc331ab585917864cf"
+sdk:
+  path: "pico-sdk-master"
+  version: "2.3.1"
+  version_source: "pico-sdk-master/pico_sdk_version.cmake"
+  bundled_libraries:
+    - "tinyusb"
+    - "cyw43-driver"
+  missing_libraries:
+    - "lwip"
+    - "mbedtls"
+    - "btstack"
+  library_manifest: "pico-sdk-master/.gitmodules"
+legacy_build:
+  board: "pico_w"
+  target: "TheBatteryB"
+  cmake: "CMakeLists.txt"
+  import: "pico_sdk_import.cmake"
+  pio: "blink.pio"
+  headers: "LIB"
+  ide_settings: ".vscode/settings.json"
+  sdk_selector: "PICO_SDK_PATH"
+  extension_sdk_version: "2.3.0"
+  extension_toolchain: "15_2_Rel1"
+  extension_picotool: "2.3.0"
+  sdk_resolved_at_build: null
+dependencies:
+  firmware:
+    - "pico_stdlib"
+    - "pico_unique_id"
+    - "tinyusb_device"
+    - "tinyusb_board"
+    - "hardware_spi"
+    - "hardware_i2c"
+    - "hardware_pio"
+    - "pico_cyw43_arch_none"
+  host_tools_to_verify:
+    - "Arm GNU Toolchain"
+    - "CMake"
+    - "Ninja"
+    - "pioasm"
+    - "picotool"
+  debug_to_verify:
+    - "OpenOCD"
+  python_required: null
+  python_version: null
+licenses:
+  project: "LICENSE"
+  sdk_notices:
+    - "pico-sdk-master/LICENSE.TXT"
+    - "pico-sdk-master/lib/cyw43-driver/LICENSE"
+    - "pico-sdk-master/lib/cyw43-driver/LICENSE.RP"
+    - "pico-sdk-master/lib/tinyusb/LICENSE"
+    - "pico-sdk-master/lib/tinyusb/hw/bsp/espressif/components/led_strip/LICENSE"
+    - "pico-sdk-master/lib/tinyusb/lib/SEGGER_RTT/LICENSE.md"
+    - "pico-sdk-master/lib/tinyusb/lib/fatfs/LICENSE.txt"
+    - "pico-sdk-master/src/rp2_common/cmsis/stub/CMSIS/LICENSE.txt"
+    - "pico-sdk-master/src/rp2_common/pico_btstack/LICENSE.RP"
+    - "pico-sdk-master/src/rp2_common/pico_printf/LICENSE"
+    - "pico-sdk-master/test/pico_float_test/llvm/LICENSE.TXT"
+  redistribution_reviewed: false
+verification:
+  scope: "static inspection only"
+  offline_build: "not_run"
+  elf: "not_run"
+  uf2: "not_run"
+  board: "not_run"
+  toolchain_packaged: false

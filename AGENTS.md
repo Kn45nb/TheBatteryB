@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-AGENTS-001
 title: "Quy tắc làm việc với Template_Project_Kn45nb"
-version: "2.1.0"
+version: "3.0.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T21:24:12+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -13,6 +13,12 @@ device: "KN45N-RC14-UD"
 # Quy tắc làm việc với Template_Project_Kn45nb
 
 Bắt đầu mỗi phiên bằng tiếng Việt. Đọc [chỉ mục Context](.context/INDEX.md) và các chính sách được dẫn ở đó trước khi thao tác. Kiểm tra gốc Git, nhánh, commit và thay đổi cục bộ. Giữ nguyên công việc có sẵn của người dùng.
+
+## Nạp Core và Project
+
+Khi đọc từng chính sách hoặc quy ước Project theo [INDEX](.context/INDEX.md), mở cả GUIDE.md của Core được dẫn trong tệp đó. Đọc đủ hai phần trước khi áp dụng. Nếu thiếu nguồn, sai phiên bản hoặc có xung đột, giữ các giới hạn hiện hữu và dừng thao tác phụ thuộc để đối chiếu. Không tự thay đổi quyền hoặc cập nhật Core.
+
+Xem [phiên bản](.core/VERSION) và [hướng dẫn nâng cấp](.core/CHANGELOG.md). Khi cần cấu hình nền tảng, tra [Manifest](PLATFORM_MANIFEST.md).
 
 ## Phạm vi kỹ thuật
 
@@ -36,7 +42,7 @@ Tài liệu `Archived` chỉ dùng để truy vết. Tiền tố ID cũ được
 
 ## Khởi động phiên và tìm tài liệu
 
-Theo [Extended Core](.context/INDEX.md#extended-core), đọc đủ sáu bước, đối chiếu Device và cách trao đổi. Dùng tiếng Việt, giữ tên tệp và thuật ngữ kỹ thuật bằng tiếng Anh. Trong mã firmware cũ chỉ đọc `TheBatteryB.c`. Tra [mục tiêu](.context/PROJECT.md) và [quy trình](.context/conventions/WORKFLOW.md) trước khi tiếp tục.
+Theo [Extended Core](.context/INDEX.md#extended-core), đọc đủ sáu bước, đối chiếu Device và cách trao đổi. Dùng tiếng Việt, giữ tên tệp và thuật ngữ kỹ thuật bằng tiếng Anh. Trong mã firmware cũ chỉ được tự đọc `TheBatteryB.c`. Mọi ngoại lệ cần duyệt riêng theo [phạm vi truy cập](.context/governance/ACCESS_POLICY.md). Tra [mục tiêu](.context/PROJECT.md) và [quy trình](.context/conventions/WORKFLOW.md) trước khi tiếp tục.
 
 ## Nguyên tắc kỹ thuật
 

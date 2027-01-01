@@ -1,18 +1,18 @@
 ---
 id: CTX-TPL-MANIFEST-001
 title: "Nhận diện Platform khi clone Template_Project_Kn45nb"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T21:24:12+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Nhận diện Platform khi clone
 
-**Raspberry Pi Pico (W) · RP2040 · tùy chọn.** Kiểm kê theo bản Template `9e50319` dùng cho nhánh `main`. Đường dẫn tính từ gốc repo. Các hành động dưới đây là khuyến nghị cho User và AI khi tạo dự án mới, không cấp quyền ghi hoặc xóa.
+**Raspberry Pi Pico (W) · RP2040 · tùy chọn.** Tra [PLATFORM.yaml](.platform/raspberry-pi-pico/PLATFORM.yaml) để biết phiên bản, thư viện, giấy phép và phạm vi kiểm chứng. Đường dẫn tính từ gốc repo. Các hành động dưới đây là khuyến nghị cho User và AI khi tạo dự án mới, không cấp quyền ghi hoặc xóa.
 
 Nếu tiếp tục phát triển Template gốc, dùng [bàn giao](.context/HANDOFF.md). Với dự án con đã có dữ liệu, đối chiếu [mục đích phiên](.context/conventions/WORKFLOW.md#mục-đích-phiên) trước khi đề xuất đặt lại bất kỳ tệp nào.
 
@@ -22,14 +22,13 @@ Nếu tiếp tục phát triển Template gốc, dùng [bàn giao](.context/HAND
 
 ## Chọn tài nguyên
 
-`KEEP` giữ lại, `RESET` khởi tạo lại dữ liệu, `REPLACE` thay theo đích, `REVIEW` xem từng phần, `REMOVE` đề xuất loại khỏi bản mới sau khi duyệt. Phân loại theo chức năng, kể cả khi chưa có thư mục Core riêng.
+`KEEP` giữ lại, `RESET` khởi tạo lại dữ liệu, `REPLACE` thay theo đích, `REVIEW` xem từng phần, `REMOVE` đề xuất loại khỏi bản mới sau khi duyệt. Phân loại theo thành phần sở hữu và nhu cầu của dự án đích.
 
 | Tài nguyên | Loại | Pico (W) mới | Đích khác | Lưu ý |
 | --- | --- | --- | --- | --- |
-| Quy tắc chung, mẫu quy trình và phê duyệt | CORE | KEEP | KEEP | Tách ví dụ đặc thù trước khi dùng |
-| [pico-sdk-master/](pico-sdk-master/) | PLATFORM | REVIEW | REMOVE | SDK 2.3.1 theo [khai báo phiên bản](pico-sdk-master/pico_sdk_version.cmake) |
-| [tinyusb](pico-sdk-master/lib/tinyusb/) | PLATFORM | REVIEW | REMOVE | Thành phần USB trong SDK |
-| [cyw43-driver](pico-sdk-master/lib/cyw43-driver/) | PLATFORM | REVIEW | REMOVE | Xem nhu cầu CYW43 trên Pico W |
+| [Hướng dẫn Core](.core/CHANGELOG.md) | CORE | KEEP | KEEP | Giữ hướng dẫn. Không kế thừa phê duyệt cụ thể |
+| [Hồ sơ Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | PLATFORM | REVIEW | REPLACE | Đối chiếu đường dẫn và chọn Platform đích |
+| [pico-sdk-master/](pico-sdk-master/) | PLATFORM | REVIEW | REMOVE | Giữ toàn bộ thông báo giấy phép, kiểm tra phụ thuộc trước khi thay |
 | [TheBatteryB.c](TheBatteryB.c), `LIB/` | LEGACY | REVIEW | REMOVE | Mã pin cũ ở gốc repo. Chỉ đọc tệp chứa main theo chính sách truy cập |
 | `CMakeLists.txt`, `pico_sdk_import.cmake`, `blink.pio`, `.vscode/`, `.map` | MIXED | REVIEW | REVIEW | Rà cấu hình build và IDE trước khi dùng cho dự án mới |
 | Tên, mục tiêu, Q&A, phân công, kết quả và quyền đã cấp | PROJECT | RESET | RESET | Không kế thừa phê duyệt hoặc số đo cũ |
@@ -39,9 +38,9 @@ Nếu tiếp tục phát triển Template gốc, dùng [bàn giao](.context/HAND
 
 ## Phụ thuộc và giới hạn
 
-- Git theo dõi mã TinyUSB và CYW43. [Danh sách thư viện SDK](pico-sdk-master/.gitmodules) còn nhắc tới lwIP, Mbed TLS và BTstack. Ba cây này chưa có trong Git ở mốc kiểm kê. Đối chiếu tính năng mạng, TLS và Bluetooth trước khi chọn.
-- Chưa có bộ công cụ build độc lập đóng gói ở gốc repo. Kiểm tra Arm GNU Toolchain, CMake, Ninja, pioasm và picotool theo cấu hình đích. Chưa chốt nhu cầu và phiên bản Python. Ghi phiên bản thực tế, nguồn, giấy phép, cách cài và lệnh kiểm tra từng phụ thuộc ngoài.
-- [Ghi chú B550](.context/knowledge/MEMORY.md#môi-trường-build-trên-b550) ghi nhận Smart App Control từng chặn công cụ. Cần thử trên máy đích, kiểm tra riêng ELF, UF2 và thử bo. Chưa xác nhận clone xong có thể build.
+[PLATFORM.yaml](.platform/raspberry-pi-pico/PLATFORM.yaml) là nguồn kiểm kê chính. Phân biệt SDK trong checkout, phiên bản cấu hình Extension và phiên bản thực được chọn khi build. Không sao chép đường dẫn máy nguồn. Với công cụ ngoài, ghi phiên bản đã thử, nguồn, quyền phân phối, cách cài và lệnh kiểm tra sau khi xác minh.
+
+P3.0 chỉ rà tĩnh. Xem [kết quả](.context/management/PROGRESS.md#p30--rà-phụ-thuộc) và [ghi chú B550](.context/knowledge/MEMORY.md#môi-trường-build-trên-b550). Kiểm tra riêng build offline, ELF, UF2 và thử bo khi được duyệt.
 
 ## Tài liệu cần rà khi tạo dự án con
 

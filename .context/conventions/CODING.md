@@ -1,49 +1,37 @@
 ---
 id: CTX-TBB-CONV-CODING-001
 title: "Coding Conventions"
-version: "1.0.0"
+version: "2.0.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2027-01-01T01:42:58+07:00"
+updated_at: "2027-01-01T21:24:12+07:00"
 updated_by: Codex
-device: "KN45N-B550-ARP"
+device: "KN45N-RC14-UD"
 ---
 
 # Quy ước lập trình
 
 Áp dụng phần chung cho mã do Kn45nb phát triển. Khi sửa một module, đọc thêm quy ước của ngôn ngữ và ngoại lệ dự án tương ứng. Xác định phạm vi đã duyệt theo [WORKFLOW](WORKFLOW.md#phân-tích-và-phê-duyệt). Giới hạn thay đổi trong nhóm được giao, kể cả khi định dạng lại mã.
 
+Đọc đầy đủ [Core · Quy ước lập trình](../../.core/rules/coding/GUIDE.md) cùng tệp này trước khi áp dụng. Giữ các giới hạn riêng của Project. Nếu thiếu nguồn hoặc có xung đột, dừng phần phụ thuộc và báo để đối chiếu.
+
 ## Module, API và dependency
 
-- Mỗi module có trách nhiệm xác định được qua giao diện công khai. Giữ chi tiết triển khai và trạng thái nội bộ trong module sở hữu chúng. Dùng lại logic hiện có khi phù hợp với hành vi và vòng đời cần thiết.
-- Mô tả hợp đồng API tại nơi khai báo. Nêu đầu vào, đầu ra, đơn vị, giới hạn, lỗi, tác dụng phụ và quyền sở hữu dữ liệu khi có liên quan. Với thao tác bất đồng bộ, chỉ rõ lúc nào yêu cầu được tiếp nhận, khi nào hoàn tất và khi nào caller được dùng lại bộ đệm.
-- Trước khi thay đổi giao diện, tìm caller, dữ liệu đã lưu và cấu hình phụ thuộc. Giữ hành vi hiện có ngoài phần được duyệt. Nếu phải thay đổi tương thích, trình ảnh hưởng, cách chuyển đổi và phép kiểm tra cho cả dữ liệu cũ lẫn mới.
-- Khi thêm dependency, đánh giá nguồn gốc, phiên bản, giấy phép, tài nguyên, khả năng thay thế và tác động lên build. Tuân thủ [quyền môi trường](../governance/PERMISSIONS.md) và [phạm vi tái sử dụng](../governance/ACCESS_POLICY.md).
+Áp dụng [Module, API và dependency](../../.core/rules/coding/GUIDE.md#module-api-và-dependency).
 
 ## Đặt tên và tổ chức mã
 
-- Theo thuật ngữ nghiệp vụ và cách đặt tên nhất quán trong module. Phân biệt trạng thái, sự kiện và yêu cầu. Khi đơn vị dễ nhầm, thể hiện trong tên như `timeout_us`, `duration_ms` hoặc `frame_bytes`.
-- Giữ phạm vi biến nhỏ nhất phù hợp với thời gian sống. Gom cấu hình có cùng ý nghĩa tại một nơi. Phân biệt giá trị cấu hình, giá trị tính toán và số đo thực tế.
-- Tách hàm khi có nhiệm vụ riêng, điểm tái sử dụng hoặc điều kiện cần kiểm thử độc lập. Giữ luồng xử lý chính dễ theo dõi. Chú thích lý do, ràng buộc và trường hợp biên khó suy ra từ mã.
-- Khi lựa chọn điểm mở rộng làm tăng đáng kể chi phí hoặc độ phức tạp, đối chiếu các phương án theo [nguyên tắc kỹ thuật](../../AGENTS.md#nguyên-tắc-kỹ-thuật) và trình quyết định trước khi triển khai.
+Áp dụng [Đặt tên và tổ chức mã](../../.core/rules/coding/GUIDE.md#đặt-tên-và-tổ-chức-mã).
 
 ## Tài nguyên, đồng bộ và lỗi
 
-| Tình huống | Quy tắc |
-| --- | --- |
-| Cấp phát hoặc mượn tài nguyên | Xác định chủ sở hữu, thời điểm nhận và trả. Khi khởi tạo lỗi giữa chừng, chỉ thu hồi các tài nguyên đã nhận thành công. |
-| Bộ nhớ và dữ liệu đầu vào | Kiểm tra độ dài, chỉ số, phạm vi số và phép tính kích thước trước khi truy cập. Duy trì thời gian sống của dữ liệu trong suốt thao tác bất đồng bộ. |
-| Truy cập đồng thời | Xác định bên đọc, bên ghi và điểm bàn giao. Bảo vệ cập nhật liên quan trong cùng bước đồng bộ. Giữ thời gian khóa ngắn và đưa thao tác chờ dài ra ngoài khóa. |
-| Hủy, lỗi hoặc thử lại | Xác định điểm dừng an toàn, trạng thái sau lỗi và điều kiện thử lại. Ngăn lặp tác dụng phụ khi kết quả lần trước chưa rõ. |
-| Báo lỗi | Cho caller đủ thông tin để quyết định phục hồi hoặc dừng. Áp dụng [quy tắc báo cáo dữ liệu](../governance/SECURITY.md) cho log và chẩn đoán. |
+Áp dụng [Tài nguyên, đồng bộ và lỗi](../../.core/rules/coding/GUIDE.md#tài-nguyên-đồng-bộ-và-lỗi).
 
 ## Kiểm chứng thay đổi
 
-Kiểm tra qua điểm vào mà caller thực sự sử dụng. Chọn trường hợp theo rủi ro, gồm đường đi bình thường, biên, lỗi từng phần, hủy, chạy lại và cạnh tranh tài nguyên nếu có. Với lỗi đã tái hiện, so sánh kết quả trước và sau khi sửa. Dùng test hiện có và bổ sung ca kiểm tra khi cần bắt lỗi còn bỏ sót trong phạm vi được duyệt.
-
-Đối chiếu diff, các tệp mới, API và cấu hình build. Báo bằng chứng đã thu được và phần chưa xác minh theo [quy trình kiểm chứng](WORKFLOW.md#thực-thi-và-kiểm-chứng).
+Áp dụng [Kiểm chứng thay đổi](../../.core/rules/coding/GUIDE.md#kiểm-chứng-thay-đổi).
 
 ## Mở rộng theo ngôn ngữ
 
@@ -51,7 +39,7 @@ Khi dự án có thêm ngôn ngữ, đề xuất một mục hoặc tài liệu 
 
 ## Áp dụng cho TheBatteryB
 
-Ghi đơn vị, quy ước dấu, giới hạn và cách biểu diễn mẫu thiếu tại giao diện dữ liệu pin. Tách phần đọc nguồn khỏi mã đóng gói cho từng giao tiếp khi triển khai [thiết kế đề xuất](../architecture/SYSTEM.md).
+Ví dụ lịch sử của firmware pin. Ghi đơn vị, quy ước dấu, giới hạn và cách biểu diễn mẫu thiếu tại giao diện dữ liệu pin. Tách phần đọc nguồn khỏi mã đóng gói cho từng giao tiếp khi triển khai [thiết kế đã lưu trữ](../architecture/SYSTEM.md).
 
 ## Quy ước trình bày C của Kn45nb
 

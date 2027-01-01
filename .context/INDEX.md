@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-INDEX-001
 title: "Chỉ mục Context của Template_Project_Kn45nb"
-version: "2.1.0"
+version: "3.0.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T21:24:12+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -24,6 +24,21 @@ device: "KN45N-RC14-UD"
 Sau đó đọc [cách trao đổi](knowledge/MEMORY.md#cách-trao-đổi) và [Device](devices/INDEX.md). Khi tài liệu khác mốc, đối chiếu nhánh, yêu cầu mới nhất và bằng chứng. Báo bất đồng trước khi ghi.
 
 Kiểm tra gốc checkout, branch, HEAD và diff local. Nếu thiếu chính sách, tra nhánh và lịch sử trước khi đề xuất khôi phục. Không tự tạo lại tệp hoặc suy đoán quyền ghi.
+
+## Nguồn Core và Platform
+
+Trong bước 2 và bước 4, đọc đầy đủ hướng dẫn Core tương ứng ngay khi mở chính sách hoặc quy trình Project. Khi viết tài liệu hoặc mã, mở cả hai phần của quy ước liên quan. Giữ thứ tự Extended Core. Nếu thiếu một nguồn bắt buộc, dừng phần phụ thuộc. Không tự suy ra quyền thay thế.
+
+| Project | Core |
+| --- | --- |
+| [ACCESS_POLICY](governance/ACCESS_POLICY.md) | [Phạm vi truy cập](../.core/rules/access/GUIDE.md) |
+| [PERMISSIONS](governance/PERMISSIONS.md) | [Quyền và phê duyệt](../.core/rules/permissions/GUIDE.md) |
+| [SECURITY](governance/SECURITY.md) | [Bảo vệ dữ liệu](../.core/rules/security/GUIDE.md) |
+| [WORKFLOW](conventions/WORKFLOW.md) | [Quy trình làm việc](../.core/rules/workflow/GUIDE.md) |
+| [DOCUMENTATION](conventions/DOCUMENTATION.md) | [Quản lý tài liệu](../.core/rules/documentation/GUIDE.md) |
+| [CODING](conventions/CODING.md) | [Quy ước lập trình](../.core/rules/coding/GUIDE.md) |
+
+Đối chiếu [VERSION](../.core/VERSION), [CHANGELOG](../.core/CHANGELOG.md) và [kiểm kê Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml).
 
 ## Điều hướng theo nhiệm vụ
 

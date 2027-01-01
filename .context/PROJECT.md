@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PROJECT-001
 title: "Template_Project_Kn45nb · Mục tiêu và phạm vi"
-version: "2.1.0"
+version: "2.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T21:24:12+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -35,6 +35,12 @@ Kn45nb chọn hoàn thiện kiến trúc trước khi sử dụng chính thức.
 | P7 | Đóng gói và kiểm chứng môi trường Pico (W) offline |
 | P8 | Khởi tạo dự án con với Context và quyền riêng |
 | P9 | Thử trên bản clone mới, kiểm tra khả năng tái sử dụng và các phụ thuộc ngoài |
+
+## Ranh giới sau P3.1
+
+[Core 0.1.0](../.core/VERSION) tách sáu hướng dẫn dùng chung. Nâng cấp theo [CHANGELOG](../.core/CHANGELOG.md) trên từng bản sao được duyệt. [Platform Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml) quản lý kiểm kê kỹ thuật. Project giữ chính sách riêng, lịch sử, công việc và cấu hình đang sử dụng. SDK vẫn ở gốc repo.
+
+Chưa chuyển SDK, chạy V01, hợp nhất Rule Policy tự động hay cấp UID chính thức. Xem [phần còn mở](management/BACKLOG.md#p3--tách-core-platform-và-project).
 
 ## Mục tiêu môi trường
 

@@ -1,16 +1,30 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.4.0"
+version: "1.5.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:14:07+07:00"
+updated_at: "2027-01-01T21:24:12+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P3.0 · Rà phụ thuộc
+
+Trên [RC14](../devices/KN45N-RC14-UD.md), nhánh `main` tại `76745f4`, working tree sạch lúc bắt đầu. 071–073 cho phép rà tĩnh 15 tệp cũ theo ba nhóm. Không chạy script, build hoặc kết nối thiết bị.
+
+- **071 · Build và PIO.** CMake khai báo target TheBatteryB cho pico_w, dùng TheBatteryB.c và thư mục LIB, sinh header từ blink.pio, liên kết TinyUSB và CYW43. Hai khối cấu hình Extension cùng nạp pico-vscode.cmake nếu có. Bản import ở gốc khớp bản external của SDK sau chuẩn hóa xuống dòng. Import có thể đọc PICO_SDK_PATH từ môi trường và hỗ trợ tải khi bật PICO_SDK_FETCH_FROM_GIT. Không thấy tham chiếu cố định tới pico-sdk-master trong cấu hình gốc. Tệp .map là bản liệt kê cây thư mục cũ.
+- **072 · IDE.** VS Code đặt PICO_SDK_PATH đến SDK trong thư mục người dùng. Phiên bản cấu hình khác SDK có trong repo. Cấu hình gồm Extension Pico, Ninja, compile_commands, tác vụ picotool và gỡ lỗi OpenOCD. Chưa xác minh phiên bản được chọn khi build. Xem [kiểm kê Platform](../../.platform/raspberry-pi-pico/PLATFORM.yaml).
+- **073 · Firmware.** TheBatteryB.c dùng battery_logic.h, battery_acpi.h, battery_hid.h và usb_descriptors.h. battery_hid.h phụ thuộc battery_acpi.h, tệp này phụ thuộc battery_logic.h. tusb_config.h cấu hình TinyUSB cho RP2040. Giữ nguyên nhóm LIB và include path khi chưa thử build.
+
+## P3.1 · Tách hướng dẫn và khai báo Platform
+
+074–096 gồm 9 tệp mới và 14 tệp cập nhật. [Core 0.1.0](../../.core/CHANGELOG.md) chứa sáu hướng dẫn. Project giữ tài liệu đầu vào, điều kiện riêng và bảy quy tắc C. Platform lưu kiểm kê theo đường dẫn hiện tại. Giữ nguyên SDK, firmware, IDE và cấu hình build.
+
+Kiểm chứng tĩnh gồm metadata, liên kết, ID, cặp hướng dẫn, tệp kiểm kê và phạm vi thay đổi. Chưa thử nâng cấp Core độc lập. [P3.2 và V01](BACKLOG.md#p3--tách-core-platform-và-project) chờ duyệt riêng. Kn45nb tự commit và push.
 
 ## P2 · Hoàn thành thiết kế
 
