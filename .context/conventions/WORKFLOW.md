@@ -1,12 +1,12 @@
 ---
 id: CTX-TBB-CONV-WORKFLOW-001
 title: "Quy trình chuyển tiếp cho Template_Project_Kn45nb"
-version: "3.0.0"
+version: "3.1.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T23:57:42+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -41,7 +41,9 @@ Nếu thiếu thông tin làm thay đổi phạm vi, hỏi trước khi ghi. Sau
 
 Áp dụng [Cập nhật sau mỗi 10 câu thảo luận](../../.core/rules/workflow/GUIDE.md#cập-nhật-sau-mỗi-10-câu-thảo-luận) theo [ADR-0013](../decisions/ADR-0013.md) và [ADR-0014](../decisions/ADR-0014.md).
 
-Trong giai đoạn chuyển tiếp, ghi thủ công chuỗi STD của Template trong [tiến độ](../management/PROGRESS.md) và [bàn giao](../HANDOFF.md). Giữ Q1–Q6 của TheBatteryB làm lịch sử độc lập. Không cộng vào STD hoặc mở lại Q7 về pin khi tiếp tục Template. Chưa có cơ chế cấp số tự động. Nếu hai máy ghi trùng số trong cùng phạm vi, giữ cả hai nội dung và đối chiếu trước khi ghi tiếp.
+Đọc [STD-Q25](../decisions/ADR-0021.md) và [cách tra cứu](../../README.md#lifecycle-và-qa). Với Template gốc, giữ STD-Q01–Q24 qua baseline có nguồn. Từ STD-Q25, trình từng tệp Question, ALLOCATE và QA_EVENT. Khi đổi câu trả lời, giữ UID và thêm sự kiện REVISE. Câu đổi Code, đổi Session hoặc đồng bộ lại cùng UID chỉ tính một lần. Giữ Q1–Q6 của TheBatteryB làm lịch sử riêng.
+
+Khi phát hiện câu có khả năng trùng, đánh dấu REVIEW và trình xác nhận. Ghi MERGE kèm UID đích nếu gộp hoặc CONCLUDE nếu giữ riêng. Đối chiếu các mã tạm theo [STD-Q24](../decisions/ADR-0020.md). Với từng mốc đến hạn, nêu phạm vi, số đã chốt và điểm còn thiếu. Trình duyệt riêng tài liệu và hồ sơ CHECKPOINT có bằng chứng trước khi ghi COMPLETED. Cập nhật sớm không đổi chu kỳ. Không tiếp tục qua mốc chưa rà.
 
 ## Phân tích và phê duyệt
 

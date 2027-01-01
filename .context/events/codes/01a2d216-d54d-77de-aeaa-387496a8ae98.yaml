@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.6.0",
+  "uid": "01a2d216-d54d-77de-aeaa-387496a8ae98",
+  "action": "BASELINE",
+  "subject_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "subject_type": "PROJECT",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "code": "PRJ-001",
+  "state": "confirmed",
+  "previous_uid": "",
+  "old_scope_uid": "",
+  "old_code": "",
+  "reason": "STD-Q24 / 257-308. BASIC local main 1937a9e. Project code local only.",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "approved_by": "Kn45nb",
+  "published": false,
+  "created_at": "2027-01-01T23:30:41+07:00"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.5.0",
+  "type": "SESSION",
+  "uid": "01a2d22c-827d-707c-9a8a-a48cf35c7a43",
+  "code": "SES-001",
+  "code_state": "provisional",
+  "name": "Phiên triển khai P5.5",
+  "created_at": "2027-01-01T23:54:22+07:00",
+  "updated_at": "2027-01-01T23:54:22+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d22c-827d-707c-9a8a-a48b1b6247f4",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "qa_scope_uid": "01a2d22c-827d-707c-9a8a-a48b1b6247f4",
+  "handoff": "Xem .context/management/PROGRESS.md và .context/HANDOFF.md, mốc STD-Q25."
+}

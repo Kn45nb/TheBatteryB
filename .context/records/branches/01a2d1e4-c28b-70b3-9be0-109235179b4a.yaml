@@ -3,11 +3,26 @@
   "type": "BRANCH",
   "uid": "01a2d1e4-c28b-70b3-9be0-109235179b4a",
   "code": "BR-001",
-  "code_state": "provisional",
+  "code_state": "confirmed",
   "name": "main",
   "created_at": "2027-01-01T22:35:59+07:00",
-  "updated_at": "2027-01-01T22:35:59+07:00",
+  "updated_at": "2027-01-01T23:54:22+07:00",
   "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
   "parent_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
-  "git_branch": "main"
+  "git_branch": "main",
+  "qa_enabled": true,
+  "lifecycle": {
+    "status": "ACTIVE",
+    "phase": "IMPLEMENTATION",
+    "reason": "",
+    "resume_condition": "",
+    "revision": "Core 0.7.0 / P5.5 local",
+    "approval_uids": [],
+    "verification_uids": [],
+    "required_subtask_uids": [],
+    "criteria_met": false,
+    "conflicts": [],
+    "invalidated_uids": [],
+    "handoff": ".context/HANDOFF.md"
+  }
 }

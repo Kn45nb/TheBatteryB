@@ -1,0 +1,17 @@
+{
+  "type": "LIFECYCLE_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d24e-db19-7186-a6ff-33d5845262a2",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d24e-db19-7186-a6ff-33cf10e2acec",
+  "created_at": "2027-01-02T00:31:52+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "action": "INIT",
+  "previous_uid": "",
+  "status": "BLOCKED",
+  "phase": "VERIFICATION",
+  "reason": "V05.09 còn dùng được quyền cũ sau MOVE.",
+  "resume_condition": "Rà phạm vi Approval, sửa lỗi và kiểm tra lại đủ V04–V07.",
+  "revision": "Core 0.7.0 / P5.6 local",
+  "invalidated_uids": []
+}

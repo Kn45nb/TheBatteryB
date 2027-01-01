@@ -1,0 +1,11 @@
+{
+  "schema_version": "0.7.0",
+  "type": "CHECKPOINT",
+  "uid": "<uid>",
+  "project_uid": "<project_uid>",
+  "scope_uid": "<scope_uid>",
+  "created_at": "<created_at>",
+  "milestone": 1,
+  "state": "PENDING",
+  "evidence": ""
+}

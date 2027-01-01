@@ -1,4 +1,4 @@
-"""Verify the bundled runtime and dispatch the four supported Core commands."""
+"""Verify the bundled runtime and dispatch the supported Core commands."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +13,7 @@ HOME = RUNTIME / "windows-x64" / "python"
 
 def verify():
     """Check local consistency. The manifest must come from a trusted checkout."""
-    if (CORE / "VERSION").read_text(encoding="utf-8").strip() != "0.5.0":
+    if (CORE / "VERSION").read_text(encoding="utf-8").strip() != "0.7.0":
         raise ValueError("unexpected Core version")
     manifest = json.loads((RUNTIME / "RUNTIME.yaml").read_text(encoding="utf-8"))
     if (manifest["version"] != "3.14.11" or sys.version_info[:3] != (3, 14, 11)
@@ -54,8 +54,8 @@ def verify():
 
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "doctor"
-    if command not in {"doctor", "identity", "rules", "records", "test"}:
-        print("Usage: core.cmd doctor | identity --check | rules [--platform NAME] | records --help | test",
+    if command not in {"doctor", "identity", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "test"}:
+        print("Usage: core.cmd doctor | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals | verification | qa | test",
               file=sys.stderr)
         return 2
     try:
@@ -64,7 +64,7 @@ def main():
         print(f"Core check failed: {exc}", file=sys.stderr)
         return 2
     sys.argv = sys.argv[1:]
-    if command in {"doctor", "test"} and len(sys.argv) > 1:
+    if command == "doctor" and len(sys.argv) > 1:
         print("Unexpected arguments", file=sys.stderr)
         return 2
     sys.path.append(str(HERE))
@@ -73,7 +73,7 @@ def main():
         if not callable(getattr(uuid, "uuid7", None)):
             print("Missing uuid7", file=sys.stderr)
             return 2
-        print(f"Core 0.5.0 | Python {sys.version.split()[0]} | {count} files OK | UUIDv7 OK")
+        print(f"Core 0.7.0 | Python {sys.version.split()[0]} | {count} files OK | UUIDv7 OK")
         import records
         try:
             index, report = records.read_records()
@@ -85,8 +85,20 @@ def main():
             return 1
         print(f"Hybrid ID OK | {len(report['scopes'])} scopes | {len(report['effective'])} rules")
         print(f"Records OK | {len(index)} records")
+        print("Scoped Code history OK")
+        states, counters = report["assessment"]
+        print(f"Lifecycle OK | {len(states)} tracked | {len(counters)} Q&A scopes")
+        for counter in counters.values():
+            if counter["review_required"]:
+                print(f"Review required: {counter['scope_uid']} {counter['pending']}")
         print(sys.executable)
         return 0
+    if command in {"lifecycle", "approvals", "verification", "qa"}:
+        import lifecycle
+        return lifecycle.main(command)
+    if command == "codes":
+        import codes
+        return codes.main()
     if command == "records":
         import records
         return records.main()
@@ -98,8 +110,18 @@ def main():
         return identity.main()
     import unittest
     tests = HERE / "tests"
+    extra = sys.argv[1:]
+    if extra:
+        sys.path.insert(0, str(tests))
+        sys.path.insert(0, str(tests / "integration"))
+        import runner
+        if extra != ["--all"]:
+            return runner.main(extra)
     suite = unittest.TestSuite()
-    for name in ("test_rules.py", "test_identity.py", "test_records.py"):
+    for name in ("test_rules.py", "test_identity.py", "test_records.py",
+                 "test_codes.py", "test_events.py", "test_conflicts.py", "test_moves.py",
+                 "test_lifecycle.py", "test_approvals.py", "test_verification.py",
+                 "test_qa.py", "test_checkpoints.py"):
         if not (tests / name).is_file():
             print(f"Missing {name}", file=sys.stderr)
             return 2
@@ -108,7 +130,11 @@ def main():
             print(f"No tests in {name}", file=sys.stderr)
             return 2
         suite.addTests(group)
-    return int(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
+    failed = not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+    if extra:
+        integration = runner.main(extra)
+        return integration or int(failed)
+    return int(failed)
 
 
 if __name__ == "__main__":

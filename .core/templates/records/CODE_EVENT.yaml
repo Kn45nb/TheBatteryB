@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.6.0",
+  "project_uid": "<project_uid>",
+  "subject_uid": "<subject_uid>",
+  "subject_type": "<subject_type>",
+  "scope_uid": "<scope_uid>",
+  "code": "<code>",
+  "state": "provisional",
+  "previous_uid": "",
+  "old_scope_uid": "",
+  "old_code": "",
+  "action": "ALLOCATE",
+  "uid": "<uid>",
+  "device_uid": "<device_uid>",
+  "approved_by": "<approved_by>",
+  "reason": "<reason>",
+  "created_at": "<created_at>",
+  "published": false
+}

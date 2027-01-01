@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.5.0",
+  "type": "SUBTASK",
+  "uid": "01a2d22c-827d-707c-9a8a-a48b1b6247f4",
+  "code": "SUB-002",
+  "code_state": "provisional",
+  "name": "Triển khai Lifecycle và Q&A P5.5",
+  "created_at": "2027-01-01T23:54:22+07:00",
+  "updated_at": "2027-01-01T23:54:22+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
+  "assignment": {
+    "mode": "EXCLUSIVE",
+    "device_uids": [
+      "01a2d1e4-c28b-70b3-9be0-10966fb6e62f"
+    ]
+  },
+  "resources": {
+    "owned": [
+      ".core/schemas/",
+      ".core/scripts/",
+      ".core/templates/records/",
+      ".context/records/",
+      ".context/PROJECT.yaml"
+    ],
+    "shared": [
+      ".context/management/",
+      ".context/HANDOFF.md"
+    ],
+    "reference": [
+      ".core/rules/"
+    ],
+    "excluded": [
+      ".git/"
+    ]
+  },
+  "depends_on": [],
+  "qa_enabled": true,
+  "lifecycle": {
+    "status": "ACTIVE",
+    "phase": "DOCUMENTATION",
+    "reason": "",
+    "resume_condition": "",
+    "revision": "Core 0.7.0 / P5.5 local",
+    "approval_uids": [],
+    "verification_uids": [],
+    "required_subtask_uids": [],
+    "criteria_met": false,
+    "conflicts": [],
+    "invalidated_uids": [],
+    "handoff": ".context/HANDOFF.md"
+  }
+}

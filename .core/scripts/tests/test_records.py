@@ -18,7 +18,8 @@ class Records(unittest.TestCase):
     def setUp(self):
         folder = rules.ROOT / ".core/templates/records"
         self.rows = []
-        for kind, prefix in identity.RECORD_PREFIXES.items():
+        for kind in identity.WORK_RECORD_TYPES:
+            prefix = identity.RECORD_PREFIXES[kind]
             row = rules.read(folder / (kind + ".yaml"))
             row.update(uid=identity.generate(), code=prefix + "-001", name=kind,
                        created_at="2027-01-01T00:00:00Z", updated_at="2027-01-01T00:01:00Z")
@@ -43,6 +44,12 @@ class Records(unittest.TestCase):
         self.rows.append(copy)
         return copy
 
+    def test_diagnostic_preserves_colliding_rows(self):
+        self.clone(self.task, "TSK-001")
+        self.assertEqual(len(records.validate(self.rows, self.specs, diagnostic=True)), 7)
+        with self.assertRaises(ValueError):
+            self.verify()
+
     def test_templates_and_required_fields(self):
         self.assertEqual(len(self.verify()), 6)
         for row in self.rows:
@@ -58,6 +65,12 @@ class Records(unittest.TestCase):
             self.task["updated_at"] = text
             with self.assertRaises(ValueError):
                 self.verify()
+
+    def test_session_counter_link(self):
+        import lifecycle
+        self.session["qa_scope_uid"] = self.task["uid"]
+        with self.assertRaisesRegex(ValueError, "Session must"):
+            lifecycle.validate(self.verify(), {"LIFECYCLE_EVENT": []}, {})
 
     def test_single_root(self):
         self.clone(self.project, "PRJ-002")

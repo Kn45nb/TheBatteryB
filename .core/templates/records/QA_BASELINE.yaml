@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.7.0",
+  "type": "QA_BASELINE",
+  "uid": "<uid>",
+  "project_uid": "<project_uid>",
+  "scope_uid": "<scope_uid>",
+  "created_at": "<created_at>",
+  "count": 0,
+  "last_number": 0,
+  "completed": [],
+  "evidence": []
+}

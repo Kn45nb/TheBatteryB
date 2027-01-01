@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.6.0",
+  "project_uid": "<project_uid>",
+  "subject_uid": "<subject_uid>",
+  "subject_type": "<subject_type>",
+  "scope_uid": "<scope_uid>",
+  "code": "<code>",
+  "state": "provisional",
+  "previous_uid": "<previous_uid>",
+  "old_scope_uid": "<old_scope_uid>",
+  "old_code": "<old_code>",
+  "action": "MOVE",
+  "snapshot": "<snapshot>",
+  "before": "<before>",
+  "after": "<after>",
+  "review": [
+    "<review>"
+  ]
+}

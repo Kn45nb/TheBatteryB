@@ -1,0 +1,14 @@
+{
+  "status": "PLANNED",
+  "phase": "ANALYSIS",
+  "reason": "",
+  "resume_condition": "",
+  "revision": "<revision>",
+  "approval_uids": [],
+  "verification_uids": [],
+  "required_subtask_uids": [],
+  "criteria_met": false,
+  "handoff": "",
+  "conflicts": [],
+  "invalidated_uids": []
+}

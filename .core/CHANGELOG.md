@@ -1,16 +1,32 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.4.0"
+version: "1.7.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:38:03+07:00"
+updated_at: "2027-01-02T00:32:55+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## Chưa phát hành · P5.6
+
+Bổ sung [runner tích hợp](scripts/tests/integration/README.md) và lựa chọn test --all, test --integration theo nhóm. V05.09 chưa đạt nên giữ Core 0.7.0. Không chuyển phạm vi công việc đang có quyền liên quan trước khi rà soát.
+
+## 0.7.0 · Lifecycle và Q&A
+
+Thêm RUL-022–027, [Lifecycle](scripts/lifecycle.py), [Approval](scripts/approvals.py), [Verification](scripts/verification.py), [Q&A](scripts/qa.py) và [Checkpoint](scripts/checkpoints.py). [Mẫu](templates/records/README.md) và schema mới dùng 0.7.0. Đọc được hồ sơ cơ sở 0.5.0, Code Event 0.6.0 và Rule Policy 0.4.0. Hỗ trợ prefix Q, APR, VER.
+
+Trước khi nâng cấp, đối chiếu UID Rule, các số đã cấp, dữ liệu thiết bị, bằng chứng và mốc riêng từng phạm vi. Không sao chép baseline của Template vào Project khác. Khi chưa đủ bằng chứng giữ lịch sử gốc. Chạy doctor, test, lifecycle --validate, qa --checkpoints và kiểm tra các hồ sơ liên quan. Phục hồi cần giữ bản sao dữ liệu mới và dùng lại gói tương thích đã được duyệt.
+
+## 0.6.0 · Scoped Code
+
+Bổ sung [CLI](scripts/codes.py), [lịch sử](scripts/code_events.py), [phân tích xung đột](scripts/conflicts.py) và [chuyển phạm vi](scripts/moves.py). Giữ schema Records 0.5.0 và Rule Policy 0.4.0. Các sự kiện và phương án dùng 0.6.0.
+
+Khi nâng dự án cũ, đối chiếu lịch sử tích hợp của từng phạm vi, giữ UID và trình tạo BASELINE cho mỗi hồ sơ hiện có. Giữ provisional khi chưa đủ bằng chứng. Không sao chép sự kiện từ dự án khác. Doctor và records kiểm tra chuỗi sự kiện, không tự khởi tạo khi thiếu. Chạy codes --validate, doctor và test trước khi sử dụng. Khi phục hồi bản cũ, bảo toàn dữ liệu và lịch sử riêng.
 
 ## 0.5.0 · Hồ sơ công việc
 

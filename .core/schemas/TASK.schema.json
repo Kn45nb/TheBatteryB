@@ -128,6 +128,117 @@
         "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
       },
       "uniqueItems": true
+    },
+    "qa_enabled": {
+      "type": "boolean"
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "phase": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^\\S[^\\x00-\\x1f]*$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "resume_condition": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^\\S[^\\x00-\\x1f]*$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^\\S[^\\x00-\\x1f]*$"
+        },
+        "approval_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "uniqueItems": true
+        },
+        "verification_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "uniqueItems": true
+        },
+        "required_subtask_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "uniqueItems": true
+        },
+        "criteria_met": {
+          "type": "boolean"
+        },
+        "handoff": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^\\S[^\\x00-\\x1f]*$"
+            },
+            {
+              "const": ""
+            }
+          ]
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\S[^\\x00-\\x1f]*$"
+          },
+          "uniqueItems": true
+        },
+        "invalidated_uids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "status",
+        "phase",
+        "reason",
+        "resume_condition",
+        "revision",
+        "approval_uids",
+        "verification_uids",
+        "required_subtask_uids",
+        "criteria_met",
+        "handoff",
+        "conflicts",
+        "invalidated_uids"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

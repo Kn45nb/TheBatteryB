@@ -61,6 +61,15 @@ class IdentityTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     identity.record_identity(dict(row, code=invalid), set())
 
+    def test_event_identity(self):
+        event = dict(uid=identity.generate(), subject_type="TASK", code="TSK-1000")
+        used = set()
+        identity.event_identity(event, used)
+        with self.assertRaises(ValueError):
+            identity.event_identity(event, used)
+        with self.assertRaises(ValueError):
+            identity.event_identity(dict(event, code="BR-001"), set())
+
     def test_sample(self):
         seen = set()
         start = time.time_ns() // 1_000_000

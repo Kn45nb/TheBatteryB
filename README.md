@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.7.0"
+version: "1.10.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:38:03+07:00"
+updated_at: "2027-01-02T00:32:55+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -13,6 +13,10 @@ device: "KN45N-RC14-UD"
 # Template_Project_Kn45nb
 
 Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhánh main](https://github.com/Kn45nb/Template_Project_Kn45nb/tree/main). Mục tiêu là dùng chung quy trình làm việc giữa nhiều dự án và nhiều máy. Mỗi dự án giữ phiên bản Core riêng và chủ động chọn Platform.
+
+## Tổng quan và nghiệm thu
+
+Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) còn lỗi V05.09. Tạm dừng MOVE nếu công việc hoặc công việc con có Approval cần rà soát. Chưa triển khai P6. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
 
 ## Chọn cách sử dụng
 
@@ -32,7 +36,7 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 | Lớp | Nguồn | Cách dùng |
 | --- | --- | --- |
-| Core | [0.5.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
+| Core | [0.7.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
 | Platform | [Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | Kiểm kê SDK, công cụ, giấy phép và phần chưa kiểm chứng |
 | Project | [Context](.context/INDEX.md) | Mục tiêu, quyền, tùy chỉnh, quyết định và bàn giao riêng |
 
@@ -46,7 +50,7 @@ Repo có sẵn [Python 3.14.11 Embeddable](.core/runtime/README.md). Sau khi ki�
 .\core.cmd test
 ```
 
-Doctor kiểm tra runtime, Rule Policy của các Platform đã chọn và hồ sơ Project. Identity chỉ thử sinh UUIDv7 trong bộ nhớ. Test chạy Rule Policy, Identity và Records. Công cụ biên dịch Pico có yêu cầu riêng.
+Doctor kiểm tra runtime, Rule Policy của các Platform đã chọn và hồ sơ Project. Identity chỉ thử sinh UUIDv7 trong bộ nhớ. Test chạy cả Rule Policy, Identity, Records, Scoped Code, Lifecycle và Q&A. Công cụ biên dịch Pico có yêu cầu riêng.
 
 ## Tra cứu hồ sơ công việc
 
@@ -63,6 +67,55 @@ $task = .\core.cmd records --code TSK-001 | ConvertFrom-Json
 ```
 
 Các lệnh chỉ đọc. Mã thoát 0 khi thành công, 2 khi dữ liệu hoặc lựa chọn không hợp lệ. Nếu Code ngắn có nhiều kết quả, dùng một đường dẫn đầy đủ được báo hoặc UID. Việc chọn Platform của records và doctor dựa vào PROJECT.yaml. Khi tạo dự án khác, không sử dụng UID Project, hồ sơ công việc hoặc quyền của Template gốc.
+
+## Lịch sử Code
+
+Từ [STD-Q24](.context/decisions/ADR-0020.md), [các sự kiện](.context/events/codes/) ghi nhận thay đổi Code của sáu loại hồ sơ công việc. Rule Policy tiếp tục dùng RULESET.yaml. Từ gốc repo, xem trạng thái và đề xuất số kế tiếp bằng PowerShell.
+
+```powershell
+.\core.cmd codes --validate
+.\core.cmd codes --list
+.\core.cmd codes --history TSK-001
+.\core.cmd codes --conflicts
+$branch = .\core.cmd records --code BR-001 | ConvertFrom-Json
+.\core.cmd codes --next TASK --scope $branch.uid
+```
+
+Lệnh --next chỉ đề xuất, không giữ chỗ. Lệnh --history nhận Code hoặc UID. Thêm --scope với UID phạm vi khi cần. Nếu một mã từng thuộc nhiều đối tượng, tra bằng UID. Mã thoát 0 là thành công, 1 là còn xung đột, 2 là đầu vào hoặc lịch sử không hợp lệ.
+
+### Đối chiếu offline
+
+Khi records chặn mã trùng, chạy codes --conflicts để xem các UID, phạm vi và đề xuất. Dùng codes --compare-stdin để so sánh một mảng JSON hồ sơ cùng Project từ nguồn đã duyệt với checkout hiện tại, trước khi hợp nhất. Dữ liệu vào cần đúng schema. Đầu ra có thể chứa cả hai phiên bản hồ sơ, chỉ chia sẻ trong phạm vi cho phép. Lệnh này so sánh hồ sơ, không tải lịch sử máy khác. Cần đối chiếu riêng các sự kiện, tình trạng công bố và quyền trước khi ghi. Khi Git còn dấu xung đột khiến JSON không đọc được, giữ hai bản độc lập và đối chiếu trước khi nạp lại.
+
+### Đề xuất và áp dụng
+
+1. Dùng `codes --plan-move <UID> --to <UID-cha-mới>`, `codes --plan-renumber <UID>` hoặc `codes --plan-confirm <UID>` qua core.cmd. Kiểm tra lịch sử tích hợp, quyền, Device, tài nguyên, đường dẫn trước và sau, cùng tài liệu liên quan. Công cụ không thay đổi nhánh Git hay tự sửa tham chiếu Markdown.
+2. Để trình duyệt, thêm `--prepare --device <UID-Device> --approved-by <người-duyệt-dự-kiến> --reason "<lý do>"`. Kết quả gồm phương án, Event UID dự kiến, hai tệp và digest. Đây là bước đọc. Không tự suy ra quyền từ tên người duyệt hoặc digest.
+3. Chỉ sau khi phê duyệt đúng hai tệp và nội dung, chạy lại cùng phương án và tham số, thay --prepare bằng `--event-uid <UID-đã-trình> --apply <digest-đã-duyệt>`. Không chạy đồng thời hai lượt ghi. Khi nguồn thay đổi, trình lại. Các giới hạn phê duyệt tại AGENTS vẫn áp dụng.
+4. Công cụ tạo sự kiện trước rồi thay hồ sơ qua tệp tạm. Đây là hai lần ghi riêng. Nếu bị gián đoạn, giữ dữ liệu, kiểm tra [chuỗi sự kiện](.core/templates/records/README.md) và trình phục hồi phần thiếu. Chạy lại codes --validate và doctor. Nếu còn xung đột khác, xử lý từng phương án sau khi nạp lại.
+
+## Lifecycle và Q&A
+
+[STD-Q25](.context/decisions/ADR-0021.md) tách tình trạng công việc, giai đoạn, phê duyệt và kiểm chứng. Các lệnh dưới đây chỉ đọc dữ liệu. Xem [mẫu và quy tắc ghi](.core/templates/records/README.md) trước khi trình hồ sơ mới.
+
+```powershell
+.\core.cmd lifecycle --status
+.\core.cmd lifecycle --code TSK-001
+.\core.cmd lifecycle --validate
+.\core.cmd approvals --list
+.\core.cmd approvals --validate
+.\core.cmd verification --list
+.\core.cmd verification --validate
+.\core.cmd qa --status
+.\core.cmd qa --list
+.\core.cmd qa --checkpoints
+$task = .\core.cmd records --code TSK-001 | ConvertFrom-Json
+.\core.cmd qa --scope $task.uid
+```
+
+Lệnh --validate kiểm tra cấu trúc và tính nhất quán. Mã thoát 0 không xác nhận quyền hoặc chứng minh công việc đã hoàn thành. Xem completion_blockers để biết điều kiện còn thiếu. Trạng thái Approval được xét theo thời gian. Kết quả Verification phụ thuộc phiên bản và bằng chứng. Công cụ không tự ghi quyền, cập nhật tài liệu hoặc thực thi thao tác.
+
+Mỗi Project, Branch, Task và Subtask có bộ đếm riêng. Dùng --scope với UID của đối tượng đó. Session và Device dùng lại phạm vi của công việc. Tổng bằng baseline cộng số UID đã kết luận, không dựa vào Code cao nhất. review_required cho biết cần rà câu nghi trùng hoặc mốc còn thiếu. Kiểm tra pending trước next_checkpoint. Khi hai máy đưa tổng từ 9 lên 11, mốc 10 vẫn cần trình. Câu trùng tiêu đề được cảnh báo để đối chiếu. Câu cùng nghĩa nhưng viết khác cần người dùng hoặc AI nhận diện và đề xuất REVIEW.
 
 ## Kiểm tra Rule Policy
 

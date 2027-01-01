@@ -3,12 +3,14 @@
   "type": "PROJECT",
   "uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
   "code": "PRJ-001",
-  "code_state": "provisional",
+  "code_state": "confirmed",
   "name": "Template_Project_Kn45nb",
   "created_at": "2027-01-01T22:35:59+07:00",
-  "updated_at": "2027-01-01T22:35:59+07:00",
+  "updated_at": "2027-01-01T23:54:22+07:00",
   "platforms": [
     "raspberry-pi-pico"
   ],
-  "sync_mode": "BASIC"
+  "sync_mode": "BASIC",
+  "qa_enabled": true,
+  "qa_baseline_uid": "01a2d22c-827d-707c-9a8a-a48efb96fc80"
 }

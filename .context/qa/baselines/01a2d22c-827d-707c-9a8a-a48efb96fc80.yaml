@@ -1,0 +1,18 @@
+{
+  "type": "QA_BASELINE",
+  "schema_version": "0.7.0",
+  "uid": "01a2d22c-827d-707c-9a8a-a48efb96fc80",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-01T23:54:22+07:00",
+  "count": 24,
+  "last_number": 24,
+  "completed": [
+    10,
+    20
+  ],
+  "evidence": [
+    ".context/management/PROGRESS.md (STD-Q01–Q10, P2, P5.4)",
+    ".context/decisions/INDEX.md (ADR-0012–ADR-0020)"
+  ]
+}

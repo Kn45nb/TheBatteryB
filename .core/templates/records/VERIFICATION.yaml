@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.7.0",
+  "type": "VERIFICATION",
+  "uid": "<uid>",
+  "code": "<code>",
+  "code_state": "provisional",
+  "project_uid": "<project_uid>",
+  "parent_uid": "<parent_uid>",
+  "name": "<name>",
+  "created_at": "<created_at>",
+  "updated_at": "<updated_at>",
+  "status": "NOT_STARTED",
+  "device_uid": "<device_uid>",
+  "revision": "<revision>",
+  "method": "STATIC",
+  "expected": "<expected>",
+  "actual": "",
+  "evidence": "",
+  "checked_at": "",
+  "invalidated": false
+}

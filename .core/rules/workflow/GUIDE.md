@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-WORKFLOW-001
 title: "Quy trình làm việc"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:26:13+07:00"
+updated_at: "2027-01-01T23:49:18+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -95,3 +95,16 @@ Trong lúc chờ duyệt, nêu các cập nhật còn thiếu trong hội thoạ
 | [RUL-012](RULES.yaml) | workflow.qa_scopes | EXTEND_ONLY |
 | [RUL-013](RULES.yaml) | workflow.design_before_implementation | LOCKED |
 | [RUL-014](RULES.yaml) | workflow.subtask_nesting | LOCKED |
+
+## Lifecycle
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-022](RULES.yaml) | workflow.status_values | EXTEND_ONLY |
+| [RUL-023](RULES.yaml) | workflow.phase_values | EXTEND_ONLY |
+| [RUL-024](RULES.yaml) | workflow.verification_values | EXTEND_ONLY |
+| [RUL-027](RULES.yaml) | workflow.require_completion_checks | LOCKED |
+
+Status và Phase độc lập. PAUSED và BLOCKED giữ Phase, ghi lý do và điều kiện tiếp tục. Khi mở lại phải ghi lý do, rà quyền và đánh dấu kết quả bị ảnh hưởng. Chỉ đóng khi đạt tiêu chí, đã xử lý công việc con bắt buộc, phụ thuộc, bằng chứng phê duyệt và kiểm chứng cần thiết, xung đột và bàn giao. Giá trị mở rộng không tự có nghĩa PASSED hay COMPLETED.
+
+Bộ đếm dùng RUL-011 và RUL-012. Cộng baseline đã đối chiếu với số UID câu hỏi đã kết luận của đúng phạm vi. Mỗi UID được tính một lần. Đổi Code, sửa đáp án hoặc đổi Session không làm tăng tổng. Nếu còn nghi trùng, chờ xác nhận gộp. Khi tổng vượt mốc sau đồng bộ, trình mọi mốc còn thiếu theo thứ tự. Cập nhật sớm không dịch chu kỳ.

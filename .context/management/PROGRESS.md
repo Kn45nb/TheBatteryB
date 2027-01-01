@@ -1,16 +1,40 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.10.0"
+version: "1.13.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:38:03+07:00"
+updated_at: "2027-01-02T00:32:55+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P5.6 · Kiểm chứng tổng hợp
+
+- Kn45nb chốt [STD-Q26 C](../decisions/ADR-0022.md), duyệt 396–451. Trên main tại 1937a9e với 91 tệp local có trước, chạy hồi quy 88/88 và [tích hợp](../verification/P5_RESULTS.md) hai lượt 43/46 rồi 45/46. V05.09 còn lỗi quyền sau MOVE. Giữ Core 0.7.0. Dừng trước P6.
+- Giữ 50 UID, thêm 10 UUIDv7 cho SUB-003, Session, Verification, Q-026 và sáu sự kiện. VER-001 FAILED. Chưa đóng TSK-001. Sau ghi, kiểm tra CLI đạt, 13 hồ sơ, 13 sự kiện Code, không xung đột, 88/88 hồi quy. Project có 26 câu, còn 4 tới mốc 30.
+- Đã lập [tổng quan](../architecture/TEMPLATE_OVERVIEW.md). Chưa kiểm thử hai máy thật hoặc firmware. Kn45nb tự commit và push.
+
+## P5.5 · Lifecycle và Q&A
+
+Kn45nb xác nhận [STD-Q25](../decisions/ADR-0021.md) phương án C và duyệt 309–395. Bắt đầu trên [RC14](../devices/KN45N-RC14-UD.md), main tại `1937a9e`, với 41 tệp P5.4 chưa commit. Kn45nb tự commit và push.
+
+- [Core 0.7.0](../../.core/CHANGELOG.md) có 27 Rule. Giữ 34 UID hiện hữu. Python 3.14.11 trong repo cấp 6 UID Rule, 3 UID hồ sơ, 1 UID baseline và 6 UID sự kiện. Tổng 50 UID. Chưa tạo hồ sơ Approval hay Verification chính thức.
+- [SUB-002](../records/subtasks/01a2d22c-827d-707c-9a8a-a48b1b6247f4.yaml) và [phiên P5.5](../records/sessions/01a2d22c-827d-707c-9a8a-a48cf35c7a43.yaml) dùng Code provisional. BR-001, TSK-001 và SUB-002 có Lifecycle. SUB-001 giữ lịch sử P5.3 và thông tin bàn giao tại SES-001 thuộc SUB-001. Không hồi tố kết quả hoặc quyền. Chưa đánh dấu COMPLETED cho P5.
+- Đối chiếu [baseline 24](../qa/baselines/01a2d22c-827d-707c-9a8a-a48efb96fc80.yaml) với lịch sử STD-Q10, STD-Q20 và ADR đến STD-Q24. [Q-025](../records/questions/01a2d22c-827d-707c-9a8a-a48df12ac2a4.yaml) gắn STD-Q25 đã chốt. Project đạt 25, mốc 10 và 20 đã lưu, mốc tiếp theo STD-Q30, không tồn đọng. Câu tiếp theo STD-Q26. Các phạm vi còn lại chưa có kết luận riêng.
+- 380–389. 88 kiểm thử đạt, gồm chặn đóng thiếu bằng chứng, giữ Phase, kiểm tra thời hạn và thu hồi, sai Device, sai tài nguyên, kiểm tra lại phiên bản, đếm riêng và mô phỏng đồng bộ 9 lên 11. Doctor và các CLI chạy được với PATH chỉ có System32, PYTHONHOME và PYTHONPATH trỏ tới đường dẫn không tồn tại. Chưa nghiệm thu tổng hợp V04–V07 hoặc thử đồng bộ máy thật.
+
+## P5.4 · Scoped Code và chuyển phạm vi
+
+Kn45nb chốt [STD-Q24](../decisions/ADR-0020.md) phương án C, duyệt 257–308. Bắt đầu trên [RC14](../devices/KN45N-RC14-UD.md), main sạch tại `1937a9e`. [Core 0.6.0](../../.core/CHANGELOG.md) giữ nguyên schema Records 0.5.0 và Rule Policy 0.4.0.
+
+- Đối chiếu sáu hồ sơ với commit local và lịch sử đường dẫn. BASIC có một Device đăng ký. Giữ nguyên 28 UID cũ và các Code. Python 3.14.11 trong repo cấp sáu UID [BASELINE](../events/codes/), tổng 34 UID. Xác nhận sáu Code tại phạm vi local, riêng PRJ-001 không xác nhận liên dự án.
+- 294–302. 62 kiểm thử đạt. Mô phỏng cấp qua 999, mã ngừng dùng, trùng Code giữa hai Device, khác nội dung cùng UID, hai bên đã công bố, lịch sử thiếu, phân nhánh, cập nhật dở dang và phương án đã cũ. Thử chuyển Task và Subtask trong bộ nhớ, giữ UID, tính lại đường dẫn, kiểm tra Device và giới hạn tài nguyên.
+- Doctor, Identity, Rules, Records và Codes hoạt động với Python đóng gói. Sáu hồ sơ và sáu sự kiện khớp. Không có xung đột. Số Task tiếp theo tại BR-001 được đề xuất là TSK-002, chưa cấp.
+- Chỉ ghi dữ liệu BASELINE và xác nhận được duyệt. Apply cho đổi số và chuyển phạm vi được thử bằng bộ ghi trong bộ nhớ. Chưa chạy Apply trên dữ liệu thật hay đồng bộ hai máy. Chưa nghiệm thu tổng hợp V04–V07. Kn45nb tự commit và push.
 
 ## P5.3 · Hồ sơ công việc
 

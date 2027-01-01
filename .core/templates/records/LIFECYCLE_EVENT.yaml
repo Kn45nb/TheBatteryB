@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.7.0",
+  "type": "LIFECYCLE_EVENT",
+  "uid": "<uid>",
+  "project_uid": "<project_uid>",
+  "scope_uid": "<scope_uid>",
+  "created_at": "<created_at>",
+  "previous_uid": "",
+  "device_uid": "<device_uid>",
+  "action": "INIT",
+  "status": "PLANNED",
+  "phase": "ANALYSIS",
+  "reason": "",
+  "resume_condition": "",
+  "revision": "<revision>",
+  "invalidated_uids": []
+}

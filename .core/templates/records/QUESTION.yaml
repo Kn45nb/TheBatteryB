@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.7.0",
+  "type": "QUESTION",
+  "uid": "<uid>",
+  "code": "<code>",
+  "code_state": "provisional",
+  "project_uid": "<project_uid>",
+  "parent_uid": "<parent_uid>",
+  "name": "<name>",
+  "created_at": "<created_at>",
+  "updated_at": "<updated_at>",
+  "alias": "",
+  "state": "OPEN",
+  "answer": "",
+  "device_uid": "<device_uid>",
+  "session_uid": "",
+  "merged_into": ""
+}

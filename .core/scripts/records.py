@@ -11,9 +11,12 @@ import rules
 
 CONTEXT = rules.ROOT / ".context"
 FOLDERS = {"branches": "BRANCH", "tasks": "TASK", "subtasks": "SUBTASK",
-           "sessions": "SESSION", "devices": "DEVICE"}
+           "sessions": "SESSION", "devices": "DEVICE", "questions": "QUESTION",
+           "approvals": "APPROVAL", "verifications": "VERIFICATION"}
 PARENTS = {"BRANCH": {"PROJECT"}, "TASK": {"BRANCH"}, "SUBTASK": {"TASK"},
-           "SESSION": {"TASK", "SUBTASK"}}
+           "SESSION": {"TASK", "SUBTASK"}, "VERIFICATION": {"TASK", "SUBTASK"},
+           "QUESTION": {"PROJECT", "BRANCH", "TASK", "SUBTASK"},
+           "APPROVAL": {"PROJECT", "BRANCH", "TASK", "SUBTASK"}}
 WORK = {"TASK", "SUBTASK"}
 INVALID = (ValueError, OSError, KeyError, TypeError, RecursionError)
 
@@ -67,7 +70,7 @@ def check_work(row, index):
         require(index, uid, WORK, "dependency")
 
 
-def validate(rows, specs, reserved=()):
+def validate(rows, specs, reserved=(), *, diagnostic=False):
     """Return an index only after schema, scope and reference checks pass."""
     used = set(reserved)
     index = {}
@@ -92,7 +95,7 @@ def validate(rows, specs, reserved=()):
         if kind in PARENTS:
             require(index, scope, PARENTS[kind], "parent")
         key = (scope, kind, row["code"])
-        if key in codes:
+        if key in codes and not diagnostic:
             raise ValueError(f"duplicate scoped code: {key}")
         codes.add(key)
     dependencies = {}
@@ -109,7 +112,7 @@ def validate(rows, specs, reserved=()):
     return index
 
 
-def read_records():
+def read_records(*, diagnostic=False):
     specs = schemas()
     project = rules.read(rules.checked(CONTEXT / "PROJECT.yaml"))
     check_fields(project, specs["PROJECT"])
@@ -132,12 +135,22 @@ def read_records():
     if policy["errors"]:
         raise ValueError(f"invalid policies: {policy['errors']}")
     reserved = set(policy["scopes"]) | set(policy["effective"])
-    index = validate(rows, specs, reserved)
+    index = validate(rows, specs, reserved, diagnostic=diagnostic)
     for row in rows:
         if row["type"] == "DEVICE":
             profile = rules.checked(rules.ROOT / row["profile"])
             if not profile.is_file():
                 raise ValueError(f"missing device profile: {profile}")
+    if not diagnostic:
+        import code_events
+        import conflicts
+        history = code_events.History(index, code_events.read(), reserved)
+        issues = conflicts.diagnose(history)
+        if issues:
+            raise ValueError(f"code conflicts: {issues}")
+        import lifecycle
+        policy["assessment"] = lifecycle.assess(index, policy, history.events)
+        history.include_baselines(lifecycle.auxiliary(index, policy, history.events)["QA_BASELINE"])
     return index, policy
 
 
@@ -207,6 +220,9 @@ def main():
                 row = require(index, args.uid, set(identity.RECORD_PREFIXES), "lookup")
             else:
                 row = lookup(index, args.code)
+                import code_events
+                history = code_events.History(index, code_events.read())
+                history.check_lookup(row, full="/" in args.code)
             data = {**row, "full_code": full_code(row, index)}
         print(json.dumps(data, indent=2, sort_keys=True))
         return 0

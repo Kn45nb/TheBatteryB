@@ -1,0 +1,21 @@
+{
+  "created_at": "2027-01-02T00:31:52+07:00",
+  "updated_at": "2027-01-02T00:31:52+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "code_state": "provisional",
+  "schema_version": "0.7.0",
+  "type": "VERIFICATION",
+  "uid": "01a2d24e-db19-7186-a6ff-33d18ad0f45f",
+  "code": "VER-001",
+  "parent_uid": "01a2d24e-db19-7186-a6ff-33cf10e2acec",
+  "name": "V04–V07",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "FAILED",
+  "revision": "Core 0.7.0 / P5.6 local",
+  "method": "INTEGRATION",
+  "expected": "Hồi quy đạt, 46/46 và đầu vào nguyên vẹn",
+  "actual": "88/88, 45/46, V05.09 lỗi, đầu vào nguyên vẹn",
+  "evidence": ".context/verification/P5_RESULTS.md",
+  "checked_at": "2027-01-02T00:31:52+07:00",
+  "invalidated": false
+}

@@ -40,6 +40,31 @@
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
+    },
+    {
+      "uid": "01a2d227-e11f-7248-9057-2016f7eb4e9c",
+      "code": "RUL-025",
+      "key": "permissions.approval_values",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "NOT_REQUIRED",
+        "PENDING",
+        "APPROVED",
+        "REJECTED",
+        "REVOKED",
+        "EXPIRED"
+      ]
+    },
+    {
+      "uid": "01a2d227-e11f-7248-9057-20173c9b66de",
+      "code": "RUL-026",
+      "key": "permissions.require_valid_approval",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
     }
   ]
 }

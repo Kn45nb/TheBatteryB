@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d22c-827d-707c-9a8a-a494a9bf0c74",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-01T23:54:22+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "question_uid": "01a2d22c-827d-707c-9a8a-a48df12ac2a4",
+  "session_uid": "01a2d22c-827d-707c-9a8a-a48cf35c7a43",
+  "action": "CONCLUDE",
+  "previous_uid": "",
+  "answer": "C. Hybrid. Trạng thái chính nằm trong hồ sơ, Approval và Verification có hồ sơ riêng. Lịch sử và Q&A liên kết bằng UID.",
+  "reason": "Kn45nb xác nhận STD-Q25 phương án C."
+}

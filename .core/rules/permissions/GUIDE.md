@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-PERMISSIONS-001
 title: "Quyền và phê duyệt"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:26:13+07:00"
+updated_at: "2027-01-01T23:49:18+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -56,3 +56,12 @@ Nhận tiếng Việt tương đương hoặc tiền tố `Permission` với `St
 | [RUL-005](RULES.yaml) | permissions.governance_per_file | LOCKED |
 | [RUL-006](RULES.yaml) | permissions.code_by_function | LOCKED |
 | [RUL-007](RULES.yaml) | permissions.separate_git_approval | LOCKED |
+
+## Lifecycle
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-025](RULES.yaml) | permissions.approval_values | EXTEND_ONLY |
+| [RUL-026](RULES.yaml) | permissions.require_valid_approval | LOCKED |
+
+Đánh giá từng phê duyệt theo đúng đề xuất, đối tượng, Device, thao tác, tài nguyên, phiên bản và thời hạn. Xét hiệu lực lúc thực hiện khi rà lịch sử. Quyền đã hết hạn hoặc thu hồi không dùng cho thao tác mới. Duyệt thiết kế không thay quyền triển khai, Git, build hay thiết bị. Hồ sơ trống, giá trị mở rộng hoặc nhãn NOT_REQUIRED tự khai không cấp quyền. Cần đối chiếu chính sách gốc và sự chấp thuận của người có thẩm quyền.

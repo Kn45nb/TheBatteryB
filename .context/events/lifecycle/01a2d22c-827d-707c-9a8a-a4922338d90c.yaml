@@ -1,0 +1,17 @@
+{
+  "type": "LIFECYCLE_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d22c-827d-707c-9a8a-a4922338d90c",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
+  "created_at": "2027-01-01T23:54:22+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "action": "INIT",
+  "previous_uid": "",
+  "status": "ACTIVE",
+  "phase": "IMPLEMENTATION",
+  "reason": "",
+  "resume_condition": "",
+  "revision": "Core 0.7.0 / P5.5 local",
+  "invalidated_uids": []
+}

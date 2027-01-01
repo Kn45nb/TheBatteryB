@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.6.0"
+    },
+    "project_uid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "subject_uid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "subject_type": {
+      "oneOf": [
+        {
+          "const": "PROJECT"
+        },
+        {
+          "const": "BRANCH"
+        },
+        {
+          "const": "DEVICE"
+        },
+        {
+          "const": "TASK"
+        },
+        {
+          "const": "SUBTASK"
+        },
+        {
+          "const": "SESSION"
+        },
+        {
+          "const": "APPROVAL"
+        },
+        {
+          "const": "VERIFICATION"
+        },
+        {
+          "const": "QUESTION"
+        }
+      ]
+    },
+    "scope_uid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^(?:PRJ|BR|TSK|SUB|SES|DEV|Q|APR|VER)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+    },
+    "state": {
+      "oneOf": [
+        {
+          "const": "provisional"
+        },
+        {
+          "const": "confirmed"
+        }
+      ]
+    },
+    "previous_uid": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "old_scope_uid": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "old_code": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:PRJ|BR|TSK|SUB|SES|DEV|Q|APR|VER)-(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})$"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "const": "CONFIRM"
+        },
+        {
+          "const": "RENUMBER"
+        },
+        {
+          "const": "MOVE"
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "before": {
+      "type": "string",
+      "pattern": "^\\S[^\\r\\n]*$"
+    },
+    "after": {
+      "type": "string",
+      "pattern": "^\\S[^\\r\\n]*$"
+    },
+    "review": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\S[^\\r\\n]*$"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "project_uid",
+    "subject_uid",
+    "subject_type",
+    "scope_uid",
+    "code",
+    "state",
+    "previous_uid",
+    "old_scope_uid",
+    "old_code",
+    "action",
+    "snapshot",
+    "before",
+    "after",
+    "review"
+  ],
+  "additionalProperties": false
+}

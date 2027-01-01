@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-INDEX-001
 title: "Chỉ mục Context của Template_Project_Kn45nb"
-version: "3.1.0"
+version: "3.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:38:03+07:00"
+updated_at: "2027-01-02T00:32:55+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -43,6 +43,18 @@ Trong bước 2 và bước 4, đọc đầy đủ hướng dẫn Core tương �
 ## Hồ sơ công việc
 
 Đối chiếu [STD-Q23](decisions/ADR-0019.md) và [cách tra cứu](../README.md#tra-cứu-hồ-sơ-công-việc). Dùng UID để nối [Branch](records/branches/), [Task](records/tasks/), [Subtask](records/subtasks/), [Session](records/sessions/) và [Device](records/devices/). Kiểm tra [hồ sơ kỹ thuật](devices/INDEX.md) trước khi tiếp tục trên máy khác. Nếu thiếu hồ sơ hoặc sai UID, dừng phần phụ thuộc, không tự sinh lại UID.
+
+## Đối chiếu Code
+
+Xem [STD-Q24](decisions/ADR-0020.md), [sự kiện theo UID](events/codes/) và [lệnh kiểm tra](../README.md#lịch-sử-code). Khi trùng mã, giữ đủ hồ sơ, nạp lịch sử trước khi đề xuất đổi số hoặc chuyển phạm vi. Phương án và phê duyệt phải dùng UID cụ thể.
+
+## Lifecycle và Q&A
+
+Sau khi nhận diện đúng Project và Device, đối chiếu [STD-Q25](decisions/ADR-0021.md), [sự kiện vòng đời](events/lifecycle/), [câu hỏi](records/questions/), [lịch sử kết luận](events/qa/) và [baseline](qa/baselines/). Dùng [CLI](../README.md#lifecycle-và-qa) khi có quyền chạy. Không có hồ sơ Approval hoặc Verification không đồng nghĩa với được phép làm hoặc đã đạt.
+
+## Nghiệm thu P5
+
+Đọc [tổng quan Template](architecture/TEMPLATE_OVERVIEW.md), [STD-Q26](decisions/ADR-0022.md), [ma trận](verification/P5_ACCEPTANCE.md) và [kết quả](verification/P5_RESULTS.md). V05.09 còn mở. Dừng trước P6.
 
 ## Điều hướng theo nhiệm vụ
 

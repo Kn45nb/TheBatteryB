@@ -41,6 +41,64 @@
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": false
+    },
+    {
+      "uid": "01a2d227-e11f-7248-9057-2013de768188",
+      "code": "RUL-022",
+      "key": "workflow.status_values",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "PLANNED",
+        "ACTIVE",
+        "PAUSED",
+        "BLOCKED",
+        "COMPLETED",
+        "CANCELLED"
+      ]
+    },
+    {
+      "uid": "01a2d227-e11f-7248-9057-201465ad00c5",
+      "code": "RUL-023",
+      "key": "workflow.phase_values",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "ANALYSIS",
+        "DISCUSSION",
+        "DESIGN",
+        "IMPLEMENTATION",
+        "VERIFICATION",
+        "DOCUMENTATION",
+        "CLOSURE"
+      ]
+    },
+    {
+      "uid": "01a2d227-e11f-7248-9057-201575ac7604",
+      "code": "RUL-024",
+      "key": "workflow.verification_values",
+      "policy": "EXTEND_ONLY",
+      "type": "set",
+      "guide": "GUIDE.md",
+      "value": [
+        "NOT_REQUIRED",
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "PARTIAL",
+        "PASSED",
+        "FAILED"
+      ]
+    },
+    {
+      "uid": "01a2d227-e11f-7248-9057-201882631e18",
+      "code": "RUL-027",
+      "key": "workflow.require_completion_checks",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
     }
   ]
 }

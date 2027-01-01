@@ -18,19 +18,44 @@ RECORD_PREFIXES = {"PROJECT": "PRJ", "BRANCH": "BR", "TASK": "TSK",
                    "SUBTASK": "SUB", "SESSION": "SES", "DEVICE": "DEV"}
 
 
+WORK_RECORD_TYPES = tuple(RECORD_PREFIXES)
+RECORD_PREFIXES.update(QUESTION="Q", APPROVAL="APR", VERIFICATION="VER")
+
+
+def reserve_aux(row, stem, used):
+    uid = row["uid"]
+    validate(uid)
+    if uid in used or uid != stem:
+        raise ValueError(f"duplicate or misnamed auxiliary UID: {uid}")
+    used.add(uid)
+
+
 def record_identity(row, used):
     """Check type and code syntax and reserve a UUID across all loaded objects."""
     uid = row["uid"]
     validate(uid)
     if uid in used:
         raise ValueError(f"duplicate UID: {uid}")
-    prefix = RECORD_PREFIXES.get(row["type"])
-    code = row["code"]
+    number = code_number(row["type"], row["code"])
+    used.add(uid)
+    return number
+
+
+def code_number(kind, code):
+    prefix = RECORD_PREFIXES.get(kind)
     if not prefix or not isinstance(code, str) or not re.fullmatch(
             prefix + r"-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})", code):
-        raise ValueError(f"invalid {row['type']} code: {code}")
-    used.add(uid)
+        raise ValueError(f"invalid {kind} code: {code}")
     return int(code.split("-")[1])
+
+
+def event_identity(event, used):
+    uid = event["uid"]
+    validate(uid)
+    if uid in used:
+        raise ValueError(f"duplicate event UID: {uid}")
+    code_number(event["subject_type"], event["code"])
+    used.add(uid)
 
 
 def rule_number(code):

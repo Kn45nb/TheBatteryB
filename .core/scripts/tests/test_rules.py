@@ -44,6 +44,15 @@ class Policy(unittest.TestCase):
         self.assertEqual(rules.SCHEMA_VERSION, "0.4.0")
         self.assertEqual((rules.ROOT / ".core/VERSION").read_text().strip(), rules.CORE_VERSION)
 
+    def test_lifecycle_policy(self):
+        import lifecycle
+        report = self.run_layers()
+        values = lifecycle.settings(report)
+        self.assertIn("BLOCKED", values["workflow.status_values"])
+        uid = next(k for k, r in report["effective"].items()
+                   if r["key"] == "permissions.require_valid_approval")
+        self.assertTrue(self.run_layers([], [proposal("Project", uid, False)])["errors"])
+
     def test_core(self):
         report = self.run_layers()
         self.assertFalse(report["errors"])

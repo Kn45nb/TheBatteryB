@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PERMISSIONS-001
 title: "Quyền thao tác trong Template_Project_Kn45nb"
-version: "2.0.0"
+version: "2.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-01T23:57:42+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -33,6 +33,12 @@ Tra [Lệnh quyền](../../.core/rules/permissions/GUIDE.md#lệnh-quyền).
 ## Phạm vi theo dự án
 
 Mọi Device của Template_Project_Kn45nb áp dụng cùng chính sách. Tên máy chỉ phục vụ truy vết. Khi đổi nhánh, so lại từng đích và trình lại phần thay đổi phạm vi. Dự án con xác định quyền riêng, kể cả quyền thường trực.
+
+## Kiểm tra Approval
+
+Theo [STD-Q25](../decisions/ADR-0021.md), kiểm tra riêng từng đề xuất. Đối chiếu UID đối tượng, người phê duyệt, Device, đường dẫn chính xác, thao tác, phiên bản, thời hạn, thu hồi và bằng chứng. Phạm vi hiệu lực bắt đầu tại starts_at và kết thúc trước expires_at hoặc tại thời điểm thu hồi nếu sớm hơn. Tra thời điểm thực hiện khi kiểm tra hồ sơ cũ.
+
+Lệnh approvals --validate chỉ kiểm tra hồ sơ. Kết quả không cấp quyền. Xác nhận thiết kế không cho phép tự sửa mã, build, thao tác Git hoặc truy cập thiết bị. Mọi phê duyệt cũ ngoài phạm vi phải được đối chiếu lại. Không tự chuyển các mã duyệt lịch sử thành quyền đang hoạt động.
 
 ## Lịch sử phê duyệt
 
