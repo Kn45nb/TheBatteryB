@@ -1,16 +1,29 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.3.0"
+version: "1.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T21:14:07+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P2 · Hoàn thành thiết kế
+
+Kn45nb duyệt toàn bộ P2 và 064–070. Ghi Context trên [RC14](../devices/KN45N-RC14-UD.md), nhánh `main` tại `54ec797` (P1), working tree sạch trước khi ghi. Đã chốt và lưu đến STD-Q20. Câu tiếp theo nếu tiếp tục chuỗi STD là STD-Q21, mốc mặc định kế tiếp là STD-Q30.
+
+| Mục | Kết quả |
+| --- | --- |
+| 064 | [ADR-0014](../decisions/ADR-0014.md) · STD-Q11–Q14, định danh và phạm vi cấp số |
+| 065 | [ADR-0015](../decisions/ADR-0015.md) · STD-Q15–Q17, lưu trữ, vòng đời và kế thừa |
+| 066 | [ADR-0016](../decisions/ADR-0016.md) · STD-Q18–Q20, phân công và phối hợp Device |
+| 067–070 | [Chỉ mục ADR](../decisions/INDEX.md), tiến độ, [kế hoạch](BACKLOG.md) và [bàn giao](../HANDOFF.md) sang P3 |
+
+Phạm vi kiểm chứng P2 gồm đối chiếu bản thiết kế đã duyệt, metadata, ID, liên kết, tiêu đề và đủ 12 ca trong kế hoạch. Chưa chạy ca nghiệm thu P3–P9, build, thử bo hoặc tạo Claim. Kn45nb tự commit và push.
 
 ## P1 · Chuẩn hóa Context
 
@@ -20,7 +33,7 @@ Kn45nb chọn phương án C theo [lộ trình P1–P9](../PROJECT.md#lộ-trìn
 - Đã đánh dấu [bốn tài liệu lịch sử](../INDEX.md#lịch-sử-thebatteryb) là `Archived` tại chỗ, giữ ID và đường dẫn. Đã đối chiếu hai hồ sơ Device theo mốc quan sát.
 - Kiểm tra tĩnh trên bộ tài liệu P1 gồm metadata, ID duy nhất, liên kết, heading và đường dẫn cho hai mục đích mở phiên. Chưa thử khởi tạo dự án con, build hoặc chạy trên bo.
 
-Tiếp theo là P2 từ STD-Q11. Việc duyệt P1 không tăng bộ đếm STD.
+P1 đã bàn giao sang P2 tại STD-Q11. Việc duyệt P1 không tăng bộ đếm STD.
 
 ## Chuyển bản Template sang main
 
@@ -36,7 +49,7 @@ Kn45nb duyệt 031–042 để ghi tài liệu local trên `New-Build`, máy `KN
 | STD-Q06–Q10 | [Công việc, Device và bộ đếm](../decisions/ADR-0013.md) |
 | Kiểm kê | [Manifest](../../PLATFORM_MANIFEST.md) đối chiếu cây Git, phiên bản SDK, thư viện và các đường dẫn bị bỏ qua |
 
-Đã ghi đến STD-Q10. Tiếp tục STD-Q11, mốc kế tiếp STD-Q20. Chưa triển khai Core, Claim/Release hay bộ công cụ offline. Đợt này không build, thử bo hoặc thay đổi mã nguồn. Các mục dưới đây là lịch sử TheBatteryB.
+Đợt này đã ghi đến STD-Q10 và bàn giao cho chuỗi STD-Q11–Q20. Chưa triển khai Core, Claim/Release hay bộ công cụ offline. Đợt này không build, thử bo hoặc thay đổi mã nguồn. Các mục dưới đây là lịch sử TheBatteryB.
 
 ## Rà soát 021–029 trên New-Build
 

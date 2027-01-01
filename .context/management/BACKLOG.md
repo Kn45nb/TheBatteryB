@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.1.0"
+version: "2.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:02:27+07:00"
+updated_at: "2027-01-01T21:14:07+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,26 +14,42 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-Đối chiếu [mục tiêu từng giai đoạn](../PROJECT.md#lộ-trình) và [kết quả P1](PROGRESS.md#p1--chuẩn-hóa-context). P1 đã hoàn thành ở local. P2 là bước thảo luận tiếp theo. P3–P9 chưa triển khai.
+[P1 và P2 đã hoàn thành](PROGRESS.md). Theo [lộ trình P1–P9](../PROJECT.md#lộ-trình), bước tiếp theo là chuẩn bị P3. Các giai đoạn P3–P9 chưa triển khai.
 
-| Giai đoạn | Việc cần làm trước khi kết thúc |
-| --- | --- |
-| P2 | Chốt định danh, cấu trúc dữ liệu, quyền kế thừa và quy trình phối hợp |
-| P3–P4 | Tách phần dùng chung, xác minh nâng cấp và giới hạn ghi đè |
-| P5–P6 | Kiểm tra chuyển máy, trạng thái công việc và xung đột khi đồng bộ |
-| P7 | Kiểm kê công cụ, kiểm tra phụ thuộc ngoài và build offline |
-| P8–P9 | Tạo dự án con thử nghiệm, kiểm tra Context độc lập và chạy lại từ bản clone sạch |
+## P3 · Tách Core, Platform và Project
 
-## Template · STD-Q11
+1. Đối chiếu [cây đích trong ADR-0015](../decisions/ADR-0015.md) với checkout và [Manifest](../../PLATFORM_MANIFEST.md). Lập bảng nguồn → đích, thành phần sở hữu, hành động, phụ thuộc và cách khôi phục. Tách riêng tệp chứa cả quy tắc chung và ví dụ Platform.
+2. Kiểm tra liên kết đến và đi, đường dẫn build, giấy phép và giới hạn truy cập. Giữ sáu bước Extended Core, Document ID và lịch sử ADR. Với tài nguyên chưa được phép đọc, ghi rõ phần cần duyệt.
+3. Trình từng tệp quản trị và từng nhóm mã trước khi ghi. Không tự di chuyển SDK, firmware hoặc tài liệu lưu trữ. Thử nâng cấp Core trên bản sao đã được duyệt theo V01.
 
-Đề xuất bắt đầu bằng cách cấp ID cho Branch, Task, Subtask, Session, câu hỏi và quyết định. Cần xử lý trường hợp hai Device cùng tạo ID khi chưa đồng bộ. Chưa chốt định dạng hoặc thuật toán.
+## Phụ thuộc P4–P9
 
-## Các việc tiếp theo của Template
+- **P4** — Áp dụng schema YAML và kiểm tra quy tắc hiệu lực theo [ADR-0015](../decisions/ADR-0015.md).
+- **P5** — Kiểm chứng bộ sinh UUIDv7 trước khi ghi UID chính thức. Áp dụng [ADR-0014](../decisions/ADR-0014.md) cho quan hệ, chuyển phạm vi và Q&A.
+- **P6** — Kiểm tra BASIC trước khi triển khai COORDINATED theo [ADR-0016](../decisions/ADR-0016.md). Cần quyền Git riêng.
+- **P7** — Kiểm kê công cụ, dung lượng, phiên bản, giấy phép và phụ thuộc ngoài. Xác minh build offline trên máy mới.
+- **P8–P9** — Khởi tạo dự án độc lập rồi thử tiếp tục cùng dự án trên máy thứ hai.
 
-- Chốt cấu trúc Core, Platform, Project và nguồn chính của từng loại dữ liệu. Xác định cách nâng cấp Core, bảo vệ Policy và giải quyết ghi đè.
-- Xác định phụ thuộc công việc, điều kiện chuyển trạng thái, bàn giao và nạp Context khi đổi máy.
-- Thiết kế Claim/Release khi trùng phạm vi, mất mạng, hết hạn hoặc thay đổi chưa push. Xử lý Context khi tạo, đổi tên và merge Branch.
-- Dùng [Manifest](../../PLATFORM_MANIFEST.md) để xác định cách tạo bản mẫu sạch, kiểm tra giấy phép, dung lượng, phiên bản phụ thuộc và thử build offline trên máy mới.
+## Kiểm chứng Template
+
+Các mã V01–V12 dưới đây thuộc Template. Bộ V01–V08 trong [kế hoạch pin đã lưu trữ](../verification/BATTERY.md) có phạm vi riêng.
+
+Các ca sau là tiêu chí nghiệm thu dự kiến. P2 chưa triển khai hoặc chạy các ca này.
+
+| Mã | Giai đoạn | Tình huống | Kết quả phải thấy |
+| --- | --- | --- | --- |
+| V01 | P3 | Nâng cấp Core trên một bản sao | Cấu hình Project giữ nguyên. Bản sao khác vẫn dùng phiên bản cũ |
+| V02 | P4 | Project cố đổi LOCKED hoặc làm yếu RESTRICT_ONLY | Báo quy tắc nguồn và dừng phần phụ thuộc |
+| V03 | P4 | Hai Platform ghi đè trái nhau | Báo xung đột, không phụ thuộc thứ tự đọc thư mục |
+| V04 | P5 | Hai máy tạo cùng Code khi offline | Hai UID và hai hồ sơ còn đủ. Đổi Code có lịch sử, không làm mất liên kết |
+| V05 | P5 | Đổi tên Branch, chuyển Task, tạo vòng phụ thuộc | UID giữ nguyên, đường dẫn hiển thị được tính lại, vòng bị chặn |
+| V06 | P5 | Tạo Subtask cấp hai hoặc dùng phê duyệt đã hết hạn | Chặn thao tác và nêu nguyên nhân |
+| V07 | P5 | Tổng Q&A từ 9 lên 11 sau đồng bộ | Trình mốc 10, không đếm lại câu đã sửa hoặc đổi Code |
+| V08 | P6 | Hai máy cùng đăng ký một tệp | Chỉ một Claim được xác minh có hiệu lực |
+| V09 | P6 | Máy giữ Claim mất mạng, chưa push công việc | Không tự giao lại tài nguyên hoặc ghi đè thay đổi |
+| V10 | P7 | Máy mới build khi ngắt mạng | Ghi rõ công cụ ngoài, phiên bản, log và sản phẩm của lượt build. Tách thử bo khỏi build |
+| V11 | P8 | Khởi tạo dự án con với Platform khác | Project UID mới, không có Claim, quyền, lỗi đường dẫn hay Q&A kế thừa nhầm |
+| V12 | P9 | Mở cùng dự án trên máy thứ hai | Đúng Project UID, tiếp tục đúng Task, xác định được phần chưa đồng bộ và giới hạn quyền |
 
 ## Lịch sử TheBatteryB · Q7
 
