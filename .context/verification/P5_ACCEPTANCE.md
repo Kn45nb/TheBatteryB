@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-P5-ACCEPTANCE-001
 title: "Ma trận nghiệm thu P5.6"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:29:27+07:00"
+updated_at: "2027-01-02T06:57:01+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -64,3 +64,9 @@ Theo [STD-Q26](../decisions/ADR-0022.md), mỗi dòng tương ứng một phươ
 | V07.14 | Đối chiếu hồ sơ và bộ đếm nguồn với Baseline |
 
 Đối chiếu [kết quả từng lượt](P5_RESULTS.md). V04.08 kiểm tra phục hồi chủ động. V05.01 chỉ đổi metadata. V06 kiểm tra trong phạm vi API của Core.
+
+## Kết quả sau sửa
+
+Mục 483 tại `6fca9cb` đạt 93/93 hồi quy và đủ 46/46 dòng trên, kể cả V05.09. MOVE bị chặn khi có Approval hiệu lực APPROVED hoặc PENDING trên phạm vi chuyển. Xem [các lượt chạy và SHA-256](P5_RESULTS.md). V08–V12 nằm ngoài bộ này.
+
+Mục 534 trên Core 0.8.0 tại local đạt lại 93/93 hồi quy và 46/46 tích hợp. Cả 46 ca trong bảng đều PASSED. Không thay đổi tiêu chí giữa hai lần kiểm chứng.

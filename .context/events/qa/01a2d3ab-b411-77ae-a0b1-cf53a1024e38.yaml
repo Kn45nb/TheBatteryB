@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf53a1024e38",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "question_uid": "01a2d3ab-b411-77ae-a0b1-cf516c5d50c2",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "session_uid": "",
+  "action": "CONCLUDE",
+  "answer": "C. Chia Context thành L0–L4 và nạp theo phạm vi, ưu tiên dữ liệu bắt buộc.",
+  "previous_uid": "",
+  "reason": "Kn45nb xác nhận STD-Q30 C. Xem .context/decisions/ADR-0026.md."
+}

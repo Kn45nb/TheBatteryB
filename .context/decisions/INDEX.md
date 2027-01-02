@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ADR-INDEX-001
 title: "Quyết định của Template_Project_Kn45nb"
-version: "1.9.0"
+version: "1.10.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:51:42+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -27,6 +27,14 @@ device: "KN45N-RC14-UD"
 | [0020](ADR-0020.md) | STD-Q24 | Scoped Code, sự kiện offline và chuyển phạm vi |
 | [0021](ADR-0021.md) | STD-Q25 | Lifecycle, hiệu lực và Q&A theo phạm vi |
 | [0022](ADR-0022.md) | STD-Q26 | Kiểm chứng tích hợp và [tổng quan trước P6](../architecture/TEMPLATE_OVERVIEW.md) |
+| [0023](ADR-0023.md) | STD-Q27 | Management Profile |
+| [0024](ADR-0024.md) | STD-Q28 | Hybrid Approval |
+| [0025](ADR-0025.md) | STD-Q29 | Hybrid SSOT |
+| [0026](ADR-0026.md) | STD-Q30 | Hybrid Adaptive Context |
+| [0027](ADR-0027.md) | STD-Q31 | Hybrid Automation |
+| [0028](ADR-0028.md) | STD-Q32 | Hybrid Responsibility |
+
+STD-Q27–Q32 bổ sung cho 0012–0022. Q27–Q28 điều chỉnh mức quản trị và ủy quyền của Q06–Q10, Q16–Q18. Q29–Q30 làm rõ nguồn dữ liệu và thứ tự nạp của Q05, Q15 và Q20. Q31–Q32 phân việc cho các nghiệp vụ Q19 và Q23–Q26. Xem [kế hoạch chuyển đổi](../architecture/P5_8_MIGRATION.md) trước khi áp dụng.
 
 P2 đã chốt thiết kế. Theo dõi [tiến độ](../management/PROGRESS.md) và [phạm vi P3](../management/BACKLOG.md#p3--tách-core-platform-và-project) để phân biệt quyết định với kết quả triển khai.
 

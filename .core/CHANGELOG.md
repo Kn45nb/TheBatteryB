@@ -1,20 +1,20 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.7.0"
+version: "1.8.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:50:52+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
 
-## Chưa phát hành · P5.6
+## 0.8.0 · Kiểm chứng P5.6
 
-Bổ sung [runner tích hợp](scripts/tests/integration/README.md) và lựa chọn test --all, test --integration theo nhóm. V05.09 chưa đạt nên giữ Core 0.7.0. Không chuyển phạm vi công việc đang có quyền liên quan trước khi rà soát.
+Bổ sung [runner tích hợp](scripts/tests/integration/README.md) và lựa chọn test --all, test --integration theo nhóm. Đã sửa V05.09. MOVE kiểm tra quyền trên đối tượng và Subtask trực thuộc cả khi lập phương án lẫn khi áp dụng. Chặn nếu hiệu lực là APPROVED hoặc PENDING. Bổ sung năm kiểm thử hồi quy. Giữ nguyên schema và 27 Rule. Các thiết kế STD-Q27–Q32 chờ triển khai riêng.
 
 ## 0.7.0 · Lifecycle và Q&A
 

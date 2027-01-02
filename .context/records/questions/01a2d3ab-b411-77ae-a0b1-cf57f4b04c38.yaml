@@ -1,0 +1,18 @@
+{
+  "type": "QUESTION",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf57f4b04c38",
+  "schema_version": "0.7.0",
+  "code": "Q-032",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "name": "Git, Core, AI và User chịu trách nhiệm về phần nào?",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "updated_at": "2027-01-02T06:52:55+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "alias": "STD-Q32",
+  "answer": "C. Giữ GitHub Desktop là Git client chính. Git quản lý phiên bản và đồng bộ, Core quản lý nghiệp vụ, AI điều phối và User quyết định.",
+  "session_uid": "",
+  "state": "CONCLUDED",
+  "merged_into": ""
+}

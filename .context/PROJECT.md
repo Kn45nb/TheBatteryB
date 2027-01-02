@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PROJECT-001
 title: "Template_Project_Kn45nb · Mục tiêu và phạm vi"
-version: "2.9.0"
+version: "2.10.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:55:57+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -30,7 +30,10 @@ Kn45nb chọn hoàn thiện kiến trúc trước khi sử dụng chính thức.
 | P2 | Chốt thiết kế từ STD-Q11, bắt đầu với định danh khi nhiều Device cùng làm việc |
 | P3 | Tách Core, Platform và dữ liệu Project để có thể nâng cấp riêng |
 | P4 | Áp dụng Rule Policy cho quy tắc YAML, liên kết với hướng dẫn Markdown |
-| P5 | Quản lý Branch, Task, Subtask, Device và Session |
+| P5.0–P5.6 | Runtime, Rule, hồ sơ, vòng đời, Q&A và kiểm chứng V04–V07 |
+| P5.7 | Chốt thiết kế STD-Q01–Q32, ghi bằng chứng và bàn giao |
+| P5.8 | Triển khai Profile, SSOT, nạp Context theo phạm vi và nghiệp vụ tự động sau khi duyệt |
+| P5.9 | Nghiệm thu tương thích, bảo toàn dữ liệu, quyền và phục hồi trước P6 |
 | P6 | Phối hợp bằng Git, bổ sung Claim/Release cho chế độ Coordinated |
 | P7 | Đóng gói và kiểm chứng môi trường Pico (W) offline |
 | P8 | Khởi tạo dự án con với Context và quyền riêng |
@@ -38,7 +41,7 @@ Kn45nb chọn hoàn thiện kiến trúc trước khi sử dụng chính thức.
 
 ## Ranh giới sau P5.5
 
-[Core 0.7.0](../.core/VERSION) gồm sáu nhóm quy tắc và [Python 3.14.11 Embeddable](../.core/runtime/README.md) cho Windows x64 theo [STD-Q21](decisions/ADR-0017.md). Nâng cấp theo [CHANGELOG](../.core/CHANGELOG.md) trên từng bản sao được duyệt. [Platform Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml) quản lý kiểm kê kỹ thuật. Project giữ chính sách riêng, lịch sử, công việc và cấu hình đang sử dụng. Từ P3.2, [SDK](../.platform/raspberry-pi-pico/sdk/pico-sdk-master/) nằm trong Platform. Cấu hình dự án và firmware tham khảo vẫn ở gốc repo.
+[Core 0.8.0](../.core/VERSION) gồm sáu nhóm quy tắc và [Python 3.14.11 Embeddable](../.core/runtime/README.md) cho Windows x64 theo [STD-Q21](decisions/ADR-0017.md). Nâng cấp theo [CHANGELOG](../.core/CHANGELOG.md) trên từng bản sao được duyệt. [Platform Pico (W)](../.platform/raspberry-pi-pico/PLATFORM.yaml) quản lý kiểm kê kỹ thuật. Project giữ chính sách riêng, lịch sử, công việc và cấu hình đang sử dụng. Từ P3.2, [SDK](../.platform/raspberry-pi-pico/sdk/pico-sdk-master/) nằm trong Platform. Cấu hình dự án và firmware tham khảo vẫn ở gốc repo.
 
 Xem [cách chạy Rule Policy](../README.md#kiểm-tra-rule-policy) và [kết quả V01–V03](management/PROGRESS.md). Từ [P5.2](decisions/ADR-0018.md), một RuleSet và 21 quy tắc có UID chính thức. Schema Rule Policy giữ phiên bản 0.4.0.
 
@@ -50,7 +53,13 @@ Theo [STD-Q25](decisions/ADR-0021.md), Core có 27 Rule. RUL-022–027 quy đị
 
 ## Nghiệm thu P5.6
 
-Theo [STD-Q26](decisions/ADR-0022.md), dùng kiểm tra trong bộ nhớ và bản sao trên đĩa. [Kết quả](verification/P5_RESULTS.md) còn V05.09. Giữ phiên bản hiện tại và chờ Kn45nb rà [tổng quan](architecture/TEMPLATE_OVERVIEW.md) trước P6.
+Theo [STD-Q26](decisions/ADR-0022.md), dùng kiểm tra trong bộ nhớ và bản sao trên đĩa. [Kết quả](verification/P5_RESULTS.md) đạt đủ 139 ca sau sửa V05.09. SUB-003 còn chờ bằng chứng Approval để đóng.
+
+## Ranh giới P5.7
+
+Kn45nb quyết định và dùng GitHub Desktop quản lý Git. AI phân tích, biên soạn và thực hiện trong phạm vi được giao. Core kiểm tra nghiệp vụ và dữ liệu. Git giữ lịch sử phiên bản. Xem [tổng quan](architecture/TEMPLATE_OVERVIEW.md), [mốc 30](verification/STD_Q30_REVIEW.md), [chuyển đổi](architecture/P5_8_MIGRATION.md) và [nghiệm thu](architecture/P5_9_ACCEPTANCE.md).
+
+STD-Q27–Q32 đã chốt về thiết kế. STANDARD + ASSISTED là mặc định dự kiến cho dự án mới với BASIC. Template hiện dùng BASIC và duyệt từng tệp quản trị. Không tự kích hoạt quyền mới hoặc thừa kế quyền từ mẫu. P10 chưa quyết định.
 
 ## Mục tiêu môi trường
 

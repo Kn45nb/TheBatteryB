@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf50ebdf4aae",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "question_uid": "01a2d3ab-b411-77ae-a0b1-cf4eb519c0b3",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "session_uid": "",
+  "action": "CONCLUDE",
+  "answer": "C. Phân quyền sở hữu dữ liệu giữa YAML, Markdown và Git. Hỗ trợ AUTHORED, GENERATED và HYBRID.",
+  "previous_uid": "",
+  "reason": "Kn45nb xác nhận STD-Q29 C. Xem .context/decisions/ADR-0025.md."
+}

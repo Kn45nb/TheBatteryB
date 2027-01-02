@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.10.0"
+version: "1.11.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:50:52+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -16,7 +16,7 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 ## Tổng quan và nghiệm thu
 
-Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) còn lỗi V05.09. Tạm dừng MOVE nếu công việc hoặc công việc con có Approval cần rà soát. Chưa triển khai P6. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
+Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED hoặc PENDING trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Thiết kế P5.7](.context/architecture/P5_8_MIGRATION.md) chờ triển khai. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
 
 ## Chọn cách sử dụng
 
@@ -36,7 +36,7 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 | Lớp | Nguồn | Cách dùng |
 | --- | --- | --- |
-| Core | [0.7.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
+| Core | [0.8.0](.core/CHANGELOG.md) | Sáu nhóm quy tắc và hướng dẫn. Nâng cấp thủ công theo từng dự án |
 | Platform | [Pico (W)](.platform/raspberry-pi-pico/PLATFORM.yaml) | Kiểm kê SDK, công cụ, giấy phép và phần chưa kiểm chứng |
 | Project | [Context](.context/INDEX.md) | Mục tiêu, quyền, tùy chỉnh, quyết định và bàn giao riêng |
 

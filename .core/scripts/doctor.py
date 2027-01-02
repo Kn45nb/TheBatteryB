@@ -13,7 +13,7 @@ HOME = RUNTIME / "windows-x64" / "python"
 
 def verify():
     """Check local consistency. The manifest must come from a trusted checkout."""
-    if (CORE / "VERSION").read_text(encoding="utf-8").strip() != "0.7.0":
+    if (CORE / "VERSION").read_text(encoding="utf-8").strip() != "0.8.0":
         raise ValueError("unexpected Core version")
     manifest = json.loads((RUNTIME / "RUNTIME.yaml").read_text(encoding="utf-8"))
     if (manifest["version"] != "3.14.11" or sys.version_info[:3] != (3, 14, 11)
@@ -73,7 +73,7 @@ def main():
         if not callable(getattr(uuid, "uuid7", None)):
             print("Missing uuid7", file=sys.stderr)
             return 2
-        print(f"Core 0.7.0 | Python {sys.version.split()[0]} | {count} files OK | UUIDv7 OK")
+        print(f"Core 0.8.0 | Python {sys.version.split()[0]} | {count} files OK | UUIDv7 OK")
         import records
         try:
             index, report = records.read_records()

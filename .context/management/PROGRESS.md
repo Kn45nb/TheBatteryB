@@ -1,16 +1,25 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.13.0"
+version: "1.14.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:57:01+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P5.7 · Chuẩn hóa kiến trúc
+
+- Kn45nb duyệt 482–535 thay 454–481. Mốc đầu vào main sạch tại 6fca9cb. Mục 483 xác minh sửa MOVE 452–453 đạt 93/93 hồi quy và 46/46 tích hợp. [Core 0.8.0](../../.core/CHANGELOG.md) giữ schema và 27 Rule. Xem [bằng chứng](../verification/P5_RESULTS.md).
+- [SES-002](../records/sessions/01a2d3ab-b411-77ae-a0b1-cf43b81799d5.yaml) và [VER-002](../records/verifications/01a2d3ab-b411-77ae-a0b1-cf45f213a3b6.yaml) thuộc SUB-003. Giữ VER-001 FAILED. SUB-003 ACTIVE / CLOSURE, còn thiếu Approval. TSK-001 chưa đóng.
+- Bổ sung sáu [ADR](../decisions/INDEX.md), Q-027–Q-032 ở Project và [Checkpoint 30](../qa/checkpoints/01a2d3ab-b411-77ae-a0b1-cf5aee65e737.yaml) với [bằng chứng rà soát](../verification/STD_Q30_REVIEW.md). Python đi kèm sinh 24 UUIDv7. Tổng 84 UID, 21 Record, 21 Code Event. Không sửa baseline 24. Project 32 câu, mốc tiếp theo 40.
+- [Tổng quan](../architecture/TEMPLATE_OVERVIEW.md), [kế hoạch chuyển đổi](../architecture/P5_8_MIGRATION.md) và [ma trận nghiệm thu](../architecture/P5_9_ACCEPTANCE.md) là tài liệu thiết kế. Chưa triển khai P5.8. Kn45nb tự kiểm tra và đồng bộ qua GitHub Desktop.
+
+Mục 534 xác nhận Core 0.8.0 đạt 139/139, 21 sự kiện Code và 0 xung đột. Đối chiếu đủ 60 UID cũ và 24 UID mới, 56 tài liệu, 638 liên kết. Git diff check đạt. Phạm vi 49 tệp gồm 16 cập nhật và 33 tệp mới, chưa stage. Chưa chạy P5.9, Git sync hay thử phần cứng.
 
 ## P5.6 · Kiểm chứng tổng hợp
 

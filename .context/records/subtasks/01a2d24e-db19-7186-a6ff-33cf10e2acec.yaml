@@ -6,7 +6,7 @@
   "code_state": "provisional",
   "name": "Kiểm chứng tổng hợp P5.6",
   "created_at": "2027-01-02T00:31:52+07:00",
-  "updated_at": "2027-01-02T00:31:52+07:00",
+  "updated_at": "2027-01-02T06:52:55+07:00",
   "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
   "parent_uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
   "assignment": {
@@ -37,17 +37,18 @@
   "depends_on": [],
   "qa_enabled": true,
   "lifecycle": {
-    "status": "BLOCKED",
-    "phase": "VERIFICATION",
-    "reason": "V05.09 còn dùng được quyền cũ sau MOVE.",
-    "resume_condition": "Rà phạm vi Approval, sửa lỗi và kiểm tra lại đủ V04–V07.",
-    "revision": "Core 0.7.0 / P5.6 local",
+    "status": "ACTIVE",
+    "phase": "CLOSURE",
+    "reason": "V05.09 đạt sau sửa MOVE. Chờ đối chiếu Approval để đóng.",
+    "resume_condition": "",
+    "revision": "Core 0.7.0 / 6fca9cbc6f164b6861404b3e75b6318904ce8c4c",
     "approval_uids": [],
     "verification_uids": [
-      "01a2d24e-db19-7186-a6ff-33d18ad0f45f"
+      "01a2d24e-db19-7186-a6ff-33d18ad0f45f",
+      "01a2d3ab-b411-77ae-a0b1-cf45f213a3b6"
     ],
     "required_subtask_uids": [],
-    "criteria_met": false,
+    "criteria_met": true,
     "conflicts": [],
     "invalidated_uids": [],
     "handoff": ".context/verification/P5_RESULTS.md"

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.11.0"
+version: "2.12.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:55:57+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,7 +14,13 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-[P5.6 đang bị chặn](../verification/P5_RESULTS.md). P6–P9 chưa triển khai.
+[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Dừng trước P5.8.
+
+## Chuyển đổi và nghiệm thu
+
+- SUB-003 còn thiếu Approval đúng revision. Giữ TSK-001 mở, đối chiếu các Subtask bắt buộc trước khi đóng. Không chuyển quyền hội thoại cũ thành quyền đang hoạt động.
+- [P5.8](../architecture/P5_8_MIGRATION.md) xử lý [tám phát hiện](../verification/STD_Q30_REVIEW.md) gồm schema, RUL-005, điều kiện đóng ESSENTIAL, Extended Core, kết quả cùng revision, bằng chứng Approval, chi phí quét và tên DELEGATED. Trình riêng mã và từng tệp quản trị.
+- [P5.9](../architecture/P5_9_ACCEPTANCE.md) xác minh chuyển đổi, 18 tổ hợp cấu hình, mức quyền, Context, phục hồi và hồi quy. Chưa chạy. Chỉ xét P6 sau nghiệm thu.
 
 ## P3 · Tách Core, Platform và Project
 
@@ -23,22 +29,20 @@ device: "KN45N-RC14-UD"
 ## Phụ thuộc P4–P9
 
 - **P4** — Schema ban đầu dùng Code. Từ P5.2 đã chuyển tham chiếu sang UID theo [ADR-0015](../decisions/ADR-0015.md).
-- **P5** — P5.0–P5.1 đã kiểm chứng bộ sinh. P5.2 đã chuyển Rule sang UID và kiểm tra tham chiếu. P5.3 đã triển khai Project, Branch, Task, Subtask, Session và Device. P5.4 đã xác nhận sáu Code local và kiểm thử Scoped Code, lịch sử, chuyển phạm vi và xung đột. Giữ UID và bảo toàn tham chiếu Session khi đổi phân công. P5.5 đã triển khai vòng đời và bộ đếm Q&A. P5.6 còn V05.09. Rà quyền trước MOVE, kể cả Subtask, sau đó chạy lại toàn bộ và kiểm tra điều kiện đóng trước P6. Áp dụng [ADR-0014](../decisions/ADR-0014.md) cho quan hệ, chuyển phạm vi và Q&A.
+- **P5** — P5.0–P5.1 đã kiểm chứng bộ sinh. P5.2 đã chuyển Rule sang UID và kiểm tra tham chiếu. P5.3 đã triển khai Project, Branch, Task, Subtask, Session và Device. P5.4 đã xác nhận sáu Code local và kiểm thử Scoped Code, lịch sử, chuyển phạm vi và xung đột. Giữ UID và bảo toàn tham chiếu Session khi đổi phân công. P5.5 đã triển khai vòng đời và bộ đếm Q&A. P5.6 đã đạt V05.09 sau khi sửa MOVE cho cả Task và Subtask. Áp dụng [ADR-0014](../decisions/ADR-0014.md) cho quan hệ, chuyển phạm vi và Q&A.
 - **P6** — Kiểm tra BASIC trước khi triển khai COORDINATED theo [ADR-0016](../decisions/ADR-0016.md). Cần quyền Git riêng.
 - **P7** — Kiểm kê công cụ, dung lượng, phiên bản, giấy phép và phụ thuộc ngoài. Xác minh build offline trên máy mới.
 - **P8–P9** — Khởi tạo dự án độc lập rồi thử tiếp tục cùng dự án trên máy thứ hai.
 
 ## Nhắc Kn45nb sau P5.6
 
-Đã chuẩn bị [báo cáo tổng quan](../architecture/TEMPLATE_OVERVIEW.md). Giữ lời nhắc đến khi nghiệm thu đủ và Kn45nb kiểm tra.
-
-Ngay khi P5.6 hoàn tất, chủ động nhắc và trình báo cáo tổng quan trước P6. Dùng sơ đồ và ví dụ thực tế của Template để giải thích kiến trúc Core, Platform, Project, các thư mục và nguồn dữ liệu, UID và Code, luồng Project đến Session, phối hợp nhiều máy và offline, kế thừa, quyền và phê duyệt. Nêu cách clone dự án độc lập, nâng Core thủ công, phần đã kiểm chứng, giới hạn và việc còn lại P6–P9. Giữ lời nhắc qua P5.5 và P5.6 cho đến khi đã báo cáo.
+Đã trình [tổng quan](../architecture/TEMPLATE_OVERVIEW.md). Kn45nb xác nhận rà soát STD-Q30 và bổ sung P5.7–P5.9. Báo cáo kết quả P5.7 trước khi xin triển khai P5.8.
 
 ## Kiểm chứng Template
 
 Các mã V01–V12 dưới đây thuộc Template. Bộ V01–V08 trong [kế hoạch pin đã lưu trữ](../verification/BATTERY.md) có phạm vi riêng.
 
-V01–V04, V06 và V07 đã đạt. V05 đạt 9/10. V08–V12 chưa chạy. Xem [bằng chứng](../verification/P5_RESULTS.md).
+V01–V07 đã đạt theo từng mốc, gồm V05 đạt 10/10. V08–V12 chưa chạy. Xem [bằng chứng](../verification/P5_RESULTS.md).
 
 | Mã | Giai đoạn | Tình huống | Kết quả phải thấy |
 | --- | --- | --- | --- |

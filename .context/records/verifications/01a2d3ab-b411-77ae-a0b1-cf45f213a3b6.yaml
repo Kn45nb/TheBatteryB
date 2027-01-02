@@ -1,0 +1,21 @@
+{
+  "type": "VERIFICATION",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf45f213a3b6",
+  "schema_version": "0.7.0",
+  "code": "VER-002",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d24e-db19-7186-a6ff-33cf10e2acec",
+  "name": "Nghiệm thu lại V04–V07 sau sửa MOVE",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "updated_at": "2027-01-02T06:52:55+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "PASSED",
+  "revision": "Core 0.7.0 / 6fca9cbc6f164b6861404b3e75b6318904ce8c4c",
+  "method": "INTEGRATION",
+  "expected": "93/93 hồi quy, 46/46 tích hợp và đầu vào toàn vẹn",
+  "actual": "Mục 483 đạt 93/93 và 46/46, gồm V05.09. SHA-256 đầu vào khớp Baseline.",
+  "evidence": ".context/verification/P5_RESULTS.md",
+  "checked_at": "2027-01-02T06:50:04+07:00",
+  "invalidated": false
+}

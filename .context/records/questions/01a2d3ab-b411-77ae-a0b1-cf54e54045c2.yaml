@@ -1,0 +1,18 @@
+{
+  "type": "QUESTION",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf54e54045c2",
+  "schema_version": "0.7.0",
+  "code": "Q-031",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "name": "Phân công tự động hóa nghiệp vụ giữa AI và Core như thế nào?",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "updated_at": "2027-01-02T06:52:55+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "alias": "STD-Q31",
+  "answer": "C. AI phân tích và biên soạn. Core xử lý nghiệp vụ có cấu trúc theo quyền được cấp, hỗ trợ Transaction, Recovery và Idempotency.",
+  "session_uid": "",
+  "state": "CONCLUDED",
+  "merged_into": ""
+}

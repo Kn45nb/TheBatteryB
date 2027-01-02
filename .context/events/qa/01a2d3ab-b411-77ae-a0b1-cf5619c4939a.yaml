@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf5619c4939a",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "question_uid": "01a2d3ab-b411-77ae-a0b1-cf54e54045c2",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "session_uid": "",
+  "action": "CONCLUDE",
+  "answer": "C. AI phân tích và biên soạn. Core xử lý nghiệp vụ có cấu trúc theo quyền được cấp, hỗ trợ Transaction, Recovery và Idempotency.",
+  "previous_uid": "",
+  "reason": "Kn45nb xác nhận STD-Q31 C. Xem .context/decisions/ADR-0027.md."
+}

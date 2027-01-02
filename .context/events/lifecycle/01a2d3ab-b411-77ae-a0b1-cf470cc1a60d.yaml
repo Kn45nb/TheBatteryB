@@ -1,0 +1,17 @@
+{
+  "type": "LIFECYCLE_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf470cc1a60d",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d24e-db19-7186-a6ff-33cf10e2acec",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "action": "UPDATE",
+  "previous_uid": "01a2d24e-db19-7186-a6ff-33d5845262a2",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "ACTIVE",
+  "phase": "CLOSURE",
+  "reason": "V05.09 đạt sau sửa MOVE. Chờ đối chiếu Approval để đóng.",
+  "resume_condition": "",
+  "revision": "Core 0.7.0 / 6fca9cbc6f164b6861404b3e75b6318904ce8c4c",
+  "invalidated_uids": []
+}

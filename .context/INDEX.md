@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-INDEX-001
 title: "Chỉ mục Context của Template_Project_Kn45nb"
-version: "3.4.0"
+version: "3.5.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:32:55+07:00"
+updated_at: "2027-01-02T06:55:57+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -54,7 +54,12 @@ Sau khi nhận diện đúng Project và Device, đối chiếu [STD-Q25](decisi
 
 ## Nghiệm thu P5
 
-Đọc [tổng quan Template](architecture/TEMPLATE_OVERVIEW.md), [STD-Q26](decisions/ADR-0022.md), [ma trận](verification/P5_ACCEPTANCE.md) và [kết quả](verification/P5_RESULTS.md). V05.09 còn mở. Dừng trước P6.
+Đọc [tổng quan Template](architecture/TEMPLATE_OVERVIEW.md), [STD-Q26](decisions/ADR-0022.md), [ma trận](verification/P5_ACCEPTANCE.md) và [kết quả](verification/P5_RESULTS.md). V05.09 đã đạt. SUB-003 còn thiếu hồ sơ Approval để đóng.
+
+## P5.7 và bước tiếp theo
+
+- Xem [STD-Q27–Q32](decisions/INDEX.md), [Checkpoint 30](verification/STD_Q30_REVIEW.md) và [bàn giao](HANDOFF.md). Project có 32 câu tại mốc P5.7.
+- Đọc [bảng chuyển đổi](architecture/P5_8_MIGRATION.md) và [tiêu chí nghiệm thu](architecture/P5_9_ACCEPTANCE.md) trước khi trình duyệt P5.8. Giữ Extended Core và quyền hiện hành.
 
 ## Điều hướng theo nhiệm vụ
 

@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d3ab-b411-77ae-a0b1-cf59265e83d1",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T06:52:55+07:00",
+  "question_uid": "01a2d3ab-b411-77ae-a0b1-cf57f4b04c38",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "session_uid": "",
+  "action": "CONCLUDE",
+  "answer": "C. Giữ GitHub Desktop là Git client chính. Git quản lý phiên bản và đồng bộ, Core quản lý nghiệp vụ, AI điều phối và User quyết định.",
+  "previous_uid": "",
+  "reason": "Kn45nb xác nhận STD-Q32 C. Xem .context/decisions/ADR-0028.md."
+}
