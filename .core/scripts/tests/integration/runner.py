@@ -10,13 +10,13 @@ import unittest
 import records
 import rules
 
-COUNTS = {"V04": 10, "V05": 10, "V06": 12, "V07": 14}
+COUNTS = {"V04": 10, "V05": 10, "V06": 12, "V07": 14, "ApprovalFlow": 4}
 
 
 def inputs(root):
     files = [root / "core.cmd", root / ".context/PROJECT.yaml"]
     for name in (".core", ".context/records", ".context/events", ".context/devices",
-                 ".context/qa", ".context/overrides"):
+                 ".context/qa", ".context/overrides", ".context/proposals", ".context/verification/historical"):
         folder = root / name
         if folder.exists():
             files.extend(folder.rglob("*"))
@@ -77,7 +77,7 @@ def run(group):
     for scenario, count in COUNTS.items():
         if group not in (None, scenario):
             continue
-        module = __import__("test_" + scenario.lower())
+        module = __import__("test_approval_flow" if scenario == "ApprovalFlow" else "test_" + scenario.lower())
         tests = unittest.TestLoader().loadTestsFromTestCase(getattr(module, scenario))
         if tests.countTestCases() != count:
             raise ValueError(f"incomplete {scenario}")

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.13.0"
+version: "2.14.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:39:32+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,14 +14,11 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Đã triển khai [P5.8.1](../verification/P5_8_1_RESULTS.md). Dừng trước P5.8.2.
+[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Đã triển khai [P5.8.1](../verification/P5_8_1_RESULTS.md). Đã kiểm chứng [P5.8.2](../verification/P5_8_2_RESULTS.md). Dừng trước P5.8.3.
 
 ## Chuyển đổi và nghiệm thu
 
-- Đã giải quyết tương thích Project Schema và phân biệt DELEGATED với SCOPE_APPROVED. SUB-004 thiếu Approval chính thức. P5.8.2 cần thống nhất căn cứ ghi Approval, thời hạn, thu hồi, phạm vi ủy nhiệm và điều kiện đóng. Chưa sửa RUL-005.
-
-
-- SUB-003 còn thiếu Approval đúng revision. Giữ TSK-001 mở, đối chiếu các Subtask bắt buộc trước khi đóng. Không chuyển quyền hội thoại cũ thành quyền đang hoạt động.
+- SUB-003–005 chờ đối chiếu Approval đúng revision. [Rà soát lịch sử](../verification/HISTORICAL_APPROVAL_REVIEW.md). Giữ RUL-005 và TSK-001 mở.
 - [P5.8](../architecture/P5_8_MIGRATION.md) xử lý [tám phát hiện](../verification/STD_Q30_REVIEW.md) gồm schema, RUL-005, điều kiện đóng ESSENTIAL, Extended Core, kết quả cùng revision, bằng chứng Approval, chi phí quét và tên DELEGATED. Trình riêng mã và từng tệp quản trị.
 - [P5.9](../architecture/P5_9_ACCEPTANCE.md) xác minh chuyển đổi, 18 tổ hợp cấu hình, mức quyền, Context, phục hồi và hồi quy. Chưa chạy. Chỉ xét P6 sau nghiệm thu.
 

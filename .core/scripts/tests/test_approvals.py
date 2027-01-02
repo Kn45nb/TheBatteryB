@@ -41,3 +41,8 @@ class ApprovalTests(unittest.TestCase):
         for field in ("approver", "evidence"):
             with self.assertRaises(ValueError):
                 approvals.validate({**sample(), field: ""})
+
+    def test_record_is_not_authority(self):
+        from test_proposals import example
+        _, row, _ = example()
+        self.assertEqual(approvals.effective(row), "UNVERIFIED")

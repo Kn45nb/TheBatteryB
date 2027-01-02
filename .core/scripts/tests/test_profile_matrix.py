@@ -31,6 +31,8 @@ def combination(management, autonomy, sync):
                          "OPTIONAL" if management == "ESSENTIAL" else "REQUIRED")
         self.assertFalse(status["grants_issued"])
         self.assertIn("RUL-005", status["rule_sources"])
+        self.assertIn("RUL-028", status["restrictions"]["write_review"])
+        self.assertIn("RUL-029", status["restrictions"]["write_review"])
         self.assertIn("automatic_context_generation", status["unsupported"])
         effective = status["effective"]
         self.assertEqual(set(effective["management"]), set(status["resolved"]["management"]))

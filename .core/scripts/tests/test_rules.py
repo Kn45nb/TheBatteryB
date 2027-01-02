@@ -176,5 +176,12 @@ class Policy(unittest.TestCase):
             rules.load(["../bad"])
 
 
+    def test_cannot_weaken_historical_guard(self):
+        report = rules.load([])
+        row = next(r for r in report["effective"].values() if r["code"] == "RUL-030")
+        row["value"] = False
+        with self.assertRaises(ValueError):
+            rules.profile_guards(report)
+
 if __name__ == "__main__":
     unittest.main()

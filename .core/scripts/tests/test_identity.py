@@ -91,5 +91,10 @@ class IdentityTests(unittest.TestCase):
             identity.profile_identity(row, "management", "MANUAL", set())
 
 
+    def test_decision_ids(self):
+        uids = {identity.decision_uid() for _ in range(4)}
+        self.assertEqual(len(uids), 4)
+        self.assertTrue(all(identity.validate(u).version == 7 for u in uids))
+
 if __name__ == "__main__":
     unittest.main()

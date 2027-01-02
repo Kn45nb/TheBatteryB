@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.10.0",
+  "type": "PROPOSAL",
+  "uid": "<uid>",
+  "project_uid": "<project_uid>",
+  "created_at": "<created_at>",
+  "parent_uid": "<parent_uid>",
+  "device_uid": "<device_uid>",
+  "session_uid": "<session_uid>",
+  "revision": "<revision>",
+  "version": 1,
+  "purpose": "<purpose>",
+  "kind": "DESIGN",
+  "term": "T1",
+  "starts_at": "<starts_at>",
+  "expires_at": "<expires_at>",
+  "resources": [
+    {
+      "item": "<item>",
+      "operation": "READ",
+      "resource": "<resource>"
+    }
+  ]
+}

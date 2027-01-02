@@ -67,3 +67,8 @@ class LifecycleTests(unittest.TestCase):
     def test_broken_chains(self):
         with self.assertRaises(ValueError):
             lifecycle.chains([dict(scope_uid="s", uid="a", previous_uid="b")], "scope_uid")
+
+    def test_unverified_does_not_close(self):
+        from test_proposals import example
+        self.index["a"] = example()[1]
+        self.assertIn("approval", self.check())

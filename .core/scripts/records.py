@@ -28,6 +28,8 @@ def schemas():
 
 
 def check_fields(row, spec):
+    if row.get("type") == "APPROVAL" and row.get("schema_version") == "0.7.0":
+        spec = rules.read(rules.checked(rules.ROOT / ".core/schemas/APPROVAL_0_7.schema.json"))
     if row.get("type") == "PROJECT" and row.get("schema_version") == profiles.LEGACY:
         spec = rules.read(rules.checked(rules.ROOT / ".core/schemas/PROJECT_0_5.schema.json"))
     if not rules.matches(row, spec):
@@ -156,6 +158,9 @@ def read_records(*, diagnostic=False):
         import code_events
         import conflicts
         history = code_events.History(index, code_events.read(), reserved)
+        for row in index.values():
+            if row["type"] == "APPROVAL" and row.get("proposal_uid"):
+                history.require_live_subject(row["uid"])
         issues = conflicts.diagnose(history)
         if issues:
             raise ValueError(f"code conflicts: {issues}")

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-AGENTS-001
 title: "Quy tắc làm việc với Template_Project_Kn45nb"
-version: "3.0.0"
+version: "3.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-02T08:12:45+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -61,7 +61,7 @@ Theo [Extended Core](.context/INDEX.md#extended-core), đọc đủ sáu bước
 
 1. Áp dụng Q&A cho mọi nhiệm vụ. Dùng các câu trả lời đã có, tự phân tích chi tiết thông thường, chỉ hỏi thêm về điểm ảnh hưởng đến kết quả. Với thiết kế mới, đi theo thảo luận → kết luận → viết code, chờ xác nhận khi chuyển bước. Khi người dùng nói “ngoài lề” hoặc “thảo luận trước”, giữ ở mức thiết kế.
 2. Trình duyệt ngắn gọn theo phạm vi, quyền, tệp, thay đổi, ảnh hưởng và kết quả dự kiến. Trình bày chi tiết khi quan trọng, phức tạp hoặc được yêu cầu. Phân biệt duyệt thiết kế với duyệt thực thi.
-3. Duyệt từng nhóm tệp cùng chức năng đối với mã nguồn. Riêng `AGENTS.md` và bộ nhớ dùng chung, **duyệt từng tệp trước khi ghi**, kể cả cập nhật metadata, nhật ký và bàn giao. Gắn mỗi đề xuất với tệp hoặc nhóm cụ thể. Chỉ thực hiện phần đã duyệt.
+3. Duyệt từng nhóm tệp cùng chức năng đối với mã nguồn. Riêng `AGENTS.md` và bộ nhớ dùng chung, **duyệt từng tệp trước khi ghi**, kể cả cập nhật metadata, nhật ký và bàn giao. Gắn mỗi đề xuất với tệp hoặc nhóm cụ thể. Chỉ thực hiện phần đã duyệt. Một câu có thể duyệt nhiều mục đã liệt kê rõ. Đối chiếu [Hybrid Approval](.context/architecture/HYBRID_APPROVAL.md) trước khi ghi. Không tự cấp quyền từ lịch sử, Profile hay digest.
 4. Kiểm chứng kết quả theo tiêu chí đã thống nhất. Báo tệp đã đổi, ảnh hưởng, kết quả thực tế và phần còn thiếu. Phân biệt tính toán, kết quả build, thử trên máy và số đo trên bo.
 
 ## Lệnh hội thoại

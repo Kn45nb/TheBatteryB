@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-PROFILE-SYSTEM-001
 title: "P5.8.1 · Cách Core phân giải Profile"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:35:52+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -59,3 +59,5 @@ AUTO chỉ áp dụng trong phạm vi được phép. SCOPE_APPROVED cần quy�
 Ba mức quản lý × ba mức tự chủ × hai Sync Mode cho 18 cấu hình. Xem [CLI](../../.core/profiles/README.md) và [ma trận thực chạy](../verification/P5_8_1_RESULTS.md). Chín cấu hình BASIC hỗ trợ quy trình hiện có. Chín cấu hình COORDINATED báo UNSUPPORTED cho đồng bộ điều phối, không hạ ngầm xuống BASIC.
 
 Đọc bản cũ, kiểm tra trạng thái Git và quyền, lập kế hoạch, đối chiếu thay đổi, xin duyệt, kiểm tra lại SHA-256 ngay trước ghi rồi kiểm chứng bản mới. Giữ UID, Code, Platform, chế độ đồng bộ, Q&A, mốc tạo và liên kết. Chỉ đổi schema, hai tham chiếu và updated_at. Khi phải quay lại, đối chiếu phiên bản gốc cùng thay đổi mới của User trước khi phục hồi phần được phép. Không tự reset Git.
+
+[Hybrid Approval](HYBRID_APPROVAL.md) kiểm tra từng mục kể cả khi dùng DELEGATED. Profile không tự cấp quyền.

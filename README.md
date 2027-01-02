@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.12.0"
+version: "1.13.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:35:52+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -16,11 +16,19 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 ## Tổng quan và nghiệm thu
 
-Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED hoặc PENDING trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Kế hoạch chuyển đổi](.context/architecture/P5_8_MIGRATION.md) đã hoàn thành bước P5.8.1. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
+Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED, PENDING hoặc UNVERIFIED trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Kế hoạch chuyển đổi](.context/architecture/P5_8_MIGRATION.md) đã qua bước P5.8.2. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
 
 ## P5.8.1 · Profile
 
-Chạy `core.cmd profiles --status` để xem lựa chọn và `core.cmd profiles --explain` để kiểm tra giới hạn. Template gốc dùng ADVANCED + ASSISTED + BASIC. Project mới dùng STANDARD + ASSISTED + BASIC. Core đọc được Project 0.5.0, không tự ghi chuyển đổi. [Hướng dẫn CLI](.core/profiles/README.md) và [kiến trúc](.context/architecture/PROFILE_SYSTEM.md) mô tả đầy đủ. Duyệt riêng từng tệp Context vẫn có hiệu lực. Chưa triển khai P5.8.2.
+Chạy `core.cmd profiles --status` để xem lựa chọn và `core.cmd profiles --explain` để kiểm tra giới hạn. Template gốc dùng ADVANCED + ASSISTED + BASIC. Project mới dùng STANDARD + ASSISTED + BASIC. Core đọc được Project 0.5.0, không tự ghi chuyển đổi. [Hướng dẫn CLI](.core/profiles/README.md) và [kiến trúc](.context/architecture/PROFILE_SYSTEM.md) mô tả đầy đủ. Duyệt riêng từng tệp Context vẫn có hiệu lực.
+
+## Hybrid Approval
+
+[Quy trình](.context/architecture/HYBRID_APPROVAL.md) · [Mẫu](.core/templates/records/README.md) · [Kiểm thử](.context/verification/P5_8_2_RESULTS.md).
+
+- `core.cmd approvals --status`, `--review`, `--effective`, `--history` và `--historical` đọc dữ liệu hiện tại.
+- `--plan` nhận JSON Proposal qua stdin. `--capture` nhận JSON gồm plan, code, items, user_message, approver, timestamp, status và reason nếu từ chối. Cả hai chỉ xuất bản xem trước. Không đưa bí mật vào bằng chứng.
+- `--explain` cho biết giới hạn. `--check` trả 1 khi CLI thiếu bằng chứng trực tiếp, 2 nếu dữ liệu lỗi. Không tự cấp quyền hay lưu quyết định.
 
 ## Chọn cách sử dụng
 
@@ -95,7 +103,7 @@ Khi records chặn mã trùng, chạy codes --conflicts để xem các UID, ph�
 
 1. Dùng `codes --plan-move <UID> --to <UID-cha-mới>`, `codes --plan-renumber <UID>` hoặc `codes --plan-confirm <UID>` qua core.cmd. Kiểm tra lịch sử tích hợp, quyền, Device, tài nguyên, đường dẫn trước và sau, cùng tài liệu liên quan. Công cụ không thay đổi nhánh Git hay tự sửa tham chiếu Markdown.
 2. Để trình duyệt, thêm `--prepare --device <UID-Device> --approved-by <người-duyệt-dự-kiến> --reason "<lý do>"`. Kết quả gồm phương án, Event UID dự kiến, hai tệp và digest. Đây là bước đọc. Không tự suy ra quyền từ tên người duyệt hoặc digest.
-3. Chỉ sau khi phê duyệt đúng hai tệp và nội dung, chạy lại cùng phương án và tham số, thay --prepare bằng `--event-uid <UID-đã-trình> --apply <digest-đã-duyệt>`. Không chạy đồng thời hai lượt ghi. Khi nguồn thay đổi, trình lại. Các giới hạn phê duyệt tại AGENTS vẫn áp dụng.
+3. Dừng tại --prepare để duyệt hai tệp. CLI codes --apply không có kênh nhận bằng chứng trực tiếp nên từ chối ghi kể cả khi digest khớp.
 4. Công cụ tạo sự kiện trước rồi thay hồ sơ qua tệp tạm. Đây là hai lần ghi riêng. Nếu bị gián đoạn, giữ dữ liệu, kiểm tra [chuỗi sự kiện](.core/templates/records/README.md) và trình phục hồi phần thiếu. Chạy lại codes --validate và doctor. Nếu còn xung đột khác, xử lý từng phương án sau khi nạp lại.
 
 ## Lifecycle và Q&A

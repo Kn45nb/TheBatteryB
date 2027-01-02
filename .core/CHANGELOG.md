@@ -1,16 +1,20 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.9.0"
+version: "1.10.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:35:52+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## Đang phát triển cho 0.9.0 · P5.8.2
+
+Thêm RUL-028–030 và [Hybrid Approval](../.context/architecture/HYBRID_APPROVAL.md). Giữ APR 0.7.0 để tra lịch sử. Schema phê duyệt mới 0.10.0. CLI codes --apply từ chối nếu chỉ có digest. Chưa phát hành Core mới.
 
 ## Đang phát triển cho 0.9.0 · P5.8.1
 

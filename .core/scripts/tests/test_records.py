@@ -193,5 +193,11 @@ class Records(unittest.TestCase):
             self.verify()
 
 
+    def test_no_schema_downgrade(self):
+        from test_proposals import example
+        a = example()[1]
+        with self.assertRaises(ValueError):
+            records.check_fields(dict(a, schema_version="0.7.0"), self.specs["APPROVAL"])
+
 if __name__ == "__main__":
     unittest.main()

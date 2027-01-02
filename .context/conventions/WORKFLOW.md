@@ -1,12 +1,12 @@
 ---
 id: CTX-TBB-CONV-WORKFLOW-001
 title: "Quy trình chuyển tiếp cho Template_Project_Kn45nb"
-version: "3.1.0"
+version: "3.2.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2027-01-01T23:57:42+07:00"
+updated_at: "2027-01-02T08:12:45+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -60,3 +60,7 @@ Thực hiện theo [Phân tích và phê duyệt](../../.core/rules/workflow/GUI
 ## Hoàn thành và bàn giao
 
 Áp dụng [Hoàn thành và bàn giao](../../.core/rules/workflow/GUIDE.md#hoàn-thành-và-bàn-giao). Trình riêng [PROGRESS](../management/PROGRESS.md), [BACKLOG](../management/BACKLOG.md) và [HANDOFF](../HANDOFF.md) theo [AGENTS](../../AGENTS.md#cập-nhật-và-bàn-giao).
+
+## Đối chiếu phê duyệt
+
+Theo [Hybrid Approval](../architecture/HYBRID_APPROVAL.md), tách đề xuất, quyết định, kiểm tra và kết quả. Đọc lại nguồn trước ghi. Dừng phần bị đổi hoặc thiếu bằng chứng.

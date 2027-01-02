@@ -1,0 +1,15 @@
+{
+  "type": "SESSION",
+  "uid": "01a2d3f5-f2a3-7287-aa05-a137c0c11c0f",
+  "schema_version": "0.5.0",
+  "code": "SES-001",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d3f5-f2a3-7287-aa05-a135df038723",
+  "name": "Triển khai Hybrid Approval theo STD-Q34",
+  "created_at": "2027-01-02T08:14:00+07:00",
+  "updated_at": "2027-01-02T08:14:00+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "qa_scope_uid": "01a2d3f5-f2a3-7287-aa05-a135df038723",
+  "handoff": "Xem .context/verification/P5_8_2_RESULTS.md và .context/HANDOFF.md. Giữ RUL-005, chưa triển khai P5.8.3."
+}

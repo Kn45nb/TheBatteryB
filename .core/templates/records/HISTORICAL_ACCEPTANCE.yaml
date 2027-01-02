@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.10.0",
+  "type": "HISTORICAL_ACCEPTANCE",
+  "uid": "<uid>",
+  "project_uid": "<project_uid>",
+  "created_at": "<created_at>",
+  "parent_uid": "<parent_uid>",
+  "revision": "<revision>",
+  "verification_uid": "<verification_uid>",
+  "accepted_by": "<accepted_by>",
+  "evidence": "<evidence>",
+  "source": "USER_CONFIRMATION"
+}

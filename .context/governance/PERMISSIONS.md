@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PERMISSIONS-001
 title: "Quyền thao tác trong Template_Project_Kn45nb"
-version: "2.1.0"
+version: "2.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T23:57:42+07:00"
+updated_at: "2027-01-02T08:12:45+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -45,3 +45,7 @@ Lệnh approvals --validate chỉ kiểm tra hồ sơ. Kết quả không cấp 
 Các đợt 001–020, 021–029 và 031–042 chỉ áp dụng cho tài liệu đã duyệt tại thời điểm đó. Mục 030 chưa được duyệt. Đợt P1 043–063 là quyền T1 cho từng tệp. Những mã này không cấp quyền cho phiên mới, giai đoạn sau hoặc thao tác Git.
 
 Các mục 064–070 chỉ dùng để ghi P2. P3.0 cho phép đọc 071–073 theo nhóm T2. P3.1 chỉ cấp T1 cho từng tệp 074–096. Không dùng lại các quyền này để di chuyển SDK, chỉnh build, chạy V01 hoặc thao tác Git.
+
+## Hybrid Approval
+
+Áp dụng [STD-Q34](../decisions/ADR-0030.md). Duyệt theo dải chỉ bao gồm các mục đã trình cụ thể. AI ghi nhận, không tự xác minh. Xem [kiểm tra hiệu lực](../architecture/HYBRID_APPROVAL.md).

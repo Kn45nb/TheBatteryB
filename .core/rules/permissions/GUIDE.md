@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-PERMISSIONS-001
 title: "Quyền và phê duyệt"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T23:49:18+07:00"
+updated_at: "2027-01-02T08:12:45+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -65,3 +65,12 @@ Nhận tiếng Việt tương đương hoặc tiền tố `Permission` với `St
 | [RUL-026](RULES.yaml) | permissions.require_valid_approval | LOCKED |
 
 Đánh giá từng phê duyệt theo đúng đề xuất, đối tượng, Device, thao tác, tài nguyên, phiên bản và thời hạn. Xét hiệu lực lúc thực hiện khi rà lịch sử. Quyền đã hết hạn hoặc thu hồi không dùng cho thao tác mới. Duyệt thiết kế không thay quyền triển khai, Git, build hay thiết bị. Hồ sơ trống, giá trị mở rộng hoặc nhãn NOT_REQUIRED tự khai không cấp quyền. Cần đối chiếu chính sách gốc và sự chấp thuận của người có thẩm quyền.
+
+## Hybrid Approval
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-028](RULES.yaml) | permissions.bind_proposal | LOCKED |
+| [RUL-029](RULES.yaml) | permissions.require_live_evidence | LOCKED |
+
+Một câu duyệt có thể chọn nhiều mục cụ thể của cùng đề xuất. Giữ từng tệp quản trị, nhóm chức năng và Git riêng. Khớp nội dung, revision, Device, Session, thao tác và đường dẫn. Không dùng digest, CLI, Profile hoặc YAML làm bằng chứng độc lập. Đổi phạm vi, thu hồi hay thiếu căn cứ thì dừng phần liên quan.

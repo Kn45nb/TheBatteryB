@@ -1,0 +1,18 @@
+{
+  "type": "QUESTION",
+  "uid": "01a2d3f5-f2a3-7287-aa05-a139b37683a2",
+  "schema_version": "0.7.0",
+  "code": "Q-034",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "name": "STD-Q34.1 duyệt theo phạm vi và STD-Q34.2 chuyển quyết định hội thoại thành quyền thế nào?",
+  "created_at": "2027-01-02T08:14:00+07:00",
+  "updated_at": "2027-01-02T08:14:00+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "alias": "STD-Q34",
+  "answer": "C/C. Hybrid Approval theo từng mục, bằng chứng hội thoại chỉ trong phiên. Không tự xác minh hoặc cấp quyền hồi tố.",
+  "session_uid": "01a2d3f5-f2a3-7287-aa05-a137c0c11c0f",
+  "state": "CONCLUDED",
+  "merged_into": ""
+}

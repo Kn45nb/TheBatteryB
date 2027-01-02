@@ -112,7 +112,8 @@ def resolve(project, data, report):
     capabilities = {axis: dict(chosen[axis]["capabilities"]) if chosen else {} for axis in CODES}
     limits = {
         "allowed_reads_only": ["RUL-001", "RUL-002", "RUL-003"],
-        "write_review": ["RUL-004", "RUL-026"],
+        "write_review": ["RUL-004", "RUL-026", "RUL-028", "RUL-029"],
+        "historical_review": ["RUL-030"],
         "governance_per_file": ["RUL-005"],
         "source_code_by_function": ["RUL-006"],
         "separate_git_approval": ["RUL-007"],

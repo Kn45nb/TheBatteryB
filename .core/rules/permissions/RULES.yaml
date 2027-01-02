@@ -65,6 +65,24 @@
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
+    },
+    {
+      "uid": "01a2d3ec-ebc0-77f1-a534-e8db51aa6590",
+      "code": "RUL-028",
+      "key": "permissions.bind_proposal",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "uid": "01a2d3ec-ebc0-77f1-a534-e8dc2c414a88",
+      "code": "RUL-029",
+      "key": "permissions.require_live_evidence",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
     }
   ]
 }

@@ -64,3 +64,7 @@ class ProfileTests(unittest.TestCase):
             identity.event_identity(dict(uid=uid, code="TSK-001", subject_type="TASK"), set())
         with self.assertRaisesRegex(ValueError, "duplicate or misnamed"):
             identity.reserve_aux(dict(uid=uid), uid, set())
+
+    def test_live_evidence_guard(self):
+        guards = rules.profile_guards(self.policy)
+        self.assertTrue(guards["RUL-029"]["value"])

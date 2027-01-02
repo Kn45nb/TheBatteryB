@@ -1,18 +1,18 @@
 ---
 id: CTX-TPL-OVERVIEW-001
 title: "Template · Cấu trúc và quy trình vận hành"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:39:32+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Template · Cấu trúc và quy trình vận hành
 
-**Core 0.8.0 · P5.8.1.** Mục 1–15 là hướng dẫn sử dụng và giới hạn hiện tại. Mục 16–20 tổng hợp thiết kế đã chốt. Mọi thao tác ghi vẫn tuân theo [quyền hiện hành](../governance/PERMISSIONS.md).
+**Core 0.8.0 · P5.8.2.** Mục 1–15 là hướng dẫn sử dụng và giới hạn hiện tại. Mục 16–20 tổng hợp thiết kế đã chốt. Mọi thao tác ghi vẫn tuân theo [quyền hiện hành](../governance/PERMISSIONS.md).
 
 ## 1. Mục tiêu
 
@@ -46,7 +46,7 @@ YAML lưu dữ liệu có schema. Core hiện đọc tập con tương thích JS
 
 ## 4. Rule Policy
 
-27 Rule trong sáu nhóm. LOCKED giữ nguyên. RESTRICT_ONLY chỉ thu hẹp. EXTEND_ONLY chỉ bổ sung. OVERRIDABLE cho thay chuỗi hợp lệ. CONFIGURABLE cho điều chỉnh tham số. Ví dụ trích [RUL-011](../../.core/rules/workflow/RULES.yaml) quy định chu kỳ mặc định.
+30 Rule trong sáu nhóm. LOCKED giữ nguyên. RESTRICT_ONLY chỉ thu hẹp. EXTEND_ONLY chỉ bổ sung. OVERRIDABLE cho thay chuỗi hợp lệ. CONFIGURABLE cho điều chỉnh tham số. Ví dụ trích [RUL-011](../../.core/rules/workflow/RULES.yaml) quy định chu kỳ mặc định.
 
 ```json
 {"code":"RUL-011","key":"workflow.qa_interval","policy":"CONFIGURABLE","value":10}
@@ -71,9 +71,12 @@ PRJ-001
       │  ├─ SES-002         xác minh sau sửa
       │  ├─ VER-001         FAILED · trước sửa
       │  └─ VER-002         PASSED · 6fca9cb
-      └─ SUB-004            P5.8.1 · ACTIVE / CLOSURE
-         ├─ SES-001         triển khai Profile
-         └─ VER-001         PASSED · kiểm tra hai schema
+      ├─ SUB-004            P5.8.1 · ACTIVE / CLOSURE
+      │  ├─ SES-001         triển khai Profile
+      │  └─ VER-001         PASSED · kiểm tra hai schema
+      └─ SUB-005            P5.8.2 · ACTIVE / CLOSURE
+         ├─ SES-001         Hybrid Approval
+         └─ VER-001         PASSED
 DEV-001                     máy độc lập
 ```
 
@@ -108,7 +111,7 @@ Chỉ đóng khi đạt tiêu chí, xử lý phụ thuộc, công việc con b�
 
 ## 12. Q&A
 
-Project, Branch, Task và Subtask đếm riêng. Session trỏ về phạm vi liên quan. Device không có bộ đếm riêng. Sửa câu trả lời không tạo câu mới. Sau đồng bộ từ 9 lên 11 vẫn phải rà mốc 10. Chỉ ghi hoàn thành khi có bằng chứng. Tại P5.8.1, Project có baseline 24 và STD-Q25–Q33. Đã rà mốc 30, còn 7 câu tới 40.
+Project, Branch, Task và Subtask đếm riêng. Session trỏ về phạm vi liên quan. Device không có bộ đếm riêng. Sửa câu trả lời không tạo câu mới. Sau đồng bộ từ 9 lên 11 vẫn phải rà mốc 10. Chỉ ghi hoàn thành khi có bằng chứng. Tại P5.8.2, Project có baseline 24 và STD-Q25–Q34. Đã rà mốc 30, còn 6 câu tới 40.
 
 ## 13. Kiểm tra và kết thúc phiên
 
@@ -210,6 +213,6 @@ STANDALONE không có Git, LOCAL_GIT chỉ có kho cục bộ, REMOTE_GIT có c�
 | G3 | Push, pull, merge, rebase cần duyệt riêng |
 | G4 | Thao tác có nguy cơ mất dữ liệu mặc định khóa, cần mở khóa và duyệt cụ thể |
 
-## 20. Điểm dừng P5.8.1
+## 20. Điểm dừng P5.8.2
 
-Đọc [kết quả P5.6](../verification/P5_RESULTS.md), [Checkpoint 30](../verification/STD_Q30_REVIEW.md), [chuyển đổi P5.8](P5_8_MIGRATION.md) và [nghiệm thu P5.9](P5_9_ACCEPTANCE.md). Xem [kết quả P5.8.1](../verification/P5_8_1_RESULTS.md). Chưa triển khai P5.8.2. P6 quản lý Claim, P7 đóng gói môi trường Pico, P8 khởi tạo dự án độc lập, P9 thử bản clone mới. P10 để sau.
+Đọc [kết quả P5.6](../verification/P5_RESULTS.md), [Checkpoint 30](../verification/STD_Q30_REVIEW.md), [chuyển đổi P5.8](P5_8_MIGRATION.md) và [nghiệm thu P5.9](P5_9_ACCEPTANCE.md). Xem [kết quả P5.8.1](../verification/P5_8_1_RESULTS.md). Xem [Hybrid Approval](HYBRID_APPROVAL.md) và [kết quả P5.8.2](../verification/P5_8_2_RESULTS.md). P6 quản lý Claim, P7 đóng gói môi trường Pico, P8 khởi tạo dự án độc lập, P9 thử bản clone mới. P10 để sau.

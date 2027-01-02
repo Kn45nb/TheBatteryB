@@ -1,16 +1,20 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.15.0"
+version: "1.16.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:39:32+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P5.8.2 · Hybrid Approval
+
+- [Q-034](../records/questions/01a2d3f5-f2a3-7287-aa05-a139b37683a2.yaml) chọn C/C. [SUB-005](../records/subtasks/01a2d3f5-f2a3-7287-aa05-a135df038723.yaml) ACTIVE / CLOSURE. [Kiểm thử](../verification/P5_8_2_RESULTS.md) đạt 150 + 50. Giữ RUL-005.
 
 ## P5.8.1 · Profile Engine
 

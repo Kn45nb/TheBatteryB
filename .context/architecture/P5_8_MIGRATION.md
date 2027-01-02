@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-P58-MIGRATION-001
 title: "P5.8 · Kế hoạch chuyển đổi từ Core 0.8.0"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:39:32+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -16,7 +16,7 @@ device: "KN45N-RC14-UD"
 
 ## Trạng thái P5.8.1
 
-[STD-Q33](../decisions/ADR-0029.md) đã triển khai đọc 0.5.0, 0.9.0 và chuyển riêng Template gốc theo 567. [Kết quả](../verification/P5_8_1_RESULTS.md) xác nhận giữ dữ liệu cũ và giới hạn quyền. Các mục 2–8 chờ duyệt. Với Project khác, chạy `core.cmd profiles --plan-migration` trước khi đề xuất ghi. Không tự đổi phiên bản khi mở Project.
+[STD-Q33](../decisions/ADR-0029.md) đã triển khai đọc 0.5.0, 0.9.0 và chuyển riêng Template gốc theo 567. [Kết quả](../verification/P5_8_1_RESULTS.md) xác nhận giữ dữ liệu cũ và giới hạn quyền. Đã bổ sung [Hybrid Approval](APPROVAL_MIGRATION.md) tại P5.8.2. Các mục 3–8 chờ duyệt. Với Project khác, chạy `core.cmd profiles --plan-migration` trước khi đề xuất ghi. Không tự đổi phiên bản khi mở Project.
 
 ## 1. Chọn đường chuyển đổi
 

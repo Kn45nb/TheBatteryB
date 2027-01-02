@@ -159,6 +159,10 @@ class History:
             key = (scope_uid, "QUESTION")
             self.high[key] = max(self.high[key], floor)
 
+    def require_live_subject(self, uid):
+        if uid in self.retired or uid not in self.index:
+            raise ValueError("retired or missing subject")
+
     def next_code(self, kind, owner):
         if kind not in PARENTS:
             raise ValueError("unknown object type")

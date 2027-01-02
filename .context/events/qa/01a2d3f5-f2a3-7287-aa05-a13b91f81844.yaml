@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d3f5-f2a3-7287-aa05-a13b91f81844",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T08:14:00+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "previous_uid": "",
+  "question_uid": "01a2d3f5-f2a3-7287-aa05-a139b37683a2",
+  "session_uid": "01a2d3f5-f2a3-7287-aa05-a137c0c11c0f",
+  "action": "CONCLUDE",
+  "answer": "C/C. Hybrid Approval theo từng mục, bằng chứng hội thoại chỉ trong phiên. Không tự xác minh hoặc cấp quyền hồi tố.",
+  "reason": "Kn45nb xác nhận cả hai phần STD-Q34 và duyệt 593–678. Xem .context/decisions/ADR-0030.md."
+}

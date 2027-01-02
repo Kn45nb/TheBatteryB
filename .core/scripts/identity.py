@@ -42,6 +42,11 @@ def profile_identity(row, axis, code, used):
     used.add(uid)
 
 
+def decision_uid():
+    """One transient UUID for a proposal, decision or event. Never a grant."""
+    return generate()
+
+
 def reserve_aux(row, stem, used):
     uid = row["uid"]
     validate(uid)

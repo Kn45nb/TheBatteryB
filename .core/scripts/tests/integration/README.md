@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-INTEGRATION-001
 title: "Kiểm thử tích hợp V04–V07"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T00:29:27+07:00"
+updated_at: "2027-01-02T08:08:17+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -26,3 +26,5 @@ Runner cần quyền tạo thư mục bên cạnh repo với hậu tố `-P5-ver
 Đọc Results/report.json để kiểm tra expected, passed, cases, intact và SHA-256 đầu vào. Tra Results/tests.txt khi lỗi. Lệnh trả mã khác 0 khi thất bại. Lưu bằng chứng và kiểm tra lại đường dẫn, nội dung phát sinh và liên kết trước khi dọn thư mục thử đã được phép. Runner không tự xóa dữ liệu. Lượt mới cần đường dẫn trống chưa tồn tại.
 
 Xem [ma trận](../../../../.context/verification/P5_ACCEPTANCE.md). Mô phỏng trên một máy chưa kiểm tra đồng thời hai Git client.
+
+`core.cmd test --integration ApprovalFlow` chạy 4 ca về quyền trực tiếp, ghi dở, thay đổi tài nguyên và thu hồi. `--all` gồm 46 ca V04–V07 và 4 ca này.

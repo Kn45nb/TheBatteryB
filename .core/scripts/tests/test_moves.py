@@ -98,3 +98,10 @@ class Move(Fixture):
         with self.assertRaisesRegex(ValueError, "approval.*scope review"):
             self.apply(h, proposal)
         self.assertEqual(h.index[self.task["uid"]]["parent_uid"], self.branch["uid"])
+
+    def test_pending_hybrid_review(self):
+        import moves
+        from test_proposals import example
+        p, a, _ = example(parent_uid=self.task["uid"])
+        with self.assertRaisesRegex(ValueError, "scope review"):
+            moves.check_move_approvals({a["uid"]: a}, self.task["uid"])

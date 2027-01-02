@@ -207,7 +207,8 @@ def profile_guards(report):
                 3: "access.automatic_read_classes", 4: "permissions.approve_operations",
                 5: "permissions.governance_per_file", 6: "permissions.code_by_function",
                 7: "permissions.separate_git_approval", 26: "permissions.require_valid_approval",
-                27: "workflow.require_completion_checks"}
+                27: "workflow.require_completion_checks", 28: "permissions.bind_proposal",
+                29: "permissions.require_live_evidence", 30: "workflow.separate_historical_acceptance"}
     if report["errors"]:
         raise ValueError("unresolved rule policy")
     base = {r["code"]: r for r in report["effective"].values() if r["owner"] == "Core"}

@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-RECORDS-001
 title: "Mẫu hồ sơ công việc"
-version: "1.3.0"
+version: "1.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:35:52+07:00"
+updated_at: "2027-01-02T08:04:09+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -74,3 +74,7 @@ Khi tạo Lifecycle, liên kết các hồ sơ Approval, Verification và Subtas
 ## Kiểm chứng
 
 Từ gốc checkout, dùng `core.cmd records --validate`, sau đó `core.cmd records --tree`. Chỉ tạo thư mục khi có hồ sơ. [Records](../../scripts/records.py) đọc các tệp hiện có và không tự sửa lỗi. Trùng Code trong cùng phạm vi sẽ chặn lần nạp. Với Code trùng ở nhiều phạm vi, dùng đường dẫn Code đầy đủ hoặc UID.
+
+## Hybrid Approval
+
+Schema 0.10.0 dùng PROPOSAL trong `.context/proposals/`, APPROVAL trong `.context/records/approvals/`, APPROVAL_EVENT trong `.context/events/approvals/` và HISTORICAL_ACCEPTANCE trong `.context/verification/historical/`. Tên tệp là UID.yaml. Chỉ APPROVAL dùng Code APR và Code Event. Mẫu chứa placeholder, không cấp quyền. Bản 0.7.0 giữ schema riêng để đọc lịch sử.

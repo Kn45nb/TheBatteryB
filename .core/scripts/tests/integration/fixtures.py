@@ -145,3 +145,15 @@ class Case(unittest.TestCase):
         row.update(values)
         self.track(self.task, approval_uids=[row["uid"]])
         return row
+
+    def hybrid(self):
+        self.seed(rows=[])
+        from test_proposals import example
+        p, a, e = example(project_uid=self.project["uid"], parent_uid=self.sub["uid"],
+                          session_uid=self.session["uid"], device_uid=self.device["uid"])
+        self.rows.append(a)
+        for scope in (self.task, self.sub):
+            scope["resources"]["owned"] = ["src/"]
+            self.track(scope, approval_uids=[a["uid"]] if scope is self.sub else [])
+        self.extra.extend([("proposals", p), ("events/approvals", e)])
+        return p, a, e

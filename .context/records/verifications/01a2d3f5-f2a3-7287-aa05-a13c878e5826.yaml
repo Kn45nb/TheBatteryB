@@ -1,0 +1,21 @@
+{
+  "type": "VERIFICATION",
+  "uid": "01a2d3f5-f2a3-7287-aa05-a13c878e5826",
+  "schema_version": "0.7.0",
+  "code": "VER-001",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d3f5-f2a3-7287-aa05-a135df038723",
+  "name": "Kiểm chứng P5.8.2 và tương thích",
+  "created_at": "2027-01-02T08:14:00+07:00",
+  "updated_at": "2027-01-02T08:14:00+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "PASSED",
+  "revision": "P5.8.2 / e25cba0 + local / permission_check.py 4045a0e24e0f",
+  "method": "INTEGRATION",
+  "expected": "Đạt hồi quy và tích hợp, chặn tự cấp quyền và ghi dở.",
+  "actual": "Đạt 150/150 hồi quy và 50/50 tích hợp. Đã thử thu hồi, đổi phạm vi, ghi dở.",
+  "evidence": ".context/verification/P5_8_2_RESULTS.md",
+  "checked_at": "2027-01-02T08:12:26+07:00",
+  "invalidated": false
+}

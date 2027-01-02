@@ -99,6 +99,15 @@
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
+    },
+    {
+      "uid": "01a2d3ec-ebc0-77f1-a534-e8dd88c625cb",
+      "code": "RUL-030",
+      "key": "workflow.separate_historical_acceptance",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
     }
   ]
 }

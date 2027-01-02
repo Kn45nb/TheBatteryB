@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.10.0",
+  "type": "APPROVAL_EVENT",
+  "uid": "<uid>",
+  "project_uid": "<project_uid>",
+  "created_at": "<created_at>",
+  "approval_uid": "<approval_uid>",
+  "previous_uid": "",
+  "action": "DECIDED",
+  "item": "",
+  "detail": "<detail>",
+  "decision_digest": "<decision_digest>"
+}

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PROJECT-001
 title: "Template_Project_Kn45nb · Mục tiêu và phạm vi"
-version: "2.11.0"
+version: "2.12.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T07:39:32+07:00"
+updated_at: "2027-01-02T08:14:00+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -49,7 +49,7 @@ Theo [STD-Q23](decisions/ADR-0019.md), [PROJECT.yaml](PROJECT.yaml) khai báo Pr
 
 ## Lifecycle và Q&A
 
-Theo [STD-Q25](decisions/ADR-0021.md), Core có 27 Rule. RUL-022–027 quy định bốn tập giá trị và hai điều kiện bắt buộc. Hồ sơ công việc giữ trạng thái và giai đoạn. Từng bằng chứng phê duyệt và kiểm chứng có phạm vi riêng. Lịch sử câu hỏi và mốc rà Context dùng UID. [Hướng dẫn CLI](../README.md#lifecycle-và-qa) và [tiến độ](management/PROGRESS.md) giải thích dữ liệu hiện có.
+Theo [STD-Q25](decisions/ADR-0021.md), Core có 27 Rule tại P5.5. [STD-Q34](decisions/ADR-0030.md) thêm RUL-028–030 cho [Hybrid Approval](architecture/HYBRID_APPROVAL.md). RUL-022–027 quy định bốn tập giá trị và hai điều kiện bắt buộc. Hồ sơ công việc giữ trạng thái và giai đoạn. Từng bằng chứng phê duyệt và kiểm chứng có phạm vi riêng. Lịch sử câu hỏi và mốc rà Context dùng UID. [Hướng dẫn CLI](../README.md#lifecycle-và-qa) và [tiến độ](management/PROGRESS.md) giải thích dữ liệu hiện có.
 
 ## Nghiệm thu P5.6
 

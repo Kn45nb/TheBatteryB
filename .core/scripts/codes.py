@@ -22,6 +22,10 @@ def load():
     import lifecycle
     history = log.History(index, log.read(), reserved)
     auxiliary = lifecycle.auxiliary(index, policy, history.events)
+    import approval_events
+    approval_events.validate(index, auxiliary)
+    for row in auxiliary["PROPOSAL"]:
+        history.require_live_subject(row["parent_uid"])
     history.include_baselines(auxiliary["QA_BASELINE"])
     reserved.update(row["uid"] for group in auxiliary.values() for row in group)
     return history, reserved
@@ -164,9 +168,8 @@ def command(args):
                        args.device, args.approved_by, args.reason)
     if args.prepare:
         return {"request": envelope, "digest": moves.digest(envelope)}, False
-    trial = apply(history, reserved, envelope, args.apply, persist)
-    remaining = conflicts.diagnose(trial)
-    return {"written": envelope["files"], "remaining": remaining}, bool(remaining)
+    # A request digest alone supplies no independent decision evidence.
+    raise ValueError("CLI apply requires live User evidence, use --prepare for review")
 
 
 def main():

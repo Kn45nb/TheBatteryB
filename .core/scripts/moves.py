@@ -51,7 +51,7 @@ def check_move_approvals(index, uid):
     for row in index.values():
         if row["type"] != "APPROVAL" or row["parent_uid"] not in affected:
             continue
-        if approvals.effective(row) in {"APPROVED", "PENDING"}:
+        if approvals.effective(row) in {"APPROVED", "PENDING", "UNVERIFIED"}:
             raise ValueError(f"approval {row['uid']} requires scope review before MOVE")
 
 

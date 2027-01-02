@@ -11,7 +11,9 @@ import records
 import rules
 import verification
 
-AUX = {"QA_BASELINE": "qa/baselines", "CHECKPOINT": "qa/checkpoints",
+AUX = {"PROPOSAL": "proposals", "APPROVAL_EVENT": "events/approvals",
+       "HISTORICAL_ACCEPTANCE": "verification/historical",
+       "QA_BASELINE": "qa/baselines", "CHECKPOINT": "qa/checkpoints",
        "LIFECYCLE_EVENT": "events/lifecycle", "QA_EVENT": "events/qa"}
 
 
@@ -111,6 +113,17 @@ def blockers(row, index):
 
 
 def validate(index, aux, policy):
+    import approval_events
+    approval_events.validate(index, aux)
+    plans = {p["uid"]: p for p in aux.get("PROPOSAL", [])}
+    events = chains(aux.get("APPROVAL_EVENT", []), "approval_uid")
+
+    def state(uid):
+        row = index[uid]
+        if approvals.hybrid(row):
+            return approval_events.status(plans[row["proposal_uid"]], row, events[uid])
+        return approvals.effective(row)
+
     histories = chains(aux["LIFECYCLE_EVENT"], "scope_uid")
     decisions = defaultdict(lambda: {"APPROVAL": set(), "VERIFICATION": set()})
     for uid, row in index.items():
@@ -177,7 +190,7 @@ def validate(index, aux, policy):
             raise ValueError(f"{uid} completion blocked: {errors}")
         result[uid] = dict(code=records.full_code(row, index), status=life["status"],
                            phase=life["phase"], completion_blockers=errors,
-                           approvals={u: approvals.effective(index[u]) for u in life["approval_uids"]},
+                           approvals={u: state(u) for u in life["approval_uids"]},
                            verifications={u: index[u]["status"] for u in life["verification_uids"]})
     if histories:
         raise ValueError("orphan lifecycle history")
@@ -218,7 +231,8 @@ def main(command):
                 data = states[row["uid"]]
         else:
             kind = "APPROVAL" if command == "approvals" else "VERIFICATION"
-            data = [dict(r, effective=approvals.effective(r)) if kind == "APPROVAL" else
+            data = [dict(r, effective=states[r["parent_uid"]]["approvals"][r["uid"]]
+                         if approvals.hybrid(r) else "LEGACY") if kind == "APPROVAL" else
                     dict(r, applicable=(r["uid"] not in index[r["parent_uid"]].get(
                         "lifecycle", {}).get("invalidated_uids", []) and verification.applicable(
                             r, r["parent_uid"], index[r["parent_uid"]].get("lifecycle", {}).get("revision"))))
