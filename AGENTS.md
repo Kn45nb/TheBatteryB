@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-AGENTS-001
 title: "Quy tắc làm việc với Template_Project_Kn45nb"
-version: "3.2.0"
+version: "3.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:24:47+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -42,7 +42,7 @@ Tài liệu `Archived` chỉ dùng để truy vết. Tiền tố ID cũ được
 
 ## Khởi động phiên và tìm tài liệu
 
-Theo [Extended Core](.context/INDEX.md#extended-core), đọc đủ sáu bước, đối chiếu Device và cách trao đổi. Dùng tiếng Việt, giữ tên tệp và thuật ngữ kỹ thuật bằng tiếng Anh. Trong mã firmware cũ chỉ được tự đọc `TheBatteryB.c`. Mọi ngoại lệ cần duyệt riêng theo [phạm vi truy cập](.context/governance/ACCESS_POLICY.md). Tra [mục tiêu](.context/PROJECT.md) và [quy trình](.context/conventions/WORKFLOW.md) trước khi tiếp tục.
+Theo [Adaptive Context](.context/INDEX.md#adaptive-context), nạp đủ các trang bắt buộc, đối chiếu Device và cách trao đổi. Nếu Resolver lỗi, đọc đủ sáu bước [Extended Core](.context/INDEX.md#extended-core). Dùng tiếng Việt, giữ tên tệp và thuật ngữ kỹ thuật bằng tiếng Anh. Trong mã firmware cũ chỉ được tự đọc `TheBatteryB.c`. Mọi ngoại lệ cần duyệt riêng theo [phạm vi truy cập](.context/governance/ACCESS_POLICY.md). Tra [mục tiêu](.context/PROJECT.md) và [quy trình](.context/conventions/WORKFLOW.md) trước khi tiếp tục.
 
 ## Nguyên tắc kỹ thuật
 

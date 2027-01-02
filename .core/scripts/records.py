@@ -120,7 +120,7 @@ def validate(rows, specs, reserved=(), *, diagnostic=False, catalog=None):
     return index
 
 
-def read_records(*, diagnostic=False):
+def read_records(*, diagnostic=False, with_history=False):
     specs = schemas()
     project = rules.read(rules.checked(CONTEXT / "PROJECT.yaml"))
     check_fields(project, specs["PROJECT"])
@@ -167,7 +167,28 @@ def read_records(*, diagnostic=False):
         import lifecycle
         policy["assessment"] = lifecycle.assess(index, policy, history.events)
         history.include_baselines(lifecycle.auxiliary(index, policy, history.events)["QA_BASELINE"])
+    if with_history:
+        if diagnostic:
+            raise ValueError("context requires verified history")
+        return index, policy, history
     return index, policy
+
+
+def scoped(index, history, key, kind, parent=None):
+    if key in index:
+        row = require(index, key, {kind}, "context scope")
+    else:
+        found = [r for r in index.values() if r["type"] == kind
+                 and (parent is None or r.get("parent_uid") == parent)
+                 and key in (r["code"], full_code(r, index))]
+        if len(found) != 1:
+            raise ValueError("ambiguous or missing scope, specify UID")
+        row = found[0]
+        history.check_lookup(row, full="/" in key)
+    if parent is not None and row.get("parent_uid") != parent:
+        raise ValueError("foreign parent")
+    history.require_live_subject(row["uid"])
+    return row
 
 
 def full_code(row, index):

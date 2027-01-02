@@ -10,11 +10,13 @@ import unittest
 import records
 import rules
 
-COUNTS = {"V04": 10, "V05": 10, "V06": 12, "V07": 14, "ApprovalFlow": 4, "SSOT": 4}
+COUNTS = {"V04": 10, "V05": 10, "V06": 12, "V07": 14, "ApprovalFlow": 4, "SSOT": 4, "Context": 5}
 
 
 def inputs(root):
     files = [root / "core.cmd", root / ".context/PROJECT.yaml"]
+    from context import sources
+    files.extend(root / path for path in (*sources.L0, *sources.L1, *sources.EXTRA))
     for name in (".core", ".context/records", ".context/events", ".context/devices",
                  ".context/qa", ".context/overrides", ".context/proposals", ".context/verification/historical"):
         folder = root / name

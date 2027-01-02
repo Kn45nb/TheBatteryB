@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-INDEX-001
 title: "Chỉ mục Context của Template_Project_Kn45nb"
-version: "3.8.0"
+version: "3.9.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:24:47+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 document_mode: HYBRID
@@ -13,6 +13,10 @@ report: INDEX
 ---
 
 # Chỉ mục Context của Template_Project_Kn45nb
+
+## Adaptive Context
+
+Đọc AGENTS, INDEX và các chính sách bắt buộc. Chạy `core.cmd context --load` và đọc đủ L0–L1. Khi đã xác định công việc, thêm L2 theo UID hoặc Code và L3–L4 khi cần. Đọc cả hai phần quy ước liên quan trước khi viết mã hoặc tài liệu. Xem [hướng dẫn](architecture/ADAPTIVE_CONTEXT.md) và [STD-Q36](decisions/ADR-0032.md). Nếu Resolver lỗi, dùng đủ sáu bước dưới đây. Dừng phần thiếu dữ liệu bắt buộc.
 
 ## Extended Core
 
@@ -29,7 +33,7 @@ Kiểm tra gốc checkout, branch, HEAD và diff local. Nếu thiếu chính sá
 
 ## Nguồn Core và Platform
 
-Trong bước 2 và bước 4, đọc đầy đủ hướng dẫn Core tương ứng ngay khi mở chính sách hoặc quy trình Project. Khi viết tài liệu hoặc mã, mở cả hai phần của quy ước liên quan. Giữ thứ tự Extended Core. Nếu thiếu một nguồn bắt buộc, dừng phần phụ thuộc. Không tự suy ra quyền thay thế.
+Trong bước 2 và bước 4, đọc đầy đủ hướng dẫn Core tương ứng ngay khi mở chính sách hoặc quy trình Project. Khi viết tài liệu hoặc mã, mở cả hai phần của quy ước liên quan. Giữ thứ tự Extended Core khi đọc thủ công. Nếu thiếu một nguồn bắt buộc, dừng phần phụ thuộc. Không tự suy ra quyền thay thế.
 
 | Project | Core |
 | --- | --- |
@@ -60,8 +64,8 @@ Sau khi nhận diện đúng Project và Device, đối chiếu [STD-Q25](decisi
 
 ## P5.8.3 · Hybrid SSOT
 
-<!-- CORE:BEGIN INDEX sha256=68d45aac41007438478c52bacb655acd0e7f6e5c761ca5e6715c709b3f9e7057 -->
-33 hồ sơ · 7 Task/Subtask · 9 phạm vi Q&A
+<!-- CORE:BEGIN INDEX sha256=d84f3d3ac1d9a61133456c789f314f2d1ef8122e28c913a88557380fae719950 -->
+37 hồ sơ · 8 Task/Subtask · 10 phạm vi Q&A
 <!-- CORE:END INDEX -->
 
 [STD-Q35](decisions/ADR-0031.md) · [Hướng dẫn](architecture/HYBRID_SSOT.md) · [Kết quả](verification/P5_8_3_RESULTS.md)
@@ -77,7 +81,7 @@ Xem [STD-Q33](decisions/ADR-0029.md), [Profile Engine](architecture/PROFILE_SYST
 ## P5.7 và bước tiếp theo
 
 - Xem [STD-Q27–Q32](decisions/INDEX.md), [Checkpoint 30](verification/STD_Q30_REVIEW.md) và [bàn giao](HANDOFF.md). Project có 32 câu tại mốc P5.7.
-- Đọc [bảng chuyển đổi](architecture/P5_8_MIGRATION.md) và [tiêu chí nghiệm thu](architecture/P5_9_ACCEPTANCE.md) trước khi trình duyệt P5.8.4. Giữ Extended Core và quyền hiện hành.
+- Đọc [bảng chuyển đổi](architecture/P5_8_MIGRATION.md) và [tiêu chí nghiệm thu](architecture/P5_9_ACCEPTANCE.md) trước khi trình duyệt P5.8.5. Giữ nguyên giới hạn quyền.
 
 ## Điều hướng theo nhiệm vụ
 

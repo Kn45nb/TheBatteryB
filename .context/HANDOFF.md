@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-HANDOFF-001
 title: "Bàn giao Template_Project_Kn45nb"
-version: "2.15.0"
+version: "2.16.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:24:47+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 document_mode: HYBRID
@@ -16,14 +16,14 @@ report: CHECKPOINT
 
 ## Phát triển Template gốc
 
-**Dừng sau P5.8.3.** Đầu vào main 9bbc558. Kiểm tra Git và Device trước khi tiếp tục. Kn45nb tự commit và push bằng GitHub Desktop.
+**Dừng sau P5.8.4.** Đầu vào main aec55fb. Kiểm tra Git và Device trước khi tiếp tục. Kn45nb tự commit và push bằng GitHub Desktop.
 
-1. Đọc [Extended Core](INDEX.md#extended-core), [STD-Q35](decisions/ADR-0031.md) và [kết quả](verification/P5_8_3_RESULTS.md). Core 0.8.0, ADVANCED + ASSISTED + BASIC.
-2. [SUB-006](records/subtasks/01a2d691-fafe-772c-a58f-fc7badff6bfa.yaml), [SUB-005](records/subtasks/01a2d3f5-f2a3-7287-aa05-a135df038723.yaml), SUB-004 và SUB-003 đang ACTIVE / CLOSURE. Thiếu Approval chính thức. Không dùng lại quyền 679–728.
-3. Chờ Kn45nb kiểm tra trước [P5.8.4](architecture/P5_8_MIGRATION.md). Đề xuất tiếp theo từ 729.
+1. Đọc [Adaptive Context](INDEX.md#adaptive-context), [STD-Q36](decisions/ADR-0032.md) và [kết quả](verification/P5_8_4_RESULTS.md). Dùng Extended Core khi cần dự phòng.
+2. SUB-003 đến [SUB-007](records/subtasks/01a2d6a4-d066-763b-bb05-f77552763518.yaml) đang ACTIVE / CLOSURE. Chờ Approval chính thức, không dùng lại quyền 729–784.
+3. Chờ Kn45nb kiểm tra trước [P5.8.5](architecture/P5_8_MIGRATION.md). Đề xuất tiếp theo từ 785.
 
-<!-- CORE:BEGIN CHECKPOINT sha256=9effb8f19d2bf57c13aa29e4b70f5da5019d83db79b35c5e55020aee8a1edf9f -->
-Project có 35 câu. Đã rà mốc 30. Mốc tiếp theo 40, còn 5 câu.
+<!-- CORE:BEGIN CHECKPOINT sha256=e16caca4912b408b85f8862dfd487f5f8d619e39ab0a986e458c6fe8859fb3f0 -->
+Project có 36 câu. Đã rà mốc 30. Mốc tiếp theo 40, còn 4 câu.
 <!-- CORE:END CHECKPOINT -->
 
 ## Dự án con

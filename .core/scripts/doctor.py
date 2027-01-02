@@ -54,8 +54,8 @@ def verify():
 
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "doctor"
-    if command not in {"doctor", "identity", "profiles", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "reports", "test"}:
-        print("Usage: core.cmd doctor | profiles --help | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals --help | verification | qa | reports --help | test",
+    if command not in {"doctor", "identity", "profiles", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "reports", "context", "test"}:
+        print("Usage: core.cmd doctor | profiles --help | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals --help | verification | qa | reports --help | context --help | test",
               file=sys.stderr)
         return 2
     try:
@@ -101,6 +101,9 @@ def main():
     if command in {"lifecycle", "approvals", "verification", "qa"}:
         import lifecycle
         return lifecycle.main(command)
+    if command == "context":
+        from context import commands
+        return commands.main()
     if command == "reports":
         from reports import commands
         return commands.main()
@@ -129,7 +132,8 @@ def main():
         if extra != ["--all"]:
             return runner.main(extra)
     suite = unittest.TestSuite()
-    for name in ("test_rules.py", "test_identity.py", "test_records.py",
+    for name in ("test_context_resolver.py", "test_context_scope.py", "test_context_sources.py",
+                 "test_context_cache.py", "test_context_measure.py", "test_rules.py", "test_identity.py", "test_records.py",
                  "test_codes.py", "test_events.py", "test_conflicts.py", "test_moves.py",
                  "test_lifecycle.py", "test_approvals.py", "test_verification.py",
                  "test_proposals.py", "test_approval_evidence.py", "test_approval_events.py",

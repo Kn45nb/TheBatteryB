@@ -1,12 +1,12 @@
 ---
 id: CTX-TBB-CONV-WORKFLOW-001
 title: "Quy trình chuyển tiếp cho Template_Project_Kn45nb"
-version: "3.2.0"
+version: "3.3.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2027-01-02T08:12:45+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -19,7 +19,7 @@ device: "KN45N-RC14-UD"
 
 ## Mục đích phiên
 
-Đọc đủ Extended Core trước khi thao tác. Xác định mục tiêu từ yêu cầu của người dùng và checkout. Tên thư mục hoặc việc vừa clone chưa đủ để quyết định đặt lại Context.
+Đọc đủ [Adaptive Context](../architecture/ADAPTIVE_CONTEXT.md) trước khi thao tác. Dùng Extended Core khi Resolver lỗi. Xác định mục tiêu từ yêu cầu của người dùng và checkout. Tên thư mục hoặc việc vừa clone chưa đủ để quyết định đặt lại Context.
 
 | Trường hợp | Hành động |
 | --- | --- |
@@ -31,7 +31,7 @@ Nếu thiếu thông tin làm thay đổi phạm vi, hỏi trước khi ghi. Sau
 
 ## Khởi động phiên
 
-Áp dụng [Khởi động phiên](../../.core/rules/workflow/GUIDE.md#khởi-động-phiên). Đọc [Extended Core](../INDEX.md#extended-core), đối chiếu [phạm vi](../governance/ACCESS_POLICY.md) và tiếp tục từ [tiến độ](../management/PROGRESS.md) đến [bàn giao](../HANDOFF.md).
+Áp dụng [Khởi động phiên](../../.core/rules/workflow/GUIDE.md#khởi-động-phiên). Khi cần dự phòng, đọc [Extended Core](../INDEX.md#extended-core), đối chiếu [phạm vi](../governance/ACCESS_POLICY.md) và tiếp tục từ [tiến độ](../management/PROGRESS.md) đến [bàn giao](../HANDOFF.md).
 
 ## Q&A và xác định kết quả
 

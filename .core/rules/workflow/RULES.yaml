@@ -108,6 +108,33 @@
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
+    },
+    {
+      "uid": "01a2d69e-9b8e-777d-ab04-8eaaa5d17183",
+      "code": "RUL-033",
+      "key": "workflow.context_mandatory",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "uid": "01a2d69e-9b8e-777d-ab04-8eab77a5acb1",
+      "code": "RUL-034",
+      "key": "workflow.context_provenance",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "uid": "01a2d69e-9b8e-777d-ab04-8eacd732a564",
+      "code": "RUL-035",
+      "key": "workflow.cache_no_authority",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
     }
   ]
 }

@@ -1,16 +1,20 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.11.0"
+version: "1.12.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:24:47+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## Đang phát triển cho 0.9.0 · P5.8.4
+
+Thêm [Adaptive Context](../.context/architecture/ADAPTIVE_CONTEXT.md) và RUL-033–035. CLI context cần Git trong PATH. Giữ Extended Core để đọc thủ công.
 
 ## Đang phát triển cho 0.9.0 · P5.8.3
 

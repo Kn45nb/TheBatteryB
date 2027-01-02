@@ -1,0 +1,144 @@
+{
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "git",
+    "device",
+    "scope",
+    "sources",
+    "issues",
+    "grants_issued",
+    "pages"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "status": {
+      "oneOf": [
+        {
+          "const": "VALID"
+        },
+        {
+          "const": "STALE"
+        },
+        {
+          "const": "PARTIAL"
+        },
+        {
+          "const": "CONFLICT"
+        },
+        {
+          "const": "INVALID"
+        }
+      ]
+    },
+    "git": {
+      "type": "object",
+      "required": [
+        "branch",
+        "head",
+        "dirty",
+        "revision"
+      ],
+      "properties": {
+        "branch": {
+          "type": "string"
+        },
+        "head": {
+          "type": "string"
+        },
+        "dirty": {
+          "type": "boolean"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "device": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "path",
+          "uid",
+          "revision",
+          "reason",
+          "content"
+        ],
+        "properties": {
+          "level": {
+            "oneOf": [
+              {
+                "const": "L0"
+              },
+              {
+                "const": "L1"
+              },
+              {
+                "const": "L2"
+              },
+              {
+                "const": "L3"
+              },
+              {
+                "const": "L4"
+              }
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grants_issued": {
+      "const": false
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

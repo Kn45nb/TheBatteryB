@@ -1,0 +1,21 @@
+{
+  "type": "VERIFICATION",
+  "uid": "01a2d6a4-d067-712a-ba03-748078c895ed",
+  "schema_version": "0.7.0",
+  "code": "VER-001",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d6a4-d066-763b-bb05-f77552763518",
+  "name": "Kiểm chứng Adaptive Context",
+  "created_at": "2027-01-02T20:44:15+07:00",
+  "updated_at": "2027-01-02T20:44:15+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "PASSED",
+  "revision": "P5.8.4 / aec55fb + local / resolver.py fe5881de6a3b",
+  "method": "INTEGRATION",
+  "expected": "Hồi quy và tích hợp đạt. Giữ nguồn bắt buộc và kiểm tra lại khi thay đổi.",
+  "actual": "180/180 hồi quy, 59/59 tích hợp. Đã thử đổi HEAD, dữ liệu cục bộ, thiếu nguồn và Cache hỏng.",
+  "evidence": ".context/verification/P5_8_4_RESULTS.md",
+  "checked_at": "2027-01-02T20:42:45+07:00",
+  "invalidated": false
+}

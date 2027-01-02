@@ -24,9 +24,18 @@ def unique(pairs):
     return result
 
 
+from contextvars import ContextVar
+
+read_observer = ContextVar("read_observer", default=None)
+
+
 def read(path):
     try:
-        return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+        raw = path.read_bytes()
+        observe = read_observer.get()
+        if observe:
+            observe(path, raw)
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
     except ValueError as exc:
         raise ValueError(f"{path}: {exc}") from exc
 
@@ -241,6 +250,16 @@ def document_requirements(report):
                 or row["value"] is not True):
             raise ValueError("invalid document guard " + code)
     return set(core["RUL-020"]["value"])
+
+
+def context_guards(report):
+    if report["errors"]:
+        raise ValueError("unresolved context policy")
+    core = {r["code"]: r for r in report["effective"].values() if r["owner"] == "Core"}
+    for n, key in enumerate(("context_mandatory", "context_provenance", "cache_no_authority"), 33):
+        row = core[f"RUL-{n:03}"]
+        if row["key"] != "workflow." + key or row["policy"] != "LOCKED" or row["value"] is not True:
+            raise ValueError("invalid context guard " + key)
 
 
 def load(platforms):

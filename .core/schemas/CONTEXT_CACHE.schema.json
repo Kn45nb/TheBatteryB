@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "required": [
+    "version",
+    "fingerprint",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "uid",
+          "parent",
+          "code"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

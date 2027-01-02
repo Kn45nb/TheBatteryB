@@ -199,5 +199,11 @@ class Records(unittest.TestCase):
         with self.assertRaises(ValueError):
             records.check_fields(dict(a, schema_version="0.7.0"), self.specs["APPROVAL"])
 
+    def test_scope_rejects_foreign_parent(self):
+        from unittest.mock import Mock
+        with self.assertRaises(ValueError):
+            records.scoped(self.verify(), Mock(), self.sub["uid"], "SUBTASK", self.branch["uid"])
+
+
 if __name__ == "__main__":
     unittest.main()

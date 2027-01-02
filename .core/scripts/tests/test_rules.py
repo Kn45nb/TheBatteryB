@@ -191,5 +191,13 @@ class Policy(unittest.TestCase):
             rules.document_requirements(report)
 
 
+    def test_context_guards(self):
+        report = rules.load([])
+        rules.context_guards(report)
+        next(r for r in report["effective"].values() if r["code"] == "RUL-035")["value"] = False
+        with self.assertRaises(ValueError):
+            rules.context_guards(report)
+
+
 if __name__ == "__main__":
     unittest.main()

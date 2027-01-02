@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d6a4-d067-712a-ba03-747f9f124285",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T20:44:15+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "previous_uid": "",
+  "question_uid": "01a2d6a4-d067-712a-ba03-747d0a9798f6",
+  "session_uid": "01a2d6a4-d066-763b-bb05-f7774005dad9",
+  "action": "CONCLUDE",
+  "answer": "C/C/C. Core giữ nguồn bắt buộc, AI bổ sung theo phạm vi. Hỏi khi mơ hồ. Cache chọn lọc không cấp quyền.",
+  "reason": "Kn45nb xác nhận STD-Q36.1–3, duyệt 729–784. Xem .context/decisions/ADR-0032.md."
+}

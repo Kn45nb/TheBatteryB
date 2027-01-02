@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.15.0"
+version: "2.16.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:24:47+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 document_mode: HYBRID
@@ -16,22 +16,23 @@ report: BACKLOG
 
 ## Theo dõi lộ trình
 
-[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Đã triển khai [P5.8.1](../verification/P5_8_1_RESULTS.md). Đã kiểm chứng [P5.8.2](../verification/P5_8_2_RESULTS.md). Đã triển khai [P5.8.3](../verification/P5_8_3_RESULTS.md). Dừng trước P5.8.4.
+[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Đã triển khai [P5.8.1](../verification/P5_8_1_RESULTS.md). Đã kiểm chứng [P5.8.2](../verification/P5_8_2_RESULTS.md). Đã triển khai [P5.8.3](../verification/P5_8_3_RESULTS.md). Đã kiểm chứng [P5.8.4](../verification/P5_8_4_RESULTS.md). Dừng trước P5.8.5.
 
 ## Công việc đang mở có Lifecycle
 
-<!-- CORE:BEGIN BACKLOG sha256=984b59b36c3f5b378a97e9aa3ad17907e6190ab352c2dcdc64d5e20024eb6bee -->
+<!-- CORE:BEGIN BACKLOG sha256=f03263c64e41deeed75b8495612efea579b0ffde5fb962bbb373c3bb74f2b136 -->
 - PRJ-001/BR-001/TSK-001 · ACTIVE / IMPLEMENTATION
 - PRJ-001/BR-001/TSK-001/SUB-002 · ACTIVE / DOCUMENTATION
 - PRJ-001/BR-001/TSK-001/SUB-003 · ACTIVE / CLOSURE
 - PRJ-001/BR-001/TSK-001/SUB-004 · ACTIVE / CLOSURE
 - PRJ-001/BR-001/TSK-001/SUB-005 · ACTIVE / CLOSURE
 - PRJ-001/BR-001/TSK-001/SUB-006 · ACTIVE / CLOSURE
+- PRJ-001/BR-001/TSK-001/SUB-007 · ACTIVE / CLOSURE
 <!-- CORE:END BACKLOG -->
 
 ## Chuyển đổi và nghiệm thu
 
-- SUB-003–006 chờ đối chiếu Approval đúng revision. [Rà soát lịch sử](../verification/HISTORICAL_APPROVAL_REVIEW.md). Giữ RUL-005 và TSK-001 mở.
+- SUB-003–007 chờ đối chiếu Approval đúng revision. [Rà soát lịch sử](../verification/HISTORICAL_APPROVAL_REVIEW.md). Giữ RUL-005 và TSK-001 mở.
 - [P5.8](../architecture/P5_8_MIGRATION.md) xử lý [tám phát hiện](../verification/STD_Q30_REVIEW.md) gồm schema, RUL-005, điều kiện đóng ESSENTIAL, Extended Core, kết quả cùng revision, bằng chứng Approval, chi phí quét và tên DELEGATED. Trình riêng mã và từng tệp quản trị.
 - [P5.9](../architecture/P5_9_ACCEPTANCE.md) xác minh chuyển đổi, 18 tổ hợp cấu hình, mức quyền, Context, phục hồi và hồi quy. Chưa chạy. Chỉ xét P6 sau nghiệm thu.
 

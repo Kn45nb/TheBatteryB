@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-WORKFLOW-001
 title: "Quy trình làm việc"
-version: "1.3.0"
+version: "1.4.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T08:12:45+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -18,7 +18,7 @@ Xác định mục tiêu từ yêu cầu và checkout. Khi tiếp tục dự án
 
 ## Khởi động phiên
 
-1. Đọc lần lượt AGENTS → INDEX → PROJECT → WORKFLOW → PROGRESS → HANDOFF theo hướng dẫn khởi động. Khi đến đây, tiếp tục từ PROGRESS rồi HANDOFF. Tra nguồn hiện hành theo INDEX.
+1. Nếu Project đã kích hoạt Adaptive Context, đọc đủ nguồn bắt buộc theo INDEX và phạm vi. Khi chưa kích hoạt hoặc Resolver lỗi, đọc lần lượt AGENTS → INDEX → PROJECT → WORKFLOW → PROGRESS → HANDOFF theo hướng dẫn khởi động. Khi đến đây, tiếp tục từ PROGRESS rồi HANDOFF. Tra nguồn hiện hành theo INDEX.
 2. Xác định gốc dự án và Device. Kiểm tra `git status --short --branch`, `git log -1 --oneline` và thay đổi liên quan. Đối chiếu với mốc bàn giao. Ghi rõ bằng chứng nào chỉ có ở local.
 3. Theo bảng điều hướng để đọc phần chuyên môn. Đối chiếu yêu cầu mới nhất, quyết định đã duyệt và mã thực tế. Khi các nguồn khác nhau, xác định mốc và phạm vi của từng nguồn trước khi kết luận.
 
@@ -116,3 +116,13 @@ Bộ đếm dùng RUL-011 và RUL-012. Cộng baseline đã đối chiếu với
 | [RUL-030](RULES.yaml) | workflow.separate_historical_acceptance | LOCKED |
 
 Tách xác nhận kết quả cũ khỏi quyền thực thi. Không dựng lại Approval, bỏ kiểm chứng thất bại hoặc tự đóng công việc.
+
+## Adaptive Context
+
+| Code | Key | Policy |
+| --- | --- | --- |
+| [RUL-033](RULES.yaml) | workflow.context_mandatory | LOCKED |
+| [RUL-034](RULES.yaml) | workflow.context_provenance | LOCKED |
+| [RUL-035](RULES.yaml) | workflow.cache_no_authority | LOCKED |
+
+Giữ nguồn bắt buộc khi chia trang. Truy được nguồn và revision. Cache không cấp quyền. Nếu thiếu dữ liệu, dừng phần phụ thuộc và đối chiếu thủ công.

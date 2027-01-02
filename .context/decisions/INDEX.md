@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ADR-INDEX-001
 title: "Quyết định của Template_Project_Kn45nb"
-version: "1.13.0"
+version: "1.14.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:24:47+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -36,6 +36,7 @@ device: "KN45N-RC14-UD"
 | [0029](ADR-0029.md) | STD-Q33 | Profile Engine, tương thích và cấu hình Template gốc |
 | [0030](ADR-0030.md) | STD-Q34 | Hybrid Approval và bằng chứng hội thoại |
 | [0031](ADR-0031.md) | STD-Q35 | Phân loại tài liệu và bảo vệ nội dung khi sinh lại |
+| [0032](ADR-0032.md) | STD-Q36 | Adaptive Context L0–L4, phạm vi và Cache |
 
 STD-Q27–Q32 bổ sung cho 0012–0022. Q27–Q28 điều chỉnh mức quản trị và ủy quyền của Q06–Q10, Q16–Q18. Q29–Q30 làm rõ nguồn dữ liệu và thứ tự nạp của Q05, Q15 và Q20. Q31–Q32 phân việc cho các nghiệp vụ Q19 và Q23–Q26. Xem [kế hoạch chuyển đổi](../architecture/P5_8_MIGRATION.md) trước khi áp dụng.
 

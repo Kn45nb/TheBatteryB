@@ -1,0 +1,17 @@
+{
+  "type": "LIFECYCLE_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d6a4-d067-712a-ba03-7482ecc2e753",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d6a4-d066-763b-bb05-f77552763518",
+  "created_at": "2027-01-02T20:44:15+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "previous_uid": "",
+  "action": "INIT",
+  "status": "ACTIVE",
+  "phase": "CLOSURE",
+  "reason": "Kiểm chứng đạt. Chưa có hồ sơ Approval chính thức để đóng.",
+  "resume_condition": "",
+  "revision": "P5.8.4 / aec55fb + local / resolver.py fe5881de6a3b",
+  "invalidated_uids": []
+}

@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-ACCESS-001
 title: "Phạm vi truy cập Template_Project_Kn45nb"
-version: "2.2.0"
+version: "2.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:22:38+07:00"
+updated_at: "2027-01-02T20:44:38+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -36,3 +36,7 @@ device: "KN45N-RC14-UD"
 ## Ngoài checkout
 
 Bản Template gốc, dự án con và RBP_PicoW là các checkout độc lập. Việc clone hoặc đổi tên không mở rộng phạm vi truy cập. Xem [Ngoài checkout](../../.core/rules/access/GUIDE.md#ngoài-checkout) và [bảo mật](SECURITY.md).
+
+## Cache riêng của checkout
+
+Chỉ mục `.local/context/index.json` được phép đọc để tra cứu. Việc tạo hoặc tái tạo cần duyệt riêng. Không ghi bí mật, bằng chứng hội thoại hoặc quyền vào Cache. Không đưa Cache vào Git.

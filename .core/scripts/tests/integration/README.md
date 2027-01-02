@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-INTEGRATION-001
 title: "Kiểm thử tích hợp V04–V07"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T20:21:15+07:00"
+updated_at: "2027-01-02T20:40:42+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -30,3 +30,5 @@ Xem [ma trận](../../../../.context/verification/P5_ACCEPTANCE.md). Mô phỏng
 `core.cmd test --integration ApprovalFlow` chạy 4 ca về quyền trực tiếp, ghi dở, thay đổi tài nguyên và thu hồi. `--all` gồm 46 ca V04–V07 và 4 ca này.
 
 `core.cmd test --integration SSOT` kiểm tra sinh lại, từ chối ghi, gián đoạn, thay đổi đồng thời và sửa tay trong bốn ca độc lập. Tổng cộng 54 ca khi chạy `--all`.
+
+`core.cmd test --integration Context` chạy 5 ca trên bản sao, mô phỏng Git và Device ngoại tuyến. `--all` gồm 59 ca tích hợp. Không sao chép .git hoặc Cache của checkout chính.
