@@ -1,11 +1,11 @@
 ---
 id: CTX-CORE-DOCUMENTATION-001
 title: "Quản lý tài liệu"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T22:26:13+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -93,3 +93,9 @@ Giữ đủ sáu bước Extended Core mỗi phiên. Dùng giới hạn mềm th
 | [RUL-019](RULES.yaml) | documentation.filename | OVERRIDABLE |
 | [RUL-020](RULES.yaml) | documentation.metadata | EXTEND_ONLY |
 | [RUL-021](RULES.yaml) | documentation.check_links | LOCKED |
+| [RUL-031](RULES.yaml) | documentation.preserve_authored | LOCKED |
+| [RUL-032](RULES.yaml) | documentation.guard_generated | LOCKED |
+
+## Chế độ tài liệu
+
+Thiếu document_mode thì giữ AUTHORED. HYBRID chỉ thay vùng đã đánh dấu, GENERATED sinh lại thân bài. Hai chế độ này cần trường report. Kiểm tra nguồn, checksum, bản xem trước và quyền từng tệp. Không ghi khi phát hiện sửa tay trong vùng, dấu lỗi hoặc dữ liệu đã đổi sau khi duyệt.

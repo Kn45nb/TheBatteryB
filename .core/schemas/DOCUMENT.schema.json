@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "status": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "updated_at": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "updated_by": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "device": {
+      "type": "string",
+      "pattern": "^\\S.*$"
+    },
+    "document_mode": {
+      "oneOf": [
+        {
+          "const": "AUTHORED"
+        },
+        {
+          "const": "HYBRID"
+        },
+        {
+          "const": "GENERATED"
+        }
+      ]
+    },
+    "report": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z_]*$"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "version",
+    "status",
+    "owner",
+    "language",
+    "updated_at",
+    "updated_by",
+    "device"
+  ],
+  "additionalProperties": true
+}

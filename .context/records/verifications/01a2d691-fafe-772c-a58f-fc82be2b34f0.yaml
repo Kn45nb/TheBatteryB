@@ -1,0 +1,21 @@
+{
+  "type": "VERIFICATION",
+  "uid": "01a2d691-fafe-772c-a58f-fc82be2b34f0",
+  "schema_version": "0.7.0",
+  "code": "VER-001",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d691-fafe-772c-a58f-fc7badff6bfa",
+  "name": "Kiểm chứng báo cáo và bảo toàn nội dung",
+  "created_at": "2027-01-02T20:23:40+07:00",
+  "updated_at": "2027-01-02T20:23:40+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "PASSED",
+  "revision": "P5.8.3 / 9bbc558 + local / commands.py ad9aead7afdd",
+  "method": "INTEGRATION",
+  "expected": "Hồi quy và tích hợp đạt. Chặn ghi khi sửa tay hoặc nguồn đổi.",
+  "actual": "162/162 hồi quy, 54/54 tích hợp. Kiểm tra vùng tự động, sửa đồng thời và gián đoạn.",
+  "evidence": ".context/verification/P5_8_3_RESULTS.md",
+  "checked_at": "2027-01-02T20:22:37+07:00",
+  "invalidated": false
+}

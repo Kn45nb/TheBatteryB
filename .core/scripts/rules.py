@@ -231,6 +231,18 @@ def profile_guards(report):
     return guards
 
 
+def document_requirements(report):
+    if report["errors"]:
+        raise ValueError("unresolved document policy")
+    core = {r["code"]: r for r in report["effective"].values() if r["owner"] == "Core"}
+    for code, name in (("RUL-031", "preserve_authored"), ("RUL-032", "guard_generated")):
+        row = core[code]
+        if (row["key"] != "documentation." + name or row["policy"] != "LOCKED"
+                or row["value"] is not True):
+            raise ValueError("invalid document guard " + code)
+    return set(core["RUL-020"]["value"])
+
+
 def load(platforms):
     core = ROOT / ".core"
     if checked(core / "VERSION").read_text(encoding="utf-8").strip() != CORE_VERSION:

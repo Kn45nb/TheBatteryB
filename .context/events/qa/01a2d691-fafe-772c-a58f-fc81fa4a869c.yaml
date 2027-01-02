@@ -1,0 +1,15 @@
+{
+  "type": "QA_EVENT",
+  "schema_version": "0.7.0",
+  "uid": "01a2d691-fafe-772c-a58f-fc81fa4a869c",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "created_at": "2027-01-02T20:23:40+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "previous_uid": "",
+  "question_uid": "01a2d691-fafe-772c-a58f-fc7f1d70490a",
+  "session_uid": "01a2d691-fafe-772c-a58f-fc7dbcdd0fc9",
+  "action": "CONCLUDE",
+  "answer": "C/C. Mặc định AUTHORED. Kiểm tra vùng sinh, checksum, nguồn và thay đổi trước khi ghi.",
+  "reason": "Kn45nb xác nhận STD-Q35.1 và STD-Q35.2, duyệt 679–728. Xem .context/decisions/ADR-0031.md."
+}

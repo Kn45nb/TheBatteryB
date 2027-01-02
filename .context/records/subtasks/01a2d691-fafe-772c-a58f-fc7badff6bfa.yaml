@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.5.0",
+  "type": "SUBTASK",
+  "uid": "01a2d691-fafe-772c-a58f-fc7badff6bfa",
+  "code": "SUB-006",
+  "code_state": "provisional",
+  "name": "P5.8.3 · Hybrid SSOT",
+  "created_at": "2027-01-02T20:23:40+07:00",
+  "updated_at": "2027-01-02T20:23:40+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
+  "assignment": {
+    "mode": "EXCLUSIVE",
+    "device_uids": [
+      "01a2d1e4-c28b-70b3-9be0-10966fb6e62f"
+    ]
+  },
+  "resources": {
+    "owned": [
+      ".core/schemas/",
+      ".core/scripts/",
+      ".core/templates/records/",
+      ".context/records/",
+      ".context/PROJECT.yaml"
+    ],
+    "shared": [
+      ".context/management/",
+      ".context/HANDOFF.md"
+    ],
+    "reference": [
+      ".core/rules/"
+    ],
+    "excluded": [
+      ".git/"
+    ]
+  },
+  "depends_on": [],
+  "qa_enabled": true,
+  "lifecycle": {
+    "status": "ACTIVE",
+    "phase": "CLOSURE",
+    "reason": "Kiểm chứng đạt. Chưa có hồ sơ Approval chính thức để đóng.",
+    "resume_condition": "",
+    "revision": "P5.8.3 / 9bbc558 + local / commands.py ad9aead7afdd",
+    "approval_uids": [],
+    "verification_uids": [
+      "01a2d691-fafe-772c-a58f-fc82be2b34f0"
+    ],
+    "required_subtask_uids": [],
+    "criteria_met": true,
+    "conflicts": [],
+    "invalidated_uids": [],
+    "handoff": ".context/verification/P5_8_3_RESULTS.md"
+  }
+}

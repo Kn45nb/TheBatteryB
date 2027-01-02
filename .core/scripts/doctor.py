@@ -54,8 +54,8 @@ def verify():
 
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "doctor"
-    if command not in {"doctor", "identity", "profiles", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "test"}:
-        print("Usage: core.cmd doctor | profiles --help | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals --help | verification | qa | test",
+    if command not in {"doctor", "identity", "profiles", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "reports", "test"}:
+        print("Usage: core.cmd doctor | profiles --help | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals --help | verification | qa | reports --help | test",
               file=sys.stderr)
         return 2
     try:
@@ -101,6 +101,9 @@ def main():
     if command in {"lifecycle", "approvals", "verification", "qa"}:
         import lifecycle
         return lifecycle.main(command)
+    if command == "reports":
+        from reports import commands
+        return commands.main()
     if command == "profiles":
         import profiles
         return profiles.main()
@@ -131,7 +134,8 @@ def main():
                  "test_lifecycle.py", "test_approvals.py", "test_verification.py",
                  "test_proposals.py", "test_approval_evidence.py", "test_approval_events.py",
                  "test_permission_check.py", "test_approval_compatibility.py",
-                 "test_historical_acceptance.py",
+                 "test_historical_acceptance.py", "test_documents.py", "test_regions.py",
+                 "test_report_sources.py", "test_render.py",
                  "test_qa.py", "test_checkpoints.py", "test_profiles.py",
                  "test_profile_compatibility.py", "test_profile_matrix.py"):
         if not (tests / name).is_file():

@@ -1,16 +1,26 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.16.0"
+version: "1.17.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T08:14:00+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
+document_mode: HYBRID
+report: PROGRESS
 ---
 
 # Tiến độ và bằng chứng
+
+## P5.8.3 · Hybrid SSOT
+
+<!-- CORE:BEGIN PROGRESS sha256=fda821e29016043ab48e6ad15de445a4de12c33e87abdbe936f1e88d091ba464 -->
+Đã hoàn thành 0/6 Task/Subtask có Lifecycle.
+<!-- CORE:END PROGRESS -->
+
+[Q-035](../records/questions/01a2d691-fafe-772c-a58f-fc7f1d70490a.yaml) chọn C/C. [Kết quả kỹ thuật](../verification/P5_8_3_RESULTS.md) và trạng thái đóng việc được theo dõi riêng.
 
 ## P5.8.2 · Hybrid Approval
 

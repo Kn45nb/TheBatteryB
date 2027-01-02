@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-AGENTS-001
 title: "Quy tắc làm việc với Template_Project_Kn45nb"
-version: "3.1.0"
+version: "3.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T08:12:45+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -37,7 +37,7 @@ Tài liệu `Archived` chỉ dùng để truy vết. Tiền tố ID cũ được
 1. Xác định mục tiêu, dùng lại các câu trả lời đã có. Với thiết kế mới, thảo luận, chốt phương án rồi mới viết mã khi được duyệt thực hiện.
 2. Áp dụng [quyền thao tác](.context/governance/PERMISSIONS.md), [phạm vi truy cập](.context/governance/ACCESS_POLICY.md) và [bảo mật](.context/governance/SECURITY.md). Chỉ tự đọc dữ liệu thông thường liên quan trong dự án.
 3. Trình riêng từng tệp quản trị, kể cả `AGENTS.md` và từng tệp trong `.context/`. Với mã nguồn, trình theo nhóm cùng chức năng và liệt kê tệp. Không mở rộng quyền từ một mục đã duyệt sang mục khác.
-4. Đọc lại trước khi ghi. Nếu có thay đổi đồng thời, giữ nguyên phần xung đột, báo khác biệt và tiếp tục phần độc lập đã duyệt.
+4. Đọc lại trước khi ghi. Theo [Hybrid SSOT](.context/architecture/HYBRID_SSOT.md), giữ phần biên soạn, xem `core.cmd reports --diff` trước khi cập nhật vùng tự động và dừng nếu có xung đột. Nếu có thay đổi đồng thời, giữ nguyên phần xung đột, báo khác biệt và tiếp tục phần độc lập đã duyệt.
 5. Báo tệp đã đổi, kiểm chứng thực tế, giới hạn và việc còn mở. Đề xuất riêng việc cập nhật Context khi cần. Ghi nhận kết quả build và thử trên bo riêng biệt.
 
 ## Khởi động phiên và tìm tài liệu

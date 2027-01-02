@@ -1,12 +1,12 @@
 ---
 id: CTX-TBB-CONV-DOCUMENTATION-001
 title: "Documentation Conventions"
-version: "2.0.0"
+version: "2.1.0"
 status: Active
 owner: Kn45nb
 language: vi
 category: Conventions
-updated_at: "2027-01-01T21:24:12+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -46,3 +46,7 @@ Ví dụ, chu kỳ gửi HID cấu hình 250 ms trong mã tham khảo tương �
 ## Cập nhật, xung đột và lưu trữ
 
 Áp dụng [Cập nhật, xung đột và lưu trữ](../../.core/rules/documentation/GUIDE.md#cập-nhật-xung-đột-và-lưu-trữ).
+
+## Nguồn dữ liệu
+
+Áp dụng [Hybrid SSOT](../architecture/HYBRID_SSOT.md). Giữ tài liệu SDK ngoài danh mục quản trị. Không sửa trực tiếp nội dung giữa các dấu tự động.

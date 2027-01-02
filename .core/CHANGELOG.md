@@ -1,16 +1,20 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.10.0"
+version: "1.11.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T08:14:00+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## Đang phát triển cho 0.9.0 · P5.8.3
+
+Thêm RUL-031–032 và [báo cáo SSOT](../.context/architecture/HYBRID_SSOT.md). Tài liệu cũ mặc định AUTHORED. CLI chỉ đọc, không cần cài thêm gói.
 
 ## Đang phát triển cho 0.9.0 · P5.8.2
 

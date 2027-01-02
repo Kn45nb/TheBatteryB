@@ -1,0 +1,18 @@
+{
+  "type": "QUESTION",
+  "uid": "01a2d691-fafe-772c-a58f-fc7f1d70490a",
+  "schema_version": "0.7.0",
+  "code": "Q-035",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "name": "STD-Q35.1 phân loại tài liệu và STD-Q35.2 bảo vệ nội dung khi sinh lại thế nào?",
+  "created_at": "2027-01-02T20:23:40+07:00",
+  "updated_at": "2027-01-02T20:23:40+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "alias": "STD-Q35",
+  "answer": "C/C. Mặc định AUTHORED. Kiểm tra vùng sinh, checksum, nguồn và thay đổi trước khi ghi.",
+  "session_uid": "01a2d691-fafe-772c-a58f-fc7dbcdd0fc9",
+  "state": "CONCLUDED",
+  "merged_into": ""
+}

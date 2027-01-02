@@ -46,6 +46,24 @@
       "type": "boolean",
       "guide": "GUIDE.md",
       "value": true
+    },
+    {
+      "uid": "01a2d63b-453b-7269-9b7e-a70f7709cc9f",
+      "code": "RUL-031",
+      "key": "documentation.preserve_authored",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
+    },
+    {
+      "uid": "01a2d63b-453b-7269-9b7e-a71064b6ac2d",
+      "code": "RUL-032",
+      "key": "documentation.guard_generated",
+      "policy": "LOCKED",
+      "type": "boolean",
+      "guide": "GUIDE.md",
+      "value": true
     }
   ]
 }

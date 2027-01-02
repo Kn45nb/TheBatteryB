@@ -56,6 +56,8 @@ def check(index, aux, profile, uid, item, operation, resource, *, device, sessio
                 return "OUT_OF_SCOPE"
         # This narrow gate cannot authorize external effects, privileged edits or secrets.
         parts = resource.casefold().split("/")
+        if operation != "READ" and parts[-1].endswith(".md"):
+            return "SEPARATE_REVIEW"  # Report metadata never grants a write.
         if (operation not in {"READ", "ADD", "UPDATE"}
                 or any(p.startswith(".") or p in {"agents.md", "sdk", "firmware", "secrets", "lib", "thebatteryb.c"}
                        for p in parts) or parts[-1].endswith((".pem", ".key", ".env"))):

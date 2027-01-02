@@ -10,7 +10,7 @@ import unittest
 import records
 import rules
 
-COUNTS = {"V04": 10, "V05": 10, "V06": 12, "V07": 14, "ApprovalFlow": 4}
+COUNTS = {"V04": 10, "V05": 10, "V06": 12, "V07": 14, "ApprovalFlow": 4, "SSOT": 4}
 
 
 def inputs(root):

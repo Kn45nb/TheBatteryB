@@ -1,13 +1,15 @@
 ---
 id: CTX-TBB-INDEX-001
 title: "Chỉ mục Context của Template_Project_Kn45nb"
-version: "3.7.0"
+version: "3.8.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T08:14:00+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
+document_mode: HYBRID
+report: INDEX
 ---
 
 # Chỉ mục Context của Template_Project_Kn45nb
@@ -56,9 +58,17 @@ Sau khi nhận diện đúng Project và Device, đối chiếu [STD-Q25](decisi
 
 Đọc [tổng quan Template](architecture/TEMPLATE_OVERVIEW.md), [STD-Q26](decisions/ADR-0022.md), [ma trận](verification/P5_ACCEPTANCE.md) và [kết quả](verification/P5_RESULTS.md). V05.09 đã đạt. SUB-003 còn thiếu hồ sơ Approval để đóng.
 
+## P5.8.3 · Hybrid SSOT
+
+<!-- CORE:BEGIN INDEX sha256=68d45aac41007438478c52bacb655acd0e7f6e5c761ca5e6715c709b3f9e7057 -->
+33 hồ sơ · 7 Task/Subtask · 9 phạm vi Q&A
+<!-- CORE:END INDEX -->
+
+[STD-Q35](decisions/ADR-0031.md) · [Hướng dẫn](architecture/HYBRID_SSOT.md) · [Kết quả](verification/P5_8_3_RESULTS.md)
+
 ## P5.8.2 · Hybrid Approval
 
-[STD-Q34](decisions/ADR-0030.md) · [Quy trình](architecture/HYBRID_APPROVAL.md) · [Kết quả](verification/P5_8_2_RESULTS.md). Project 34 câu, mốc tiếp theo 40.
+[STD-Q34](decisions/ADR-0030.md) · [Quy trình](architecture/HYBRID_APPROVAL.md) · [Kết quả](verification/P5_8_2_RESULTS.md). Tại P5.8.2, Project có 34 câu.
 
 ## P5.8.1 · Profile
 
@@ -67,7 +77,7 @@ Xem [STD-Q33](decisions/ADR-0029.md), [Profile Engine](architecture/PROFILE_SYST
 ## P5.7 và bước tiếp theo
 
 - Xem [STD-Q27–Q32](decisions/INDEX.md), [Checkpoint 30](verification/STD_Q30_REVIEW.md) và [bàn giao](HANDOFF.md). Project có 32 câu tại mốc P5.7.
-- Đọc [bảng chuyển đổi](architecture/P5_8_MIGRATION.md) và [tiêu chí nghiệm thu](architecture/P5_9_ACCEPTANCE.md) trước khi trình duyệt P5.8.3. Giữ Extended Core và quyền hiện hành.
+- Đọc [bảng chuyển đổi](architecture/P5_8_MIGRATION.md) và [tiêu chí nghiệm thu](architecture/P5_9_ACCEPTANCE.md) trước khi trình duyệt P5.8.4. Giữ Extended Core và quyền hiện hành.
 
 ## Điều hướng theo nhiệm vụ
 

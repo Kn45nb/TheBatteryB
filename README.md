@@ -1,13 +1,15 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.13.0"
+version: "1.14.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T08:14:00+07:00"
+updated_at: "2027-01-02T20:24:47+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
+document_mode: HYBRID
+report: PROFILE
 ---
 
 # Template_Project_Kn45nb
@@ -16,7 +18,13 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 ## Tổng quan và nghiệm thu
 
-Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED, PENDING hoặc UNVERIFIED trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Kế hoạch chuyển đổi](.context/architecture/P5_8_MIGRATION.md) đã qua bước P5.8.2. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
+<!-- CORE:BEGIN PROFILE sha256=5cf9feca6b92778d90ef9542dba3755112f81959faf935e85ffe8afad4ecabf7 -->
+Core 0.8.0 · ADVANCED + ASSISTED · BASIC
+<!-- CORE:END PROFILE -->
+
+[Hybrid SSOT](.context/architecture/HYBRID_SSOT.md) · `core.cmd reports --validate` · `core.cmd reports --diff`
+
+Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED, PENDING hoặc UNVERIFIED trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Kế hoạch chuyển đổi](.context/architecture/P5_8_MIGRATION.md) đã qua bước P5.8.3. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
 
 ## P5.8.1 · Profile
 

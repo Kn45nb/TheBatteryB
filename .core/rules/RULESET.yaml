@@ -1,7 +1,7 @@
 {
   "schema_version": "0.4.0",
   "uid": "01a2d1db-d0b9-7279-984e-24e78d8bd372",
-  "last_number": 30,
+  "last_number": 32,
   "allocations": [
     {
       "uid": "01a2d1db-d0b9-7279-984e-24e87c49130e",
@@ -122,6 +122,14 @@
     {
       "uid": "01a2d3ec-ebc0-77f1-a534-e8dd88c625cb",
       "code": "RUL-030"
+    },
+    {
+      "uid": "01a2d63b-453b-7269-9b7e-a70f7709cc9f",
+      "code": "RUL-031"
+    },
+    {
+      "uid": "01a2d63b-453b-7269-9b7e-a71064b6ac2d",
+      "code": "RUL-032"
     }
   ]
 }
