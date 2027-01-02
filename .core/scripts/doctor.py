@@ -54,8 +54,8 @@ def verify():
 
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "doctor"
-    if command not in {"doctor", "identity", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "test"}:
-        print("Usage: core.cmd doctor | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals | verification | qa | test",
+    if command not in {"doctor", "identity", "profiles", "rules", "records", "codes", "lifecycle", "approvals", "verification", "qa", "test"}:
+        print("Usage: core.cmd doctor | profiles --help | identity --check | rules [--platform NAME] | records --help | codes --help | lifecycle | approvals | verification | qa | test",
               file=sys.stderr)
         return 2
     try:
@@ -85,6 +85,8 @@ def main():
             return 1
         print(f"Hybrid ID OK | {len(report['scopes'])} scopes | {len(report['effective'])} rules")
         print(f"Records OK | {len(index)} records")
+        status = report["profile_status"]
+        print("Profiles OK |", status["compatibility"], status["requested"], status["sync_mode"])
         print("Scoped Code history OK")
         states, counters = report["assessment"]
         print(f"Lifecycle OK | {len(states)} tracked | {len(counters)} Q&A scopes")
@@ -96,6 +98,9 @@ def main():
     if command in {"lifecycle", "approvals", "verification", "qa"}:
         import lifecycle
         return lifecycle.main(command)
+    if command == "profiles":
+        import profiles
+        return profiles.main()
     if command == "codes":
         import codes
         return codes.main()
@@ -121,7 +126,8 @@ def main():
     for name in ("test_rules.py", "test_identity.py", "test_records.py",
                  "test_codes.py", "test_events.py", "test_conflicts.py", "test_moves.py",
                  "test_lifecycle.py", "test_approvals.py", "test_verification.py",
-                 "test_qa.py", "test_checkpoints.py"):
+                 "test_qa.py", "test_checkpoints.py", "test_profiles.py",
+                 "test_profile_compatibility.py", "test_profile_matrix.py"):
         if not (tests / name).is_file():
             print(f"Missing {name}", file=sys.stderr)
             return 2

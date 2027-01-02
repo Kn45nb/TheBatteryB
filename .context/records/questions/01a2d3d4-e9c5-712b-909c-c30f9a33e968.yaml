@@ -1,0 +1,18 @@
+{
+  "type": "QUESTION",
+  "uid": "01a2d3d4-e9c5-712b-909c-c30f9a33e968",
+  "schema_version": "0.7.0",
+  "code": "Q-033",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "name": "STD-Q33.1 chọn kiến trúc Profile nào và STD-Q33.2 cấu hình Template gốc ra sao?",
+  "created_at": "2027-01-02T07:37:55+07:00",
+  "updated_at": "2027-01-02T07:37:55+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "alias": "STD-Q33",
+  "answer": "C/C. Hybrid Profile Engine. Template ADVANCED + ASSISTED + BASIC. Mẫu mới STANDARD + ASSISTED + BASIC. Không tự tăng quyền.",
+  "session_uid": "01a2d3d4-e9c5-712b-909c-c30da55e2779",
+  "state": "CONCLUDED",
+  "merged_into": ""
+}

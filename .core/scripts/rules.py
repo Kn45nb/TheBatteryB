@@ -201,6 +201,35 @@ def documents(owner, directory, registries, core=False):
     return docs
 
 
+def profile_guards(report):
+    """Only effective Core declarations can supply the Profile Engine guards."""
+    expected = {1: "access.verify_real_path", 2: "access.separate_external_approval",
+                3: "access.automatic_read_classes", 4: "permissions.approve_operations",
+                5: "permissions.governance_per_file", 6: "permissions.code_by_function",
+                7: "permissions.separate_git_approval", 26: "permissions.require_valid_approval",
+                27: "workflow.require_completion_checks"}
+    if report["errors"]:
+        raise ValueError("unresolved rule policy")
+    base = {r["code"]: r for r in report["effective"].values() if r["owner"] == "Core"}
+    guards = {}
+    for number, key in expected.items():
+        code = f"RUL-{number:03}"
+        row = base.get(code)
+        if not row or row["key"] != key:
+            raise ValueError(f"missing profile guard {code}")
+        value = row["value"]
+        if number == 4:
+            valid = isinstance(value, list) and {"ADD", "UPDATE", "DELETE"} <= set(value)
+        elif number == 3:
+            valid = isinstance(value, list) and set(value) <= {"ordinary_related_in_scope"}
+        else:
+            valid = value is True and row["policy"] == "LOCKED"
+        if not valid:
+            raise ValueError(f"invalid profile guard {code}")
+        guards[code] = {k: row[k] for k in ("uid", "key", "value", "sources")}
+    return guards
+
+
 def load(platforms):
     core = ROOT / ".core"
     if checked(core / "VERSION").read_text(encoding="utf-8").strip() != CORE_VERSION:

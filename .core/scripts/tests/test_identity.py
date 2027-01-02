@@ -81,5 +81,15 @@ class IdentityTests(unittest.TestCase):
         self.assertLessEqual(identity.validate(max(seen)).time, time.time_ns() // 1_000_000)
 
 
+    def test_profile_identity(self):
+        row = dict(type="AUTONOMY_PROFILE", code="MANUAL", uid=identity.generate())
+        used = set()
+        identity.profile_identity(row, "autonomy", "MANUAL", used)
+        with self.assertRaisesRegex(ValueError, "duplicate profile"):
+            identity.profile_identity(row, "autonomy", "MANUAL", used)
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            identity.profile_identity(row, "management", "MANUAL", set())
+
+
 if __name__ == "__main__":
     unittest.main()

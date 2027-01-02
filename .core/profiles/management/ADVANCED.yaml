@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.9.0",
+  "type": "MANAGEMENT_PROFILE",
+  "uid": "01a2d3ce-83fc-729d-994c-b7151262a25f",
+  "code": "ADVANCED",
+  "name": "Advanced Management",
+  "capabilities": {
+    "task_tracking": "REQUIRED",
+    "subtask_tracking": "OPTIONAL",
+    "session_tracking": "DETAILED",
+    "device_tracking": "DETAILED",
+    "lifecycle_tracking": "DETAILED",
+    "approval_tracking": "DETAILED",
+    "verification_tracking": "DETAILED",
+    "event_tracking": "DETAILED",
+    "qa_tracking": "ENABLED",
+    "checkpoint_tracking": "ENABLED",
+    "handoff_tracking": "DETAILED",
+    "audit_tracking": "DETAILED"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.6.0",
+  "uid": "01a2d3d4-e9c5-712b-909c-c310aa82d0e1",
+  "action": "ALLOCATE",
+  "subject_uid": "01a2d3d4-e9c5-712b-909c-c30f9a33e968",
+  "subject_type": "QUESTION",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "scope_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "code": "Q-033",
+  "state": "provisional",
+  "previous_uid": "",
+  "old_scope_uid": "",
+  "old_code": "",
+  "reason": "STD-Q33 / 568–569",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "approved_by": "Kn45nb",
+  "published": false,
+  "created_at": "2027-01-02T07:37:55+07:00"
+}

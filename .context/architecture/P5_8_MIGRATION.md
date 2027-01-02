@@ -1,18 +1,22 @@
 ---
 id: CTX-TPL-P58-MIGRATION-001
 title: "P5.8 · Kế hoạch chuyển đổi từ Core 0.8.0"
-version: "1.0.0"
+version: "1.1.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:54:08+07:00"
+updated_at: "2027-01-02T07:39:32+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # P5.8 · Kế hoạch chuyển đổi từ Core 0.8.0
 
-**Phạm vi đã duyệt ở P5.7 chỉ gồm thiết kế.** Bắt đầu từ Core 0.8.0, Project schema 0.5.0, Rule Policy schema 0.4.0, dữ liệu Code 0.6.0 và Lifecycle/Q&A 0.7.0. Chưa bật Profile hoặc thay quyền. Đọc [tám phát hiện](../verification/STD_Q30_REVIEW.md) và [tiêu chí P5.9](P5_9_ACCEPTANCE.md).
+**Phạm vi đã duyệt ở P5.7 chỉ gồm thiết kế.** Bắt đầu từ Core 0.8.0, Project schema 0.5.0, Rule Policy schema 0.4.0, dữ liệu Code 0.6.0 và Lifecycle/Q&A 0.7.0. Đây là mốc trước chuyển đổi. Đọc [tám phát hiện](../verification/STD_Q30_REVIEW.md) và [tiêu chí P5.9](P5_9_ACCEPTANCE.md).
+
+## Trạng thái P5.8.1
+
+[STD-Q33](../decisions/ADR-0029.md) đã triển khai đọc 0.5.0, 0.9.0 và chuyển riêng Template gốc theo 567. [Kết quả](../verification/P5_8_1_RESULTS.md) xác nhận giữ dữ liệu cũ và giới hạn quyền. Các mục 2–8 chờ duyệt. Với Project khác, chạy `core.cmd profiles --plan-migration` trước khi đề xuất ghi. Không tự đổi phiên bản khi mở Project.
 
 ## 1. Chọn đường chuyển đổi
 

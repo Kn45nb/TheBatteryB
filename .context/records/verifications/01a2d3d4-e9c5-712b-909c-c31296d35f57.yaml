@@ -1,0 +1,21 @@
+{
+  "type": "VERIFICATION",
+  "uid": "01a2d3d4-e9c5-712b-909c-c31296d35f57",
+  "schema_version": "0.7.0",
+  "code": "VER-001",
+  "code_state": "provisional",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d3d4-e9c5-712b-909c-c30bc35abdcb",
+  "name": "Kiểm chứng P5.8.1 trước và sau chuyển đổi",
+  "created_at": "2027-01-02T07:37:55+07:00",
+  "updated_at": "2027-01-02T07:37:55+07:00",
+  "device_uid": "01a2d1e4-c28b-70b3-9be0-10966fb6e62f",
+  "status": "PASSED",
+  "revision": "P5.8.1 / 204bb42 + local / profiles.py b9b3892a0c57",
+  "method": "INTEGRATION",
+  "expected": "18/18 tổ hợp, 129 hồi quy và 46 tích hợp trên cả hai schema. Bảo toàn quyền.",
+  "actual": "Đạt 129/129 + 46/46 trên mỗi schema. Ma trận đủ 18, RUL-005 vẫn áp dụng.",
+  "evidence": ".context/verification/P5_8_1_RESULTS.md",
+  "checked_at": "2027-01-02T07:37:03+07:00",
+  "invalidated": false
+}

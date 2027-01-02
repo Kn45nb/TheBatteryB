@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.9.0",
+  "type": "AUTONOMY_PROFILE",
+  "uid": "01a2d3ce-83fc-729d-994c-b71644a013e7",
+  "code": "MANUAL",
+  "name": "Manual Autonomy",
+  "capabilities": {
+    "read_allowed": "AUTO",
+    "analyze": "AUTO",
+    "task_create": "EXPLICIT",
+    "session_create": "EXPLICIT",
+    "test_run": "EXPLICIT",
+    "verification_write": "EXPLICIT",
+    "governance_write": "EXPLICIT",
+    "source_code_write": "EXPLICIT",
+    "architecture_change": "EXPLICIT",
+    "core_change": "EXPLICIT",
+    "permission_change": "EXPLICIT",
+    "git_commit": "EXPLICIT",
+    "git_push": "EXPLICIT",
+    "git_destructive": "LOCKED"
+  }
+}

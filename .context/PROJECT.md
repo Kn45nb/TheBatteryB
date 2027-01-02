@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-PROJECT-001
 title: "Template_Project_Kn45nb · Mục tiêu và phạm vi"
-version: "2.10.0"
+version: "2.11.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:55:57+07:00"
+updated_at: "2027-01-02T07:39:32+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -45,7 +45,7 @@ Kn45nb chọn hoàn thiện kiến trúc trước khi sử dụng chính thức.
 
 Xem [cách chạy Rule Policy](../README.md#kiểm-tra-rule-policy) và [kết quả V01–V03](management/PROGRESS.md). Từ [P5.2](decisions/ADR-0018.md), một RuleSet và 21 quy tắc có UID chính thức. Schema Rule Policy giữ phiên bản 0.4.0.
 
-Theo [STD-Q23](decisions/ADR-0019.md), [PROJECT.yaml](PROJECT.yaml) khai báo Project gốc, BASIC và Platform Pico. Sáu loại hồ sơ cơ sở dùng schema 0.5.0 và đọc được các trường bổ sung của P5.5. Theo [STD-Q24](decisions/ADR-0020.md), sáu Code đã được xác nhận dựa trên lịch sử local BASIC. Giữ nguyên UID. Sáu [sự kiện BASELINE](events/codes/) dùng schema 0.6.0. PRJ-001 chỉ xác nhận trong Template local. Cây hiển thị được dựng từ UID cha. [Session](records/sessions/) liên kết công việc với [Device](devices/INDEX.md). Lịch sử trước P5.3 vẫn ở Markdown. Xem [phần còn mở](management/BACKLOG.md#p3--tách-core-platform-và-project).
+Theo [STD-Q23](decisions/ADR-0019.md), [PROJECT.yaml](PROJECT.yaml) khai báo Project gốc, BASIC và Platform Pico. Ban đầu sáu loại hồ sơ cơ sở dùng schema 0.5.0 và đọc được các trường bổ sung của P5.5. Theo [STD-Q24](decisions/ADR-0020.md), sáu Code đã được xác nhận dựa trên lịch sử local BASIC. Giữ nguyên UID. Sáu [sự kiện BASELINE](events/codes/) dùng schema 0.6.0. PRJ-001 chỉ xác nhận trong Template local. Cây hiển thị được dựng từ UID cha. [Session](records/sessions/) liên kết công việc với [Device](devices/INDEX.md). Lịch sử trước P5.3 vẫn ở Markdown. Xem [phần còn mở](management/BACKLOG.md#p3--tách-core-platform-và-project).
 
 ## Lifecycle và Q&A
 
@@ -59,7 +59,7 @@ Theo [STD-Q26](decisions/ADR-0022.md), dùng kiểm tra trong bộ nhớ và b�
 
 Kn45nb quyết định và dùng GitHub Desktop quản lý Git. AI phân tích, biên soạn và thực hiện trong phạm vi được giao. Core kiểm tra nghiệp vụ và dữ liệu. Git giữ lịch sử phiên bản. Xem [tổng quan](architecture/TEMPLATE_OVERVIEW.md), [mốc 30](verification/STD_Q30_REVIEW.md), [chuyển đổi](architecture/P5_8_MIGRATION.md) và [nghiệm thu](architecture/P5_9_ACCEPTANCE.md).
 
-STD-Q27–Q32 đã chốt về thiết kế. STANDARD + ASSISTED là mặc định dự kiến cho dự án mới với BASIC. Template hiện dùng BASIC và duyệt từng tệp quản trị. Không tự kích hoạt quyền mới hoặc thừa kế quyền từ mẫu. P10 chưa quyết định.
+STD-Q27–Q32 đã chốt về thiết kế. Mẫu mới dùng STANDARD + ASSISTED + BASIC. [STD-Q33](decisions/ADR-0029.md) chuyển Project gốc sang schema 0.9.0, ADVANCED + ASSISTED + BASIC. Xem [giới hạn](architecture/PROFILE_SYSTEM.md). Duyệt từng tệp quản trị vẫn bắt buộc. Không tự kích hoạt quyền mới hoặc thừa kế quyền từ mẫu. P10 chưa quyết định.
 
 ## Mục tiêu môi trường
 

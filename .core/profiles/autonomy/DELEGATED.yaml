@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.9.0",
+  "type": "AUTONOMY_PROFILE",
+  "uid": "01a2d3ce-83fc-729d-994c-b7181e65f48d",
+  "code": "DELEGATED",
+  "name": "Delegated Autonomy",
+  "capabilities": {
+    "read_allowed": "AUTO",
+    "analyze": "AUTO",
+    "task_create": "SCOPE_APPROVED",
+    "session_create": "SCOPE_APPROVED",
+    "test_run": "SCOPE_APPROVED",
+    "verification_write": "SCOPE_APPROVED",
+    "governance_write": "SCOPE_APPROVED",
+    "source_code_write": "SCOPE_APPROVED",
+    "architecture_change": "EXPLICIT",
+    "core_change": "EXPLICIT",
+    "permission_change": "EXPLICIT",
+    "git_commit": "EXPLICIT",
+    "git_push": "EXPLICIT",
+    "git_destructive": "LOCKED"
+  }
+}

@@ -1,5 +1,6 @@
 """Generate and validate UUIDv7 in memory. Persistence belongs to the caller."""
 import argparse
+from contextvars import ContextVar
 import uuid
 import re
 
@@ -22,10 +23,29 @@ WORK_RECORD_TYPES = tuple(RECORD_PREFIXES)
 RECORD_PREFIXES.update(QUESTION="Q", APPROVAL="APR", VERIFICATION="VER")
 
 
+# Each CLI load binds its verified catalog before processing history or new events.
+_profile_uids = ContextVar("profile_uids", default=frozenset())
+
+
+def bind_profile_uids(uids):
+    _profile_uids.set(frozenset(uids))
+
+
+def profile_identity(row, axis, code, used):
+    """Verify a catalog entry without allocating a work record or a Code event."""
+    uid = row["uid"]
+    validate(uid)
+    if row["type"] != axis.upper() + "_PROFILE" or row["code"] != code:
+        raise ValueError(f"profile type or filename mismatch: {code}")
+    if uid in used:
+        raise ValueError(f"duplicate profile UID: {uid}")
+    used.add(uid)
+
+
 def reserve_aux(row, stem, used):
     uid = row["uid"]
     validate(uid)
-    if uid in used or uid != stem:
+    if uid in used or uid in _profile_uids.get() or uid != stem:
         raise ValueError(f"duplicate or misnamed auxiliary UID: {uid}")
     used.add(uid)
 
@@ -52,7 +72,7 @@ def code_number(kind, code):
 def event_identity(event, used):
     uid = event["uid"]
     validate(uid)
-    if uid in used:
+    if uid in used or uid in _profile_uids.get():
         raise ValueError(f"duplicate event UID: {uid}")
     code_number(event["subject_type"], event["code"])
     used.add(uid)

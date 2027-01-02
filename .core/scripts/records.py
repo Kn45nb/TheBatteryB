@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 import identity
+import profiles
 import rules
 
 CONTEXT = rules.ROOT / ".context"
@@ -27,6 +28,8 @@ def schemas():
 
 
 def check_fields(row, spec):
+    if row.get("type") == "PROJECT" and row.get("schema_version") == profiles.LEGACY:
+        spec = rules.read(rules.checked(rules.ROOT / ".core/schemas/PROJECT_0_5.schema.json"))
     if not rules.matches(row, spec):
         raise ValueError(f"invalid record schema: {spec['properties']['type']['const']}")
     created, updated = (datetime.fromisoformat(row[k]) for k in ("created_at", "updated_at"))
@@ -70,9 +73,11 @@ def check_work(row, index):
         require(index, uid, WORK, "dependency")
 
 
-def validate(rows, specs, reserved=(), *, diagnostic=False):
+def validate(rows, specs, reserved=(), *, diagnostic=False, catalog=None):
     """Return an index only after schema, scope and reference checks pass."""
-    used = set(reserved)
+    if catalog is None:
+        catalog = profiles.catalog(reserved)
+    used = set(reserved) | profiles.identifiers(catalog)
     index = {}
     for row in rows:
         if not isinstance(row, dict) or row.get("type") not in specs:
@@ -83,6 +88,7 @@ def validate(rows, specs, reserved=(), *, diagnostic=False):
     projects = [r for r in rows if r["type"] == "PROJECT"]
     if len(projects) != 1:
         raise ValueError("expected one Project")
+    profiles.selected(projects[0], catalog)
     project = projects[0]["uid"]
     parents = {r["uid"]: [r["parent_uid"]] for r in rows if "parent_uid" in r}
     acyclic(parents, "parent")
@@ -135,7 +141,12 @@ def read_records(*, diagnostic=False):
     if policy["errors"]:
         raise ValueError(f"invalid policies: {policy['errors']}")
     reserved = set(policy["scopes"]) | set(policy["effective"])
-    index = validate(rows, specs, reserved, diagnostic=diagnostic)
+    catalog = profiles.catalog(reserved)
+    index = validate(rows, specs, reserved, diagnostic=diagnostic, catalog=catalog)
+    policy["profile_catalog"] = catalog
+    policy["profile_status"] = profiles.resolve(project, catalog, policy)
+    identity.bind_profile_uids(profiles.identifiers(catalog))
+    reserved.update(profiles.identifiers(catalog))
     for row in rows:
         if row["type"] == "DEVICE":
             profile = rules.checked(rules.ROOT / row["profile"])

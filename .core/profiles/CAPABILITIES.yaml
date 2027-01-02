@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.9.0",
+  "management": {
+    "task_tracking": [
+      "OPTIONAL",
+      "REQUIRED"
+    ],
+    "subtask_tracking": [
+      "OPTIONAL"
+    ],
+    "session_tracking": [
+      "MINIMAL",
+      "STANDARD",
+      "DETAILED"
+    ],
+    "device_tracking": [
+      "BASIC",
+      "STANDARD",
+      "DETAILED"
+    ],
+    "lifecycle_tracking": [
+      "BASIC",
+      "STANDARD",
+      "DETAILED"
+    ],
+    "approval_tracking": [
+      "REQUIRED_ONLY",
+      "SCOPED",
+      "DETAILED"
+    ],
+    "verification_tracking": [
+      "REQUIRED_ONLY",
+      "SCOPED",
+      "DETAILED"
+    ],
+    "event_tracking": [
+      "MINIMAL",
+      "SELECTIVE",
+      "DETAILED"
+    ],
+    "qa_tracking": [
+      "ENABLED"
+    ],
+    "checkpoint_tracking": [
+      "ENABLED"
+    ],
+    "handoff_tracking": [
+      "MINIMAL",
+      "STANDARD",
+      "DETAILED"
+    ],
+    "audit_tracking": [
+      "MINIMAL",
+      "STANDARD",
+      "DETAILED"
+    ]
+  },
+  "autonomy": {
+    "read_allowed": [
+      "AUTO"
+    ],
+    "analyze": [
+      "AUTO"
+    ],
+    "task_create": [
+      "EXPLICIT",
+      "SCOPE_APPROVED"
+    ],
+    "session_create": [
+      "EXPLICIT",
+      "SCOPE_APPROVED"
+    ],
+    "test_run": [
+      "EXPLICIT",
+      "SCOPE_APPROVED"
+    ],
+    "verification_write": [
+      "EXPLICIT",
+      "SCOPE_APPROVED"
+    ],
+    "governance_write": [
+      "EXPLICIT",
+      "SCOPE_APPROVED"
+    ],
+    "source_code_write": [
+      "EXPLICIT",
+      "FUNCTION_APPROVED",
+      "SCOPE_APPROVED"
+    ],
+    "architecture_change": [
+      "EXPLICIT"
+    ],
+    "core_change": [
+      "EXPLICIT"
+    ],
+    "permission_change": [
+      "EXPLICIT"
+    ],
+    "git_commit": [
+      "EXPLICIT"
+    ],
+    "git_push": [
+      "EXPLICIT"
+    ],
+    "git_destructive": [
+      "LOCKED"
+    ]
+  }
+}

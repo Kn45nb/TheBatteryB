@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.9.0",
+  "type": "MANAGEMENT_PROFILE",
+  "uid": "01a2d3ce-83fc-729d-994c-b71413976f42",
+  "code": "STANDARD",
+  "name": "Standard Management",
+  "capabilities": {
+    "task_tracking": "REQUIRED",
+    "subtask_tracking": "OPTIONAL",
+    "session_tracking": "STANDARD",
+    "device_tracking": "STANDARD",
+    "lifecycle_tracking": "STANDARD",
+    "approval_tracking": "SCOPED",
+    "verification_tracking": "SCOPED",
+    "event_tracking": "SELECTIVE",
+    "qa_tracking": "ENABLED",
+    "checkpoint_tracking": "ENABLED",
+    "handoff_tracking": "STANDARD",
+    "audit_tracking": "STANDARD"
+  }
+}

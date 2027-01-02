@@ -1,16 +1,22 @@
 ---
 id: CTX-TBB-PROGRESS-001
 title: "Tiến độ và bằng chứng"
-version: "1.14.0"
+version: "1.15.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:57:01+07:00"
+updated_at: "2027-01-02T07:39:32+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Tiến độ và bằng chứng
+
+## P5.8.1 · Profile Engine
+
+- Mốc đầu main sạch 204bb42. Kn45nb chọn C/C và duyệt 536–592. [STD-Q33](../decisions/ADR-0029.md) và [Q-033](../records/questions/01a2d3d4-e9c5-712b-909c-c30f9a33e968.yaml) thuộc Project. 33 câu, mốc tiếp theo 40.
+- [SUB-004](../records/subtasks/01a2d3d4-e9c5-712b-909c-c30bc35abdcb.yaml) thuộc TSK-001, ACTIVE / CLOSURE, chưa có Approval Record. [Kết quả](../verification/P5_8_1_RESULTS.md) đạt 129 hồi quy và 46 tích hợp trước và sau chuyển đổi. Giữ 84 UID cũ, thêm 6 Profile và 10 UID hồ sơ, sự kiện. Có 25 Record, 25 Code Event, 27 Rule.
+- Core 0.8.0 đang phát triển cho 0.9.0. Project schema 0.9.0. Không triển khai P5.8.2, không tự cấp quyền hoặc thay đổi Git.
 
 ## P5.7 · Chuẩn hóa kiến trúc
 

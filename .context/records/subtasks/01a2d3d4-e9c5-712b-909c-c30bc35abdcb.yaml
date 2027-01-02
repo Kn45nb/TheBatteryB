@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.5.0",
+  "type": "SUBTASK",
+  "uid": "01a2d3d4-e9c5-712b-909c-c30bc35abdcb",
+  "code": "SUB-004",
+  "code_state": "provisional",
+  "name": "P5.8.1 · Profile Engine và chuyển đổi Project",
+  "created_at": "2027-01-02T07:37:55+07:00",
+  "updated_at": "2027-01-02T07:37:55+07:00",
+  "project_uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
+  "parent_uid": "01a2d1e4-c28b-70b3-9be0-109384ddd5fc",
+  "assignment": {
+    "mode": "EXCLUSIVE",
+    "device_uids": [
+      "01a2d1e4-c28b-70b3-9be0-10966fb6e62f"
+    ]
+  },
+  "resources": {
+    "owned": [
+      ".core/schemas/",
+      ".core/scripts/",
+      ".core/templates/records/",
+      ".context/records/",
+      ".context/PROJECT.yaml"
+    ],
+    "shared": [
+      ".context/management/",
+      ".context/HANDOFF.md"
+    ],
+    "reference": [
+      ".core/rules/"
+    ],
+    "excluded": [
+      ".git/"
+    ]
+  },
+  "depends_on": [],
+  "qa_enabled": true,
+  "lifecycle": {
+    "status": "ACTIVE",
+    "phase": "CLOSURE",
+    "reason": "Kiểm chứng đạt. Chưa có hồ sơ Approval chính thức để đóng.",
+    "resume_condition": "",
+    "revision": "P5.8.1 / 204bb42 + local / profiles.py b9b3892a0c57",
+    "approval_uids": [],
+    "verification_uids": [
+      "01a2d3d4-e9c5-712b-909c-c31296d35f57"
+    ],
+    "required_subtask_uids": [],
+    "criteria_met": true,
+    "conflicts": [],
+    "invalidated_uids": [],
+    "handoff": ".context/verification/P5_8_1_RESULTS.md"
+  }
+}

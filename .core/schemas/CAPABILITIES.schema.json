@@ -1,0 +1,441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.9.0"
+    },
+    "management": {
+      "type": "object",
+      "properties": {
+        "task_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "OPTIONAL"
+              },
+              {
+                "const": "REQUIRED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "subtask_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "OPTIONAL"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "session_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "MINIMAL"
+              },
+              {
+                "const": "STANDARD"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "device_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "BASIC"
+              },
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "STANDARD"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "lifecycle_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "BASIC"
+              },
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "STANDARD"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "approval_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "REQUIRED_ONLY"
+              },
+              {
+                "const": "SCOPED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "verification_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "REQUIRED_ONLY"
+              },
+              {
+                "const": "SCOPED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "event_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "MINIMAL"
+              },
+              {
+                "const": "SELECTIVE"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "qa_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "ENABLED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "checkpoint_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "ENABLED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "handoff_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "MINIMAL"
+              },
+              {
+                "const": "STANDARD"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "audit_tracking": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "DETAILED"
+              },
+              {
+                "const": "MINIMAL"
+              },
+              {
+                "const": "STANDARD"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "task_tracking",
+        "subtask_tracking",
+        "session_tracking",
+        "device_tracking",
+        "lifecycle_tracking",
+        "approval_tracking",
+        "verification_tracking",
+        "event_tracking",
+        "qa_tracking",
+        "checkpoint_tracking",
+        "handoff_tracking",
+        "audit_tracking"
+      ],
+      "additionalProperties": false
+    },
+    "autonomy": {
+      "type": "object",
+      "properties": {
+        "read_allowed": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "AUTO"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "analyze": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "AUTO"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "task_create": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              },
+              {
+                "const": "SCOPE_APPROVED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "session_create": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              },
+              {
+                "const": "SCOPE_APPROVED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "test_run": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              },
+              {
+                "const": "SCOPE_APPROVED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "verification_write": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              },
+              {
+                "const": "SCOPE_APPROVED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "governance_write": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              },
+              {
+                "const": "SCOPE_APPROVED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "source_code_write": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              },
+              {
+                "const": "FUNCTION_APPROVED"
+              },
+              {
+                "const": "SCOPE_APPROVED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "architecture_change": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "core_change": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "permission_change": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "git_commit": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "git_push": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "EXPLICIT"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "git_destructive": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "const": "LOCKED"
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "read_allowed",
+        "analyze",
+        "task_create",
+        "session_create",
+        "test_run",
+        "verification_write",
+        "governance_write",
+        "source_code_write",
+        "architecture_change",
+        "core_change",
+        "permission_change",
+        "git_commit",
+        "git_push",
+        "git_destructive"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "management",
+    "autonomy"
+  ],
+  "additionalProperties": false
+}

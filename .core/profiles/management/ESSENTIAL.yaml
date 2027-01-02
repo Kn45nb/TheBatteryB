@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.9.0",
+  "type": "MANAGEMENT_PROFILE",
+  "uid": "01a2d3ce-83fc-729d-994c-b713cbe536aa",
+  "code": "ESSENTIAL",
+  "name": "Essential Management",
+  "capabilities": {
+    "task_tracking": "OPTIONAL",
+    "subtask_tracking": "OPTIONAL",
+    "session_tracking": "MINIMAL",
+    "device_tracking": "BASIC",
+    "lifecycle_tracking": "BASIC",
+    "approval_tracking": "REQUIRED_ONLY",
+    "verification_tracking": "REQUIRED_ONLY",
+    "event_tracking": "MINIMAL",
+    "qa_tracking": "ENABLED",
+    "checkpoint_tracking": "ENABLED",
+    "handoff_tracking": "MINIMAL",
+    "audit_tracking": "MINIMAL"
+  }
+}

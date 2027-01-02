@@ -1,16 +1,20 @@
 ---
 id: CTX-CORE-RECORDS-001
 title: "Mẫu hồ sơ công việc"
-version: "1.2.0"
+version: "1.3.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-01T23:57:42+07:00"
+updated_at: "2027-01-02T07:35:52+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Mẫu hồ sơ công việc
+
+## Project và Profile
+
+[PROJECT.yaml](PROJECT.yaml) dùng schema 0.9.0 với hai UID dùng chung cho STANDARD và ASSISTED, sync_mode BASIC. Khi tạo dự án mới, cấp UID riêng cho Project và giữ nguyên UID Profile thuộc Core. Thay đổi lựa chọn bằng UID đúng loại sau khi được duyệt. Core vẫn đọc Project 0.5.0. Xem [hướng dẫn](../../profiles/README.md).
 
 ## Sử dụng
 

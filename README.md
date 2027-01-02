@@ -1,11 +1,11 @@
 ---
 id: CTX-TPL-README-001
 title: "Template_Project_Kn45nb"
-version: "1.11.0"
+version: "1.12.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:50:52+07:00"
+updated_at: "2027-01-02T07:35:52+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -16,7 +16,11 @@ Mẫu dự án phần mềm của Kn45nb đang được thiết kế trên [nhá
 
 ## Tổng quan và nghiệm thu
 
-Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED hoặc PENDING trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Thiết kế P5.7](.context/architecture/P5_8_MIGRATION.md) chờ triển khai. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
+Đọc [cấu trúc và vận hành](.context/architecture/TEMPLATE_OVERVIEW.md). [P5.6](.context/verification/P5_RESULTS.md) đã đạt V04–V07. Khi MOVE bị chặn, rà quyền APPROVED hoặc PENDING trên công việc và Subtask trước khi lập lại đề xuất. Không xóa lịch sử để vượt kiểm tra. [Kế hoạch chuyển đổi](.context/architecture/P5_8_MIGRATION.md) đã hoàn thành bước P5.8.1. GitHub Desktop là công cụ Git chính của Kn45nb. Xem [hướng dẫn](.core/scripts/tests/integration/README.md) trước khi chạy `core.cmd test --all` vì lệnh tạo bản sao bên cạnh repo.
+
+## P5.8.1 · Profile
+
+Chạy `core.cmd profiles --status` để xem lựa chọn và `core.cmd profiles --explain` để kiểm tra giới hạn. Template gốc dùng ADVANCED + ASSISTED + BASIC. Project mới dùng STANDARD + ASSISTED + BASIC. Core đọc được Project 0.5.0, không tự ghi chuyển đổi. [Hướng dẫn CLI](.core/profiles/README.md) và [kiến trúc](.context/architecture/PROFILE_SYSTEM.md) mô tả đầy đủ. Duyệt riêng từng tệp Context vẫn có hiệu lực. Chưa triển khai P5.8.2.
 
 ## Chọn cách sử dụng
 

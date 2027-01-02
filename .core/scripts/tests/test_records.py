@@ -177,5 +177,21 @@ class Records(unittest.TestCase):
                 self.verify()
 
 
+    def test_wrong_axis(self):
+        self.project["management"] = self.project["autonomy"]
+        with self.assertRaisesRegex(ValueError, "wrong management"):
+            self.verify()
+
+    def test_unregistered_profile(self):
+        self.project["autonomy"]["profile_uid"] = identity.generate()
+        with self.assertRaisesRegex(ValueError, "wrong autonomy"):
+            self.verify()
+
+    def test_profile_uid_reserved_across_records(self):
+        self.session["uid"] = self.project["management"]["profile_uid"]
+        with self.assertRaisesRegex(ValueError, "duplicate UID"):
+            self.verify()
+
+
 if __name__ == "__main__":
     unittest.main()

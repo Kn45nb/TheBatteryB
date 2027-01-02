@@ -1,11 +1,11 @@
 ---
 id: CTX-TBB-BACKLOG-001
 title: "Việc còn mở"
-version: "2.12.0"
+version: "2.13.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:55:57+07:00"
+updated_at: "2027-01-02T07:39:32+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
@@ -14,9 +14,12 @@ device: "KN45N-RC14-UD"
 
 ## Theo dõi lộ trình
 
-[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Dừng trước P5.8.
+[P5.6 đạt kỹ thuật](../verification/P5_RESULTS.md). P5.7 đã tổng hợp STD-Q01–Q32. Đã triển khai [P5.8.1](../verification/P5_8_1_RESULTS.md). Dừng trước P5.8.2.
 
 ## Chuyển đổi và nghiệm thu
+
+- Đã giải quyết tương thích Project Schema và phân biệt DELEGATED với SCOPE_APPROVED. SUB-004 thiếu Approval chính thức. P5.8.2 cần thống nhất căn cứ ghi Approval, thời hạn, thu hồi, phạm vi ủy nhiệm và điều kiện đóng. Chưa sửa RUL-005.
+
 
 - SUB-003 còn thiếu Approval đúng revision. Giữ TSK-001 mở, đối chiếu các Subtask bắt buộc trước khi đóng. Không chuyển quyền hội thoại cũ thành quyền đang hoạt động.
 - [P5.8](../architecture/P5_8_MIGRATION.md) xử lý [tám phát hiện](../verification/STD_Q30_REVIEW.md) gồm schema, RUL-005, điều kiện đóng ESSENTIAL, Extended Core, kết quả cùng revision, bằng chứng Approval, chi phí quét và tên DELEGATED. Trình riêng mã và từng tệp quản trị.
@@ -36,7 +39,7 @@ device: "KN45N-RC14-UD"
 
 ## Nhắc Kn45nb sau P5.6
 
-Đã trình [tổng quan](../architecture/TEMPLATE_OVERVIEW.md). Kn45nb xác nhận rà soát STD-Q30 và bổ sung P5.7–P5.9. Báo cáo kết quả P5.7 trước khi xin triển khai P5.8.
+Đã trình [tổng quan](../architecture/TEMPLATE_OVERVIEW.md). Kn45nb xác nhận rà soát STD-Q30 và bổ sung P5.7–P5.9. Đã báo cáo P5.7 và duyệt riêng P5.8.1.
 
 ## Kiểm chứng Template
 

@@ -1,16 +1,22 @@
 {
-  "schema_version": "0.5.0",
+  "schema_version": "0.9.0",
   "type": "PROJECT",
   "uid": "01a2d1e4-c28b-70b3-9be0-1091ff882c6c",
   "code": "PRJ-001",
   "code_state": "confirmed",
   "name": "Template_Project_Kn45nb",
   "created_at": "2027-01-01T22:35:59+07:00",
-  "updated_at": "2027-01-01T23:54:22+07:00",
+  "updated_at": "2027-01-02T07:36:31+07:00",
   "platforms": [
     "raspberry-pi-pico"
   ],
   "sync_mode": "BASIC",
   "qa_enabled": true,
-  "qa_baseline_uid": "01a2d22c-827d-707c-9a8a-a48efb96fc80"
+  "qa_baseline_uid": "01a2d22c-827d-707c-9a8a-a48efb96fc80",
+  "management": {
+    "profile_uid": "01a2d3ce-83fc-729d-994c-b7151262a25f"
+  },
+  "autonomy": {
+    "profile_uid": "01a2d3ce-83fc-729d-994c-b7177a22a208"
+  }
 }

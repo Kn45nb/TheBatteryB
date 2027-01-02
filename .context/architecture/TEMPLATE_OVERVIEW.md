@@ -1,18 +1,18 @@
 ---
 id: CTX-TPL-OVERVIEW-001
 title: "Template · Cấu trúc và quy trình vận hành"
-version: "1.1.0"
+version: "1.2.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:55:10+07:00"
+updated_at: "2027-01-02T07:39:32+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Template · Cấu trúc và quy trình vận hành
 
-**Core 0.8.0 · P5.7.** Mục 1–15 là hướng dẫn sử dụng và giới hạn hiện tại. Mục 16–20 tổng hợp thiết kế đã chốt. Mọi thao tác ghi vẫn tuân theo [quyền hiện hành](../governance/PERMISSIONS.md).
+**Core 0.8.0 · P5.8.1.** Mục 1–15 là hướng dẫn sử dụng và giới hạn hiện tại. Mục 16–20 tổng hợp thiết kế đã chốt. Mọi thao tác ghi vẫn tuân theo [quyền hiện hành](../governance/PERMISSIONS.md).
 
 ## 1. Mục tiêu
 
@@ -66,15 +66,18 @@ PRJ-001
    └─ TSK-001
       ├─ SUB-001 / SES-001  P5.3
       ├─ SUB-002 / SES-001  P5.5
-      └─ SUB-003            P5.6 · ACTIVE / CLOSURE
-         ├─ SES-001         kiểm chứng ban đầu
-         ├─ SES-002         xác minh sau sửa
-         ├─ VER-001         FAILED · trước sửa
-         └─ VER-002         PASSED · 6fca9cb
+      ├─ SUB-003            P5.6 · ACTIVE / CLOSURE
+      │  ├─ SES-001         kiểm chứng ban đầu
+      │  ├─ SES-002         xác minh sau sửa
+      │  ├─ VER-001         FAILED · trước sửa
+      │  └─ VER-002         PASSED · 6fca9cb
+      └─ SUB-004            P5.8.1 · ACTIVE / CLOSURE
+         ├─ SES-001         triển khai Profile
+         └─ VER-001         PASSED · kiểm tra hai schema
 DEV-001                     máy độc lập
 ```
 
-Mỗi Branch theo một vấn đề. Task có thể chứa Session trực tiếp hoặc qua một cấp Subtask. VER-001 thuộc Subtask. Cùng tên SES-001 được phép ở ba cha khác nhau. Dùng đường dẫn đầy đủ hoặc UID khi tra cứu.
+Mỗi Branch theo một vấn đề. Task có thể chứa Session trực tiếp hoặc qua một cấp Subtask. VER-001 thuộc Subtask. Cùng tên SES-001 được phép ở nhiều cha khác nhau. Dùng đường dẫn đầy đủ hoặc UID khi tra cứu.
 
 ## 7. Device và tài nguyên
 
@@ -105,7 +108,7 @@ Chỉ đóng khi đạt tiêu chí, xử lý phụ thuộc, công việc con b�
 
 ## 12. Q&A
 
-Project, Branch, Task và Subtask đếm riêng. Session trỏ về phạm vi liên quan. Device không có bộ đếm riêng. Sửa câu trả lời không tạo câu mới. Sau đồng bộ từ 9 lên 11 vẫn phải rà mốc 10. Chỉ ghi hoàn thành khi có bằng chứng. Tại P5.7, Project có baseline 24 và STD-Q25–Q32. Đã rà mốc 30, còn 8 câu tới 40.
+Project, Branch, Task và Subtask đếm riêng. Session trỏ về phạm vi liên quan. Device không có bộ đếm riêng. Sửa câu trả lời không tạo câu mới. Sau đồng bộ từ 9 lên 11 vẫn phải rà mốc 10. Chỉ ghi hoàn thành khi có bằng chứng. Tại P5.8.1, Project có baseline 24 và STD-Q25–Q33. Đã rà mốc 30, còn 7 câu tới 40.
 
 ## 13. Kiểm tra và kết thúc phiên
 
@@ -157,7 +160,7 @@ Windows x64 có thể chạy Core qua Python 3.14.11 Embeddable kèm repo. Git h
 | Autonomy | MANUAL · **ASSISTED** · DELEGATED | Duyệt chi tiết, theo nhóm kèm quản trị được giao, hoặc theo phạm vi Task |
 | Sync | **BASIC** · COORDINATED | Bàn giao thủ công hoặc bổ sung Claim đã xác minh trên nguồn chung |
 
-Chữ đậm là cấu hình khởi điểm dự kiến. Cả 18 tổ hợp đều cần được kiểm tra về tính tương thích. Không tự cấp quyền vì chọn một Profile. Đề xuất ADVANCED cho chính Template gốc chưa được kích hoạt. Không chép các trường mới vào PROJECT.yaml 0.5.0.
+Chữ đậm là mặc định của mẫu mới. Theo [STD-Q33](../decisions/ADR-0029.md), Template gốc đã chọn ADVANCED + ASSISTED + BASIC theo UID. [Profile Engine](PROFILE_SYSTEM.md) đã kiểm tra 18 tổ hợp. Bảng dưới mô tả mục tiêu. Xem `core.cmd profiles --explain` để biết giới hạn thực tế, gồm duyệt từng tệp quản trị.
 
 | Hoạt động | MANUAL | ASSISTED | DELEGATED |
 | --- | --- | --- | --- |
@@ -207,6 +210,6 @@ STANDALONE không có Git, LOCAL_GIT chỉ có kho cục bộ, REMOTE_GIT có c�
 | G3 | Push, pull, merge, rebase cần duyệt riêng |
 | G4 | Thao tác có nguy cơ mất dữ liệu mặc định khóa, cần mở khóa và duyệt cụ thể |
 
-## 20. Điểm dừng P5.7
+## 20. Điểm dừng P5.8.1
 
-Đọc [kết quả P5.6](../verification/P5_RESULTS.md), [Checkpoint 30](../verification/STD_Q30_REVIEW.md), [chuyển đổi P5.8](P5_8_MIGRATION.md) và [nghiệm thu P5.9](P5_9_ACCEPTANCE.md). Chưa triển khai P5.8. P6 quản lý Claim, P7 đóng gói môi trường Pico, P8 khởi tạo dự án độc lập, P9 thử bản clone mới. P10 để sau.
+Đọc [kết quả P5.6](../verification/P5_RESULTS.md), [Checkpoint 30](../verification/STD_Q30_REVIEW.md), [chuyển đổi P5.8](P5_8_MIGRATION.md) và [nghiệm thu P5.9](P5_9_ACCEPTANCE.md). Xem [kết quả P5.8.1](../verification/P5_8_1_RESULTS.md). Chưa triển khai P5.8.2. P6 quản lý Claim, P7 đóng gói môi trường Pico, P8 khởi tạo dự án độc lập, P9 thử bản clone mới. P10 để sau.

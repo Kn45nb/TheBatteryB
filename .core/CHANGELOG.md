@@ -1,16 +1,20 @@
 ---
 id: CTX-CORE-CHANGELOG-001
 title: "Lịch sử Core"
-version: "1.8.0"
+version: "1.9.0"
 status: Active
 owner: Kn45nb
 language: vi
-updated_at: "2027-01-02T06:50:52+07:00"
+updated_at: "2027-01-02T07:35:52+07:00"
 updated_by: Codex
 device: "KN45N-RC14-UD"
 ---
 
 # Lịch sử Core
+
+## Đang phát triển cho 0.9.0 · P5.8.1
+
+Thêm [Profile Engine](profiles/README.md), sáu Profile và danh mục Capability. Đọc Project 0.5.0 hoặc 0.9.0. Mẫu mới chọn STANDARD + ASSISTED, Template gốc chọn ADVANCED + ASSISTED. Giữ nguyên 27 Rule. CLI phân biệt yêu cầu và giới hạn thực tế, xem trước chuyển đổi, chưa tự cấp quyền. VERSION vẫn là 0.8.0. Khi đồng bộ cần lấy đủ mọi tệp P5.8.1 vì bản Core cũ tại 204bb42 chưa hỗ trợ schema Project mới.
 
 ## 0.8.0 · Kiểm chứng P5.6
 

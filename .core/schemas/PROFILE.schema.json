@@ -1,0 +1,383 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.9.0"
+        },
+        "type": {
+          "const": "MANAGEMENT_PROFILE"
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "code": {
+          "oneOf": [
+            {
+              "const": "ADVANCED"
+            },
+            {
+              "const": "ESSENTIAL"
+            },
+            {
+              "const": "STANDARD"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S.*"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "task_tracking": {
+              "oneOf": [
+                {
+                  "const": "OPTIONAL"
+                },
+                {
+                  "const": "REQUIRED"
+                }
+              ]
+            },
+            "subtask_tracking": {
+              "oneOf": [
+                {
+                  "const": "OPTIONAL"
+                }
+              ]
+            },
+            "session_tracking": {
+              "oneOf": [
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "MINIMAL"
+                },
+                {
+                  "const": "STANDARD"
+                }
+              ]
+            },
+            "device_tracking": {
+              "oneOf": [
+                {
+                  "const": "BASIC"
+                },
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "STANDARD"
+                }
+              ]
+            },
+            "lifecycle_tracking": {
+              "oneOf": [
+                {
+                  "const": "BASIC"
+                },
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "STANDARD"
+                }
+              ]
+            },
+            "approval_tracking": {
+              "oneOf": [
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "REQUIRED_ONLY"
+                },
+                {
+                  "const": "SCOPED"
+                }
+              ]
+            },
+            "verification_tracking": {
+              "oneOf": [
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "REQUIRED_ONLY"
+                },
+                {
+                  "const": "SCOPED"
+                }
+              ]
+            },
+            "event_tracking": {
+              "oneOf": [
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "MINIMAL"
+                },
+                {
+                  "const": "SELECTIVE"
+                }
+              ]
+            },
+            "qa_tracking": {
+              "oneOf": [
+                {
+                  "const": "ENABLED"
+                }
+              ]
+            },
+            "checkpoint_tracking": {
+              "oneOf": [
+                {
+                  "const": "ENABLED"
+                }
+              ]
+            },
+            "handoff_tracking": {
+              "oneOf": [
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "MINIMAL"
+                },
+                {
+                  "const": "STANDARD"
+                }
+              ]
+            },
+            "audit_tracking": {
+              "oneOf": [
+                {
+                  "const": "DETAILED"
+                },
+                {
+                  "const": "MINIMAL"
+                },
+                {
+                  "const": "STANDARD"
+                }
+              ]
+            }
+          },
+          "required": [
+            "task_tracking",
+            "subtask_tracking",
+            "session_tracking",
+            "device_tracking",
+            "lifecycle_tracking",
+            "approval_tracking",
+            "verification_tracking",
+            "event_tracking",
+            "qa_tracking",
+            "checkpoint_tracking",
+            "handoff_tracking",
+            "audit_tracking"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "type",
+        "uid",
+        "code",
+        "name",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.9.0"
+        },
+        "type": {
+          "const": "AUTONOMY_PROFILE"
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "code": {
+          "oneOf": [
+            {
+              "const": "ASSISTED"
+            },
+            {
+              "const": "DELEGATED"
+            },
+            {
+              "const": "MANUAL"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S.*"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "read_allowed": {
+              "oneOf": [
+                {
+                  "const": "AUTO"
+                }
+              ]
+            },
+            "analyze": {
+              "oneOf": [
+                {
+                  "const": "AUTO"
+                }
+              ]
+            },
+            "task_create": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                },
+                {
+                  "const": "SCOPE_APPROVED"
+                }
+              ]
+            },
+            "session_create": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                },
+                {
+                  "const": "SCOPE_APPROVED"
+                }
+              ]
+            },
+            "test_run": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                },
+                {
+                  "const": "SCOPE_APPROVED"
+                }
+              ]
+            },
+            "verification_write": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                },
+                {
+                  "const": "SCOPE_APPROVED"
+                }
+              ]
+            },
+            "governance_write": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                },
+                {
+                  "const": "SCOPE_APPROVED"
+                }
+              ]
+            },
+            "source_code_write": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                },
+                {
+                  "const": "FUNCTION_APPROVED"
+                },
+                {
+                  "const": "SCOPE_APPROVED"
+                }
+              ]
+            },
+            "architecture_change": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                }
+              ]
+            },
+            "core_change": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                }
+              ]
+            },
+            "permission_change": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                }
+              ]
+            },
+            "git_commit": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                }
+              ]
+            },
+            "git_push": {
+              "oneOf": [
+                {
+                  "const": "EXPLICIT"
+                }
+              ]
+            },
+            "git_destructive": {
+              "oneOf": [
+                {
+                  "const": "LOCKED"
+                }
+              ]
+            }
+          },
+          "required": [
+            "read_allowed",
+            "analyze",
+            "task_create",
+            "session_create",
+            "test_run",
+            "verification_write",
+            "governance_write",
+            "source_code_write",
+            "architecture_change",
+            "core_change",
+            "permission_change",
+            "git_commit",
+            "git_push",
+            "git_destructive"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "type",
+        "uid",
+        "code",
+        "name",
+        "capabilities"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

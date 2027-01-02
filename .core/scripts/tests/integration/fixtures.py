@@ -61,7 +61,7 @@ class Case(unittest.TestCase):
         source = WORK / "Baseline/.core"
         core = folder / ".core"
         if not core.exists():
-            for category in ("rules", "schemas"):
+            for category in ("rules", "schemas", "profiles"):
                 shutil.copytree(source / category, core / category)
             shutil.copy2(source / "VERSION", core / "VERSION")
         with checkout(folder):
